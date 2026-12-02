@@ -401,7 +401,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/fake/fixture.ts`: `FAKE_FIXTURE: BattleOptions` com `format: 'fake-singles'`, seed fixo e 2 criaturas por time.
   - **Como verificar:** os testes da 6.2 passam.
 
-- [ ] **6.4 Instalar `@pkmn/sim` e `@pkmn/protocol` + testes do adaptador (falhando)**
+- [x] **6.4 Instalar `@pkmn/sim` e `@pkmn/protocol` + testes do adaptador (falhando)**
   - **Alterar** `package.json`: rodar `npm i @pkmn/sim @pkmn/protocol`.
   - **Alterar** `vite.config.ts`: adicionar `optimizeDeps: { include: ['@pkmn/sim', '@pkmn/protocol'] }` para garantir pre-bundling limpo dos módulos CJS/ESM no dev server.
   - **Criar** `src/battle/adapters/pkmn/fixture.ts`: `PKMN_FIXTURE: BattleOptions` com `format: 'gen9customgame'` (mecânicas modernas), `seed: [1, 2, 3, 4]` e 2 criaturas por time com golpes de dano determinísticos.
