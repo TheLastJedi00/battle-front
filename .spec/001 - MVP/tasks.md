@@ -329,7 +329,7 @@ Spec: [context.md](./context.md)
     - posicionado a `z + 0.01`, sobre a área das janelas do placeholder;
     - `meshBasicMaterial`, `toneMapped = false` e cor `[2.5, 2.0, 1.2]`, acima de 1 para passar do limiar do bloom.
 
-- [ ] **5.4 Pós-processamento**
+- [x] **5.4 Pós-processamento**
   - **Criar** `src/scene/Effects.tsx` com um `<EffectComposer multisampling={0}>` contendo:
     - `<Bloom mipmapBlur luminanceThreshold={threshold} intensity={intensity} />`;
     - `<DepthOfField ref={dofRef} focalLength bokehScale />`, com `dofRef.current.target.copy(playerVisual)` atualizado no `useFrame`;

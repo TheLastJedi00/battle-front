@@ -8,6 +8,7 @@ import { Player } from '../player/Player'
 import { Ground } from '../world/Ground'
 import { WorldObjects } from '../world/WorldObjects'
 import { CameraRig } from './CameraRig'
+import { Effects } from './Effects'
 import { Lights } from './Lights'
 
 type GameCanvasProps = {
@@ -35,6 +36,7 @@ export function GameCanvas({ map }: GameCanvasProps) {
         <Ground map={map} />
         <WorldObjects map={map} />
         <Player map={map} />
+        <Effects />
       </Canvas>
     </KeyboardControls>
   )
