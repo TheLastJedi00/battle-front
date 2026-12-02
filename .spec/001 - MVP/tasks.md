@@ -138,7 +138,7 @@ Spec: [context.md](./context.md)
     3. Percorrer `objects`, convertendo px em tiles com `Math.round`, e marcar a área ocupada.
   - **Como verificar:** os testes da 2.2 passam.
 
-- [ ] **2.4 Testes de grid e movimento (falhando)**
+- [x] **2.4 Testes de grid e movimento (falhando)**
   - **Criar** `src/logic/grid.test.ts`. Testar:
     - `DIRECTION_VECTORS`: `up = {0,-1}`, `down = {0,1}`, `left = {-1,0}`, `right = {1,0}`;
     - `isInside(map, pos)`;
