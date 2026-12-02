@@ -376,7 +376,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
     - `type EngineBundle = { engine: BattleEngine; dex: CreatureDex }`.
     - `type EngineFactory = () => EngineBundle | Promise<EngineBundle>`.
 
-- [ ] **6.2 Suíte de contrato (falhando)**
+- [x] **6.2 Suíte de contrato (falhando)**
   - **Criar** `src/battle/contract/engineContract.ts`: exporta `describeEngineContract(name: string, factory: EngineFactory, fixture: BattleOptions)`, que registra com `describe`/`it` do vitest os testes que **todo** adaptador precisa passar:
     - `start` devolve `start` como primeiro evento e um `switch` por lado;
     - depois do `start`, `request('p1')` e `request('p2')` não são `null` e listam pelo menos uma ação;
