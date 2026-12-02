@@ -90,7 +90,7 @@ Spec: [context.md](./context.md)
     - `webServer: { command: 'npm run dev', port: 4200, reuseExistingServer: true }`.
   - **Como verificar:** `npm run lint` e `npm test` rodam sem erro. Até aqui o `test` usa `--passWithNoTests`; esse flag sai na Fase 2.
 
-- [ ] **1.5 Criar a estrutura de pastas e o Canvas base**
+- [x] **1.5 Criar a estrutura de pastas e o Canvas base**
   - **Criar** as pastas `src/scene/`, `src/world/`, `src/player/`, `src/logic/`, `src/state/`, `src/battle/`, `src/debug/`, `scripts/`, `e2e/`, `public/maps/` e `public/sprites/`, cada uma com um `.gitkeep` enquanto estiver vazia.
   - **Criar** `src/scene/GameCanvas.tsx`: `<Canvas shadows gl={{ antialias: false }} dpr={[1, 2]}>` com uma `<mesh>` de teste.
   - **Alterar** `src/App.tsx`: renderizar `<GameCanvas />` em tela cheia.
