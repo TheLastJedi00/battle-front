@@ -337,7 +337,7 @@ Spec: [context.md](./context.md)
     - `<ToneMapping mode={ToneMappingMode.ACES_FILMIC} />`.
   - **Alterar** `GameCanvas.tsx`: renderizar `<Effects />` por último.
 
-- [ ] **5.5 Partículas de poeira**
+- [x] **5.5 Partículas de poeira**
   - **Criar** `src/scene/particles/dustShader.ts` com `vertexShader` e `fragmentShader`:
     - **uniforms:** `uTime`, `uSpeed`, `uSize`, `uColor`;
     - **vértice:** deriva com `sin(uTime * uSpeed + aSeed * 6.28)` em xz e flutuação em y; `gl_PointSize` com atenuação por distância;

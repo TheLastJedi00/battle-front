@@ -10,6 +10,7 @@ import { WorldObjects } from '../world/WorldObjects'
 import { CameraRig } from './CameraRig'
 import { Effects } from './Effects'
 import { Lights } from './Lights'
+import { Dust } from './particles/Dust'
 
 type GameCanvasProps = {
   map: MapData
@@ -36,6 +37,7 @@ export function GameCanvas({ map }: GameCanvasProps) {
         <Ground map={map} />
         <WorldObjects map={map} />
         <Player map={map} />
+        <Dust map={map} />
         <Effects />
       </Canvas>
     </KeyboardControls>
