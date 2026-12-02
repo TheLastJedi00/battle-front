@@ -2,12 +2,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-There is no application code yet: no `package.json`, no build, lint or test commands, and the folder is not yet a git repository. The repository currently holds only the spec-driven workflow:
+The application is a Vite + React + TypeScript project using Three.js (`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`), `zustand`, `vitest`, and `@playwright/test`.
 
+- **Dev server:** `npm run dev` (http://localhost:4200)
+- **Build:** `npm run build`
+- **Unit tests:** `npm test` (watch: `npm run test:watch`)
+- **Single unit test:** `npx vitest run src/logic/grid.test.ts` or `npx vitest run -t "<nome>"`
+- **E2E tests:** `npm run e2e`
+- **Lint / Format:** `npm run lint` / `npm run format`
+- **Generate hub map:** `npm run map:generate`
+
+Workflow docs:
 - `RULES.md` — the workflow rules (in Portuguese). It is authoritative; read it before acting on any command.
-- `.spec/<NNN - name>/context.md` — one folder per spec, holding its requirements. Each spec is expected to also have a `tasks.md` (phases → tasks), though `001 - MVP` does not have one yet.
-
-When application code is added, update this file with the real commands (dev server, build, lint, single-test invocation) and architecture.
+- `.spec/<NNN - name>/context.md` and `tasks.md` — spec requirements and phases → tasks with change log.
 
 ## Planned stack (from `.spec/001 - MVP/context.md`)
 

@@ -96,7 +96,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `src/App.tsx`: renderizar `<GameCanvas />` em tela cheia.
   - **Como verificar:** `npm run dev` abre em `localhost:4200` e mostra a mesh.
 
-- [ ] **1.6 Documentar os comandos**
+- [x] **1.6 Documentar os comandos**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`: na seção "Project state", trocar o aviso de que não há código pelos comandos reais:
     - `npm run dev`, `npm test`;
     - um teste só: `npx vitest run src/logic/grid.test.ts` ou `-t "<nome>"`;
