@@ -438,7 +438,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Alterar** `src/debug/exposeGameState.ts` e `src/global.d.ts`: adicionar `window.__game.battleSmoke(engine?: 'fake' | 'pkmn'): Promise<BattleEvent['type'][]>`, que cria o motor no worker (padrão `'pkmn'`), roda o fixture correspondente (`PKMN_FIXTURE` ou `FAKE_FIXTURE`) escolhendo sempre a primeira ação habilitada (ou a primeira troca válida com `!fainted && !active`, se `forceSwitch`) até o `end`, chama `terminate` e devolve a lista de tipos de evento.
   - **Como verificar:** no console do Chrome em modo dev, `await __game.battleSmoke('fake')` e `await __game.battleSmoke('pkmn')` terminam com `'end'` sem travar a renderização. O E2E da 7.1 cobre isso.
 
-- [ ] **6.8 Guia do adaptador**
+- [x] **6.8 Guia do adaptador**
   - **Criar** `src/battle/README.md`, explicando:
     - as portas `BattleEngine` e `CreatureDex`, e por que são assíncronas (worker);
     - como o adaptador `@pkmn/sim` em `src/battle/adapters/pkmn/` implementa as portas usando `@pkmn/protocol` sem vazar tipos externos;
