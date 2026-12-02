@@ -304,7 +304,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Efeitos visuais (`feat/visual-fx`)
 
-- [ ] **5.1 Painel de ajuste visual**
+- [x] **5.1 Painel de ajuste visual**
   - **Criar** `src/debug/visualControls.ts`: hook `useVisualControls()` com `useControls` do leva, organizado em pastas.
 
     | Pasta | Campos |

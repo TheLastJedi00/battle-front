@@ -1,3 +1,4 @@
+import { Leva } from 'leva'
 import { useEffect } from 'react'
 import { GameCanvas } from './scene/GameCanvas'
 import { useMapStore } from './state/mapStore'
@@ -27,6 +28,7 @@ export default function App() {
 
   return (
     <div style={{ width: '100%', height: '100%' }}>
+      <Leva hidden={!import.meta.env.DEV} />
       <GameCanvas map={map} />
     </div>
   )
