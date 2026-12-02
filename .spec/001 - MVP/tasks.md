@@ -251,7 +251,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Jogador (`feat/player`)
 
-- [ ] **4.1 Testes do store do jogador (falhando)**
+- [x] **4.1 Testes do store do jogador (falhando)**
   - **Criar** `src/state/playerStore.test.ts`, com um mapa fixture pequeno. Testar que:
     - `init(spawn)` define `grid.pos = spawn`, `facing = 'down'` e `moving = false`;
     - com o caminho livre, `step(map, 'right')` define `from` (posição anterior), atualiza `grid.pos`, põe `moving = true` e retorna `true`;
@@ -259,20 +259,20 @@ Spec: [context.md](./context.md)
     - `step` é ignorado enquanto `moving === true`;
     - `finishStep()` põe `moving = false`.
 
-- [ ] **4.2 Implementar o store do jogador**
+- [x] **4.2 Implementar o store do jogador**
   - **Criar** `src/state/playerStore.ts`, um zustand com:
     - `{ grid: PlayerGridState; from: TilePos; moving: boolean; init(spawn); step(map, dir): boolean; finishStep() }`;
     - `step` usando `tryMove` de `logic/grid`.
   - **Como verificar:** os testes da 4.1 passam.
 
-- [ ] **4.3 Frames de animação, com teste antes**
+- [x] **4.3 Frames de animação, com teste antes**
   - **Criar** `src/logic/spriteFrames.test.ts`. Testar que:
     - a linha do sheet vem da direção (`down` 0, `left` 1, `right` 2, `up` 3);
     - parado, a coluna é 0;
     - andando, a coluna segue a sequência `[0, 1, 0, 2]` a 8 fps, conforme o tempo `t`.
   - **Criar** `src/logic/spriteFrames.ts`: `frameFor(facing, moving, tSeconds): { col: number; row: number }`.
 
-- [ ] **4.4 Controles de teclado**
+- [x] **4.4 Controles de teclado**
   - **Criar** `src/player/controls.ts`, com o mapa de teclas no formato do `KeyboardControls` do drei:
     - `up`: `['ArrowUp', 'KeyW']`
     - `down`: `['ArrowDown', 'KeyS']`
@@ -280,7 +280,7 @@ Spec: [context.md](./context.md)
     - `right`: `['ArrowRight', 'KeyD']`
   - **Alterar** `src/scene/GameCanvas.tsx`: envolver o `<Canvas>` com `<KeyboardControls map={controlsMap}>`.
 
-- [ ] **4.5 Componente do jogador**
+- [x] **4.5 Componente do jogador**
   - **Criar** `src/player/Player.tsx`:
     - **Textura:** `loadSpriteTexture('player').clone()`, com `repeat = (1/3, 1/4)`.
     - **Inicialização:** no mount, chamar `usePlayerStore.getState().init(map.spawn)` e definir `playerVisual.set(...tileToWorld(map.spawn))` para evitar lerp da câmera a partir de `(0, 0, 0)` no primeiro frame.
@@ -295,7 +295,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `GameCanvas.tsx`: renderizar `<Player map={map} />`.
   - **Como verificar:** o jogador anda em grid, anima, vira sem andar quando bloqueado, e a câmera segue.
 
-- [ ] **4.6 Estado exposto para depuração e E2E**
+- [x] **4.6 Estado exposto para depuração e E2E**
   - **Criar** `src/debug/exposeGameState.ts`. Quando `import.meta.env.DEV`, define `window.__game = { player: () => usePlayerStore.getState(), map: () => useMapStore.getState().map }`.
   - **Criar** `src/global.d.ts`, com a declaração de tipo de `window.__game`.
   - **Alterar** `src/main.tsx`: chamar `exposeGameState()`.
