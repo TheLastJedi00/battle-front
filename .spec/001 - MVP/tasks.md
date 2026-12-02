@@ -127,7 +127,7 @@ Spec: [context.md](./context.md)
     - lança erro quando falta uma camada, quando `tilewidth !== 32` ou quando não há `spawn`.
   - **Alterar** `package.json`: remover `--passWithNoTests`, se existir.
 
-- [ ] **2.3 Implementar o parser**
+- [x] **2.3 Implementar o parser**
   - **Criar** `src/logic/tiledMap.ts`:
     - exportar `TILE_SIZE = 32`;
     - exportar os tipos `TiledMapJson`, um subconjunto do formato do Tiled (`width`, `height`, `tilewidth`, `tileheight`, `layers[]` com `type`, `name`, `data?` e `objects?`);
