@@ -222,7 +222,7 @@ Spec: [context.md](./context.md)
       - `target` no centro do mapa, adicionado à cena.
   - **Alterar** `src/scene/GameCanvas.tsx`: remover a mesh de teste e renderizar `<Lights />` e `<CameraRig />`.
 
-- [ ] **3.5 Chão**
+- [x] **3.5 Chão**
   - **Criar** `src/world/Ground.tsx`. Para cada id de tile presente em `map.ground`:
     - criar um `InstancedMesh` de `PlaneGeometry(1, 1)`, rotacionado -90° em X;
     - usar `meshStandardMaterial` com a textura `ground-<id>` e `receiveShadow`;
