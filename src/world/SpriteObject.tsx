@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, type ReactNode } from 'react'
 import * as THREE from 'three'
 
 type SpriteObjectProps = {
@@ -6,6 +6,7 @@ type SpriteObjectProps = {
   widthTiles: number
   heightTiles: number
   position: [number, number, number]
+  children?: ReactNode
 }
 
 export function SpriteObject({
@@ -13,6 +14,7 @@ export function SpriteObject({
   widthTiles,
   heightTiles,
   position,
+  children,
 }: SpriteObjectProps) {
   const geometry = useMemo(() => {
     const geom = new THREE.PlaneGeometry(widthTiles, heightTiles)
@@ -58,6 +60,7 @@ export function SpriteObject({
           metalness={0.0}
         />
       </mesh>
+      {children}
     </group>
   )
 }

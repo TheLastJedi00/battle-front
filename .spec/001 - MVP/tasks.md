@@ -323,7 +323,7 @@ Spec: [context.md](./context.md)
 - [x] **5.2 Névoa**
   - **Alterar** `src/scene/GameCanvas.tsx`: adicionar `<color attach="background" args={[fogColor]} />` e `<fogExp2 attach="fog" args={[fogColor, fogDensity]} />`, com os valores de `useVisualControls`.
 
-- [ ] **5.3 Janelas emissivas**
+- [x] **5.3 Janelas emissivas**
   - **Alterar** `src/world/SpriteObject.tsx`: aceitar `children`, renderizados dentro do grupo.
   - **Alterar** `src/world/WorldObjects.tsx`. Em cada `building`, adicionar como filho um plano das janelas:
     - posicionado a `z + 0.01`, sobre a área das janelas do placeholder;
