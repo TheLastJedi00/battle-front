@@ -44,7 +44,7 @@ Spec: [context.md](./context.md)
     - commitar `RULES.md`, `CLAUDE.md`, `AGENTS.md`, `.spec/` e `.gitignore` na `main` com a mensagem `chore: specs e regras iniciais`;
     - criar a branch `feat/setup`.
 
-- [ ] **1.2 Criar o projeto Vite + React + TypeScript, escrito à mão porque a pasta não está vazia**
+- [x] **1.2 Criar o projeto Vite + React + TypeScript, escrito à mão porque a pasta não está vazia**
   - **Criar** `package.json`:
     - `"type": "module"`;
     - scripts:
@@ -70,11 +70,11 @@ Spec: [context.md](./context.md)
     - `canvas { image-rendering: pixelated; }`.
   - **Como:** rodar `npm i -D vite @vitejs/plugin-react typescript @types/react @types/react-dom` e depois `npm i react react-dom`.
 
-- [ ] **1.3 Instalar as dependências de runtime**
+- [x] **1.3 Instalar as dependências de runtime**
   - **Alterar** `package.json`. Rodar `npm i three @react-three/fiber @react-three/drei @react-three/postprocessing postprocessing zustand` e `npm i -D @types/three`.
   - O `@react-three/fiber` v9 exige React 19. Confirmar que o `react` instalado é a v19.
 
-- [ ] **1.4 Configurar as ferramentas de desenvolvimento**
+- [x] **1.4 Configurar as ferramentas de desenvolvimento**
   - **Alterar** `package.json`. Rodar `npm i -D vitest jsdom @testing-library/react @testing-library/jest-dom eslint @eslint/js typescript-eslint eslint-plugin-react-hooks prettier @playwright/test leva r3f-perf` e `npx playwright install chromium`.
   - **Criar** `src/test/setup.ts` com `import '@testing-library/jest-dom/vitest'`.
   - **Criar** `eslint.config.js` em formato flat:
@@ -90,13 +90,13 @@ Spec: [context.md](./context.md)
     - `webServer: { command: 'npm run dev', port: 4200, reuseExistingServer: true }`.
   - **Como verificar:** `npm run lint` e `npm test` rodam sem erro. Até aqui o `test` usa `--passWithNoTests`; esse flag sai na Fase 2.
 
-- [ ] **1.5 Criar a estrutura de pastas e o Canvas base**
+- [x] **1.5 Criar a estrutura de pastas e o Canvas base**
   - **Criar** as pastas `src/scene/`, `src/world/`, `src/player/`, `src/logic/`, `src/state/`, `src/battle/`, `src/debug/`, `scripts/`, `e2e/`, `public/maps/` e `public/sprites/`, cada uma com um `.gitkeep` enquanto estiver vazia.
   - **Criar** `src/scene/GameCanvas.tsx`: `<Canvas shadows gl={{ antialias: false }} dpr={[1, 2]}>` com uma `<mesh>` de teste.
   - **Alterar** `src/App.tsx`: renderizar `<GameCanvas />` em tela cheia.
   - **Como verificar:** `npm run dev` abre em `localhost:4200` e mostra a mesh.
 
-- [ ] **1.6 Documentar os comandos**
+- [x] **1.6 Documentar os comandos**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`: na seção "Project state", trocar o aviso de que não há código pelos comandos reais:
     - `npm run dev`, `npm test`;
     - um teste só: `npx vitest run src/logic/grid.test.ts` ou `-t "<nome>"`;
@@ -106,7 +106,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Lógica de grid com TDD (`feat/grid-logic`)
 
-- [ ] **2.1 Tipos do domínio**
+- [x] **2.1 Tipos do domínio**
   - **Criar** `src/logic/types.ts`:
     - `type Direction = 'up' | 'down' | 'left' | 'right'`
     - `type TilePos = { x: number; y: number }`
@@ -115,7 +115,7 @@ Spec: [context.md](./context.md)
     - `type MapData = { width: number; height: number; ground: number[]; blocked: boolean[]; objects: MapObject[]; spawn: TilePos }`. Os arrays têm tamanho `width * height`, e o índice é `y * width + x`.
     - `type PlayerGridState = { pos: TilePos; facing: Direction }`
 
-- [ ] **2.2 Testes do parser Tiled (falhando)**
+- [x] **2.2 Testes do parser Tiled (falhando)**
   - **Criar** `src/logic/tiledMap.test.ts` com fixtures inline: um mapa 4×3 em formato Tiled JSON, com as camadas `ground`, `collision` e `objects`. Testar que:
     - `width` e `height` vêm do JSON;
     - `ground` é a cópia de `layers[ground].data`;
@@ -127,7 +127,7 @@ Spec: [context.md](./context.md)
     - lança erro quando falta uma camada, quando `tilewidth !== 32` ou quando não há `spawn`.
   - **Alterar** `package.json`: remover `--passWithNoTests`, se existir.
 
-- [ ] **2.3 Implementar o parser**
+- [x] **2.3 Implementar o parser**
   - **Criar** `src/logic/tiledMap.ts`:
     - exportar `TILE_SIZE = 32`;
     - exportar os tipos `TiledMapJson`, um subconjunto do formato do Tiled (`width`, `height`, `tilewidth`, `tileheight`, `layers[]` com `type`, `name`, `data?` e `objects?`);
@@ -138,7 +138,7 @@ Spec: [context.md](./context.md)
     3. Percorrer `objects`, convertendo px em tiles com `Math.round`, e marcar a área ocupada.
   - **Como verificar:** os testes da 2.2 passam.
 
-- [ ] **2.4 Testes de grid e movimento (falhando)**
+- [x] **2.4 Testes de grid e movimento (falhando)**
   - **Criar** `src/logic/grid.test.ts`. Testar:
     - `DIRECTION_VECTORS`: `up = {0,-1}`, `down = {0,1}`, `left = {-1,0}`, `right = {1,0}`;
     - `isInside(map, pos)`;
@@ -148,11 +148,11 @@ Spec: [context.md](./context.md)
       - com o destino bloqueado ou fora do mapa, retorna `{ moved: false, state: { pos: original, facing: dir } }`, ou seja, vira sem andar;
       - não modifica o `state` recebido.
 
-- [ ] **2.5 Implementar grid e movimento**
+- [x] **2.5 Implementar grid e movimento**
   - **Criar** `src/logic/grid.ts` com `DIRECTION_VECTORS`, `isInside`, `isBlocked` e `tryMove`, todas funções puras e sem import de `three`.
   - **Como verificar:** os testes da 2.4 passam.
 
-- [ ] **2.6 Gerar o mapa do hub**
+- [x] **2.6 Gerar o mapa do hub**
   - **Criar** `scripts/generate-hub-map.mjs`, em Node puro e sem dependências, que escreve `public/maps/hub.json` em formato Tiled JSON (`orientation: 'orthogonal'`, `infinite: false`, `tilewidth` e `tileheight` 32, 40×30):
     - **Tileset `ground`:** `firstgid: 1`, com `1` = grama, `2` = caminho e `3` = piso de praça. Fica em `image: '../sprites/ground.png'`, que é opcional (ver 3.1).
     - **Camada `ground`:** grama em todo o mapa; caminhos em cruz com 2 tiles de largura (`x` de 19 a 20 e `y` de 14 a 15); praça de piso de 6×6 no centro.
@@ -172,7 +172,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena e mundo (`feat/scene`)
 
-- [ ] **3.1 Registro de assets e placeholders**
+- [x] **3.1 Registro de assets e placeholders**
   - **Criar** `src/world/assets.ts`:
     - `SPRITES`: registro `Record<SpriteKey, { url?: string; widthTiles: number; heightTiles: number; frames?: { cols: number; rows: number } }>`, com as chaves `ground-1`, `ground-2`, `ground-3`, `building-facility-a` a `building-facility-d`, `tree-pine`, `tree-oak` e `player`. O `player` tem `frames: { cols: 3, rows: 4 }`.
     - `loadSpriteTexture(key): THREE.Texture`, que:
@@ -185,13 +185,13 @@ Spec: [context.md](./context.md)
     - **tree:** tronco e copa em círculo, com fundo transparente;
     - **player:** sheet de 96×128, com 3 frames por 4 direções nas linhas down, left, right e up. Corpo simples, com um indicador da direção e as pernas deslocadas nos frames 1 e 2.
 
-- [ ] **3.2 Helpers de coordenadas, com teste antes**
+- [x] **3.2 Helpers de coordenadas, com teste antes**
   - **Criar** `src/logic/coords.test.ts`, testando:
     - `tileToWorld({x: 0, y: 0})` = `[0.5, 0, 0.5]`;
     - `footprintAnchor(obj)` = `[obj.x + obj.w / 2, 0, obj.y + obj.h]`, que é a base frontal da área do objeto.
   - **Criar** `src/logic/coords.ts` com essas duas funções, retornando tuplas `[number, number, number]` sem `three`.
 
-- [ ] **3.3 Store e carregamento do mapa**
+- [x] **3.3 Store e carregamento do mapa**
   - **Criar** `src/state/mapStore.ts`, um zustand com:
     - `{ map: MapData | null; status: 'idle' | 'loading' | 'ready' | 'error'; error?: string; load(url): Promise<void> }`;
     - `load`, que faz `fetch` e `parseTiledMap` e atualiza o `status`.
@@ -201,7 +201,7 @@ Spec: [context.md](./context.md)
     - mostrar "Carregando…" ou a mensagem de erro fora do Canvas;
     - renderizar `<GameCanvas />` só com `status === 'ready'`.
 
-- [ ] **3.4 Constantes, luzes e câmera fixa**
+- [x] **3.4 Constantes, luzes e câmera fixa**
   - **Criar** `src/scene/constants.ts`:
     - `CAMERA_FOV = 30`;
     - `CAMERA_OFFSET = [0, 14, 12]`;
@@ -222,7 +222,7 @@ Spec: [context.md](./context.md)
       - `target` no centro do mapa, adicionado à cena.
   - **Alterar** `src/scene/GameCanvas.tsx`: remover a mesh de teste e renderizar `<Lights />` e `<CameraRig />`.
 
-- [ ] **3.5 Chão**
+- [x] **3.5 Chão**
   - **Criar** `src/world/Ground.tsx`. Para cada id de tile presente em `map.ground`:
     - criar um `InstancedMesh` de `PlaneGeometry(1, 1)`, rotacionado -90° em X;
     - usar `meshStandardMaterial` com a textura `ground-<id>` e `receiveShadow`;
@@ -231,7 +231,7 @@ Spec: [context.md](./context.md)
     São 1200 tiles no total, em no máximo 3 draw calls.
   - **Alterar** `GameCanvas.tsx`: renderizar `<Ground map={map} />`.
 
-- [ ] **3.6 Componente de sprite com sombra**
+- [x] **3.6 Componente de sprite com sombra**
   - **Criar** `src/world/SpriteObject.tsx`:
     - **props:** `texture`, `widthTiles`, `heightTiles`, `position: [x, y, z]`;
     - **geometria:** `PlaneGeometry(w, h)` com `translate(0, h / 2, 0)`, para que a origem fique na base;
@@ -239,7 +239,7 @@ Spec: [context.md](./context.md)
     - **material:** `meshStandardMaterial` com `map`, `alphaTest = 0.5` e `transparent = false`;
     - **sombra:** `castShadow`, `receiveShadow` e `customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: texture, alphaTest: 0.5 })`, criado com `useMemo`. Com isso a sombra respeita o recorte do sprite.
 
-- [ ] **3.7 Construções e árvores**
+- [x] **3.7 Construções e árvores**
   - **Criar** `src/world/WorldObjects.tsx`. Para cada objeto de `map.objects`, renderizar um `<SpriteObject>` com:
     - `texture = loadSpriteTexture(`${kind}-${variant}`)`;
     - `position = footprintAnchor(obj)`;
@@ -251,7 +251,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Jogador (`feat/player`)
 
-- [ ] **4.1 Testes do store do jogador (falhando)**
+- [x] **4.1 Testes do store do jogador (falhando)**
   - **Criar** `src/state/playerStore.test.ts`, com um mapa fixture pequeno. Testar que:
     - `init(spawn)` define `grid.pos = spawn`, `facing = 'down'` e `moving = false`;
     - com o caminho livre, `step(map, 'right')` define `from` (posição anterior), atualiza `grid.pos`, põe `moving = true` e retorna `true`;
@@ -259,20 +259,20 @@ Spec: [context.md](./context.md)
     - `step` é ignorado enquanto `moving === true`;
     - `finishStep()` põe `moving = false`.
 
-- [ ] **4.2 Implementar o store do jogador**
+- [x] **4.2 Implementar o store do jogador**
   - **Criar** `src/state/playerStore.ts`, um zustand com:
     - `{ grid: PlayerGridState; from: TilePos; moving: boolean; init(spawn); step(map, dir): boolean; finishStep() }`;
     - `step` usando `tryMove` de `logic/grid`.
   - **Como verificar:** os testes da 4.1 passam.
 
-- [ ] **4.3 Frames de animação, com teste antes**
+- [x] **4.3 Frames de animação, com teste antes**
   - **Criar** `src/logic/spriteFrames.test.ts`. Testar que:
     - a linha do sheet vem da direção (`down` 0, `left` 1, `right` 2, `up` 3);
     - parado, a coluna é 0;
     - andando, a coluna segue a sequência `[0, 1, 0, 2]` a 8 fps, conforme o tempo `t`.
   - **Criar** `src/logic/spriteFrames.ts`: `frameFor(facing, moving, tSeconds): { col: number; row: number }`.
 
-- [ ] **4.4 Controles de teclado**
+- [x] **4.4 Controles de teclado**
   - **Criar** `src/player/controls.ts`, com o mapa de teclas no formato do `KeyboardControls` do drei:
     - `up`: `['ArrowUp', 'KeyW']`
     - `down`: `['ArrowDown', 'KeyS']`
@@ -280,7 +280,7 @@ Spec: [context.md](./context.md)
     - `right`: `['ArrowRight', 'KeyD']`
   - **Alterar** `src/scene/GameCanvas.tsx`: envolver o `<Canvas>` com `<KeyboardControls map={controlsMap}>`.
 
-- [ ] **4.5 Componente do jogador**
+- [x] **4.5 Componente do jogador**
   - **Criar** `src/player/Player.tsx`:
     - **Textura:** `loadSpriteTexture('player').clone()`, com `repeat = (1/3, 1/4)`.
     - **Inicialização:** no mount, chamar `usePlayerStore.getState().init(map.spawn)` e definir `playerVisual.set(...tileToWorld(map.spawn))` para evitar lerp da câmera a partir de `(0, 0, 0)` no primeiro frame.
@@ -295,7 +295,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `GameCanvas.tsx`: renderizar `<Player map={map} />`.
   - **Como verificar:** o jogador anda em grid, anima, vira sem andar quando bloqueado, e a câmera segue.
 
-- [ ] **4.6 Estado exposto para depuração e E2E**
+- [x] **4.6 Estado exposto para depuração e E2E**
   - **Criar** `src/debug/exposeGameState.ts`. Quando `import.meta.env.DEV`, define `window.__game = { player: () => usePlayerStore.getState(), map: () => useMapStore.getState().map }`.
   - **Criar** `src/global.d.ts`, com a declaração de tipo de `window.__game`.
   - **Alterar** `src/main.tsx`: chamar `exposeGameState()`.
@@ -304,7 +304,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Efeitos visuais (`feat/visual-fx`)
 
-- [ ] **5.1 Painel de ajuste visual**
+- [x] **5.1 Painel de ajuste visual**
   - **Criar** `src/debug/visualControls.ts`: hook `useVisualControls()` com `useControls` do leva, organizado em pastas.
 
     | Pasta | Campos |
@@ -320,16 +320,16 @@ Spec: [context.md](./context.md)
   - **Alterar** `src/scene/Lights.tsx`: ler a intensidade e a posição do hook.
   - **Alterar** `src/scene/GameCanvas.tsx`: incluir `{import.meta.env.DEV && <Perf position="top-left" />}` dentro do Canvas.
 
-- [ ] **5.2 Névoa**
+- [x] **5.2 Névoa**
   - **Alterar** `src/scene/GameCanvas.tsx`: adicionar `<color attach="background" args={[fogColor]} />` e `<fogExp2 attach="fog" args={[fogColor, fogDensity]} />`, com os valores de `useVisualControls`.
 
-- [ ] **5.3 Janelas emissivas**
+- [x] **5.3 Janelas emissivas**
   - **Alterar** `src/world/SpriteObject.tsx`: aceitar `children`, renderizados dentro do grupo.
   - **Alterar** `src/world/WorldObjects.tsx`. Em cada `building`, adicionar como filho um plano das janelas:
     - posicionado a `z + 0.01`, sobre a área das janelas do placeholder;
     - `meshBasicMaterial`, `toneMapped = false` e cor `[2.5, 2.0, 1.2]`, acima de 1 para passar do limiar do bloom.
 
-- [ ] **5.4 Pós-processamento**
+- [x] **5.4 Pós-processamento**
   - **Criar** `src/scene/Effects.tsx` com um `<EffectComposer multisampling={0}>` contendo:
     - `<Bloom mipmapBlur luminanceThreshold={threshold} intensity={intensity} />`;
     - `<DepthOfField ref={dofRef} focalLength bokehScale />`, com `dofRef.current.target.copy(playerVisual)` atualizado no `useFrame`;
@@ -337,7 +337,7 @@ Spec: [context.md](./context.md)
     - `<ToneMapping mode={ToneMappingMode.ACES_FILMIC} />`.
   - **Alterar** `GameCanvas.tsx`: renderizar `<Effects />` por último.
 
-- [ ] **5.5 Partículas de poeira**
+- [x] **5.5 Partículas de poeira**
   - **Criar** `src/scene/particles/dustShader.ts` com `vertexShader` e `fragmentShader`:
     - **uniforms:** `uTime`, `uSpeed`, `uSize`, `uColor`;
     - **vértice:** deriva com `sin(uTime * uSpeed + aSeed * 6.28)` em xz e flutuação em y; `gl_PointSize` com atenuação por distância;
@@ -355,7 +355,7 @@ Spec: [context.md](./context.md)
 
 Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcleo (`types.ts`, `ports.ts`, `contract/`, `fake/`) é TypeScript puro, sem `three`, React ou `@pkmn/*`. A lógica real de batalhas entra isolada em `src/battle/adapters/pkmn/` usando `@pkmn/sim` e `@pkmn/protocol` (decisão T10), passando pela mesma suíte de contrato e rodando num Web Worker.
 
-- [ ] **6.1 Tipos e portas**
+- [x] **6.1 Tipos e portas**
   - **Criar** `src/battle/types.ts`:
     - `type Side = 'p1' | 'p2'`
     - `type Seed = [number, number, number, number]`
@@ -376,7 +376,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
     - `type EngineBundle = { engine: BattleEngine; dex: CreatureDex }`.
     - `type EngineFactory = () => EngineBundle | Promise<EngineBundle>`.
 
-- [ ] **6.2 Suíte de contrato (falhando)**
+- [x] **6.2 Suíte de contrato (falhando)**
   - **Criar** `src/battle/contract/engineContract.ts`: exporta `describeEngineContract(name: string, factory: EngineFactory, fixture: BattleOptions)`, que registra com `describe`/`it` do vitest os testes que **todo** adaptador precisa passar:
     - `start` devolve `start` como primeiro evento e um `switch` por lado;
     - depois do `start`, `request('p1')` e `request('p2')` não são `null` e listam pelo menos uma ação;
@@ -389,7 +389,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/fake/fakeEngine.test.ts`: chama `describeEngineContract('fake', createFakeEngine, FAKE_FIXTURE)`. Falha porque o motor ainda não existe.
   - **Como:** o arquivo de contrato não termina em `.test.ts`, então não roda sozinho; ele é reaproveitado pelo teste de cada adaptador.
 
-- [ ] **6.3 Motor falso**
+- [x] **6.3 Motor falso**
   - **Criar** `src/battle/fake/fakeDex.ts`: `CreatureDex` com 2 placeholders genéricos, `placeholder-a` e `placeholder-b`, com `spriteKey: 'player'` (reaproveita a textura existente) e status fixos. Não representam nenhuma espécie.
   - **Criar** `src/battle/fake/rng.ts`: PRNG `sfc32(seed: Seed)` puro, que devolve `() => number` em `[0, 1)`.
   - **Criar** `src/battle/fake/fakeEngine.ts`: `createFakeEngine(): EngineBundle`. Regras mínimas, só para exercitar a porta:
@@ -401,14 +401,14 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/fake/fixture.ts`: `FAKE_FIXTURE: BattleOptions` com `format: 'fake-singles'`, seed fixo e 2 criaturas por time.
   - **Como verificar:** os testes da 6.2 passam.
 
-- [ ] **6.4 Instalar `@pkmn/sim` e `@pkmn/protocol` + testes do adaptador (falhando)**
+- [x] **6.4 Instalar `@pkmn/sim` e `@pkmn/protocol` + testes do adaptador (falhando)**
   - **Alterar** `package.json`: rodar `npm i @pkmn/sim @pkmn/protocol`.
   - **Alterar** `vite.config.ts`: adicionar `optimizeDeps: { include: ['@pkmn/sim', '@pkmn/protocol'] }` para garantir pre-bundling limpo dos módulos CJS/ESM no dev server.
   - **Criar** `src/battle/adapters/pkmn/fixture.ts`: `PKMN_FIXTURE: BattleOptions` com `format: 'gen9customgame'` (mecânicas modernas), `seed: [1, 2, 3, 4]` e 2 criaturas por time com golpes de dano determinísticos.
   - **Criar** `src/battle/adapters/pkmn/protocolMapper.test.ts`: testes unitários (falhando) da tradução de linhas do protocolo do `@pkmn/sim` via `@pkmn/protocol` (`|start|`, `|turn|`, `|switch|`, `|move|`, `|-damage|` com `hp/maxHp` e `0 fnt`, `|faint|`, `|win|`, `|tie|`) para `BattleEvent[]`.
   - **Criar** `src/battle/adapters/pkmn/pkmnEngine.test.ts`: chama `describeEngineContract('pkmn', createPkmnEngine, PKMN_FIXTURE)`. Falha porque o adaptador ainda não existe.
 
-- [ ] **6.5 Implementar o adaptador `@pkmn/sim`**
+- [x] **6.5 Implementar o adaptador `@pkmn/sim`**
   - **Criar** `src/battle/adapters/pkmn/pkmnDex.ts`: `createPkmnDex(format: string): CreatureDex`, lendo espécies de `Dex.forFormat(format)` do `@pkmn/sim` e mapeando para `CreatureInfo` (`id`, `name`, `types`, `baseStats`, `spriteKey: 'player'` como fallback até entrarem sprites de batalha).
   - **Criar** `src/battle/adapters/pkmn/protocolMapper.ts`: `mapProtocolChunk(chunk: string): BattleEvent[]`, usando `Protocol.parse` do `@pkmn/protocol` para converter as linhas do stream omnisciente em `BattleEvent[]` sem parsing manual de strings; converte `p1a: ...` / `p2a: ...` em `Side` e `hp/maxHp` / `0 fnt` em `{ hp, maxHp }`.
   - **Criar** `src/battle/adapters/pkmn/pkmnEngine.ts`: `createPkmnEngine(): EngineBundle`, encapsulando `BattleStreams.BattleStream`, `BattleStreams.getPlayerStreams` e `Teams.pack` do `@pkmn/sim`:
@@ -421,7 +421,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/adapters/pkmn/index.ts`: re-exporta apenas `createPkmnEngine` e `PKMN_FIXTURE` (nenhum tipo de `@pkmn/sim` ou `@pkmn/protocol` vaza para fora da pasta).
   - **Como verificar:** os testes da 6.4 (`protocolMapper.test.ts` e `pkmnEngine.test.ts`) passam.
 
-- [ ] **6.6 Registro de motores (teste antes)**
+- [x] **6.6 Registro de motores (teste antes)**
   - **Criar** `src/battle/registry.test.ts`. Testar que:
     - `await createBattleEngine('fake')` e `await createBattleEngine('pkmn')` devolvem `{ engine, dex }`;
     - um nome desconhecido rejeita listando os nomes válidos (`fake`, `pkmn`);
@@ -430,7 +430,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/env.d.ts`: amplia `ImportMetaEnv` com `readonly VITE_BATTLE_ENGINE?: string`.
   - **Criar** `.env.example` com `VITE_BATTLE_ENGINE=pkmn`. O `.gitignore` ignora `.env*`, então adicionar a exceção `!.env.example`.
 
-- [ ] **6.7 Execução em Web Worker**
+- [x] **6.7 Execução em Web Worker**
   - **Alterar** `package.json`: rodar `npm i comlink`.
   - **Criar** `src/battle/worker/battle.worker.ts`: expõe via `Comlink.expose` um controlador de worker com `init(kind?: string): Promise<void>` (instancia o motor via `createBattleEngine(kind)` dentro do worker, mantendo o peso do `@pkmn/sim` fora da main thread) e repassa `start`, `request`, `choose` e `dispose`.
   - **Criar** `src/battle/worker/createWorkerEngine.ts`: `async createWorkerEngine(kind?: string): Promise<{ engine: BattleEngine; terminate(): void }>`, com `new Worker(new URL('./battle.worker.ts', import.meta.url), { type: 'module' })`, `Comlink.wrap` e `await proxy.init(kind)`.
@@ -438,7 +438,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Alterar** `src/debug/exposeGameState.ts` e `src/global.d.ts`: adicionar `window.__game.battleSmoke(engine?: 'fake' | 'pkmn'): Promise<BattleEvent['type'][]>`, que cria o motor no worker (padrão `'pkmn'`), roda o fixture correspondente (`PKMN_FIXTURE` ou `FAKE_FIXTURE`) escolhendo sempre a primeira ação habilitada (ou a primeira troca válida com `!fainted && !active`, se `forceSwitch`) até o `end`, chama `terminate` e devolve a lista de tipos de evento.
   - **Como verificar:** no console do Chrome em modo dev, `await __game.battleSmoke('fake')` e `await __game.battleSmoke('pkmn')` terminam com `'end'` sem travar a renderização. O E2E da 7.1 cobre isso.
 
-- [ ] **6.8 Guia do adaptador**
+- [x] **6.8 Guia do adaptador**
   - **Criar** `src/battle/README.md`, explicando:
     - as portas `BattleEngine` e `CreatureDex`, e por que são assíncronas (worker);
     - como o adaptador `@pkmn/sim` em `src/battle/adapters/pkmn/` implementa as portas usando `@pkmn/protocol` sem vazar tipos externos;
@@ -449,7 +449,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
 
 ## Fase 7 — E2E e documentação (`feat/e2e`)
 
-- [ ] **7.1 Testes E2E de exploração**
+- [x] **7.1 Testes E2E de exploração**
   - **Criar** `e2e/explore.spec.ts`:
     - **Antes de cada teste:** `page.goto('/')`, esperar o `canvas` ficar visível e `await page.waitForFunction(() => window.__game?.map())`.
     - **Console limpo:** durante o carregamento não aparece nenhum `console.error`, verificado com `page.on('console')`.
@@ -459,7 +459,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
     - **Motores de batalha no worker:** `await page.evaluate(() => window.__game.battleSmoke('fake'))` e `await page.evaluate(() => window.__game.battleSmoke('pkmn'))` devolvem listas que começam com `'start'` e terminam com `'end'` sem erros no console (valida o bundle do `@pkmn/sim` no Chrome real).
   - **Como verificar:** `npm run e2e` passa.
 
-- [ ] **7.2 Atualizar o CLAUDE.md e o AGENTS.md**
+- [x] **7.2 Atualizar o CLAUDE.md e o AGENTS.md**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`: trocar a seção "Planned stack" por uma de arquitetura que explique:
     - `logic/` é puro e testado; `scene/`, `world/` e `player/` são a camada R3F;
     - `playerVisual` é a ponte entre jogador, câmera e DoF;
@@ -471,13 +471,13 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
 
 ## Release (`release/001-mvp`)
 
-- [ ] **R.1 Merge das fases**
+- [x] **R.1 Merge das fases**
   - **Como:**
     1. `git checkout main && git checkout -b release/001-mvp`.
     2. Fazer `git merge --no-ff` das branches `feat/setup`, `feat/grid-logic`, `feat/scene`, `feat/player`, `feat/visual-fx`, `feat/battle-core` e `feat/e2e`, nessa ordem.
     3. Rodar `npm run lint && npm test && npm run build`.
 
-- [ ] **R.2 Teste manual no Chrome (localhost:4200)**
+- [x] **R.2 Teste manual no Chrome (localhost:4200)**
   - Subir com `npm run dev` e conferir:
     - o mapa carrega;
     - as sombras dos sprites saem recortadas;
