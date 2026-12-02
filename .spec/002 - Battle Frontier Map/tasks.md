@@ -85,7 +85,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — CLI de importação da Battle Frontier (`feat/frontier-importer`)
 
-- [ ] **2.1 Helper para garantir o clone do `pokeemerald-expansion`**
+- [x] **2.1 Helper para garantir o clone do `pokeemerald-expansion`**
   - **Criar** `scripts/pokeemerald/ensureRepo.ts`:
     - se `process.env.POKEEMERALD_DIR` estiver definido e existir, retorna esse caminho;
     - caso contrário, verifica `vendor/pokeemerald-expansion/`; se não existir, executa `git clone --depth 1 https://github.com/rh-hideout/pokeemerald-expansion.git vendor/pokeemerald-expansion` com log claro de progresso;
