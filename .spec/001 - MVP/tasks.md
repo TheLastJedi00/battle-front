@@ -251,7 +251,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Jogador (`feat/player`)
 
-- [ ] **4.1 Testes do store do jogador (falhando)**
+- [x] **4.1 Testes do store do jogador (falhando)**
   - **Criar** `src/state/playerStore.test.ts`, com um mapa fixture pequeno. Testar que:
     - `init(spawn)` define `grid.pos = spawn`, `facing = 'down'` e `moving = false`;
     - com o caminho livre, `step(map, 'right')` define `from` (posição anterior), atualiza `grid.pos`, põe `moving = true` e retorna `true`;
