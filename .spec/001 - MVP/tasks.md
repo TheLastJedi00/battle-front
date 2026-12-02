@@ -272,7 +272,7 @@ Spec: [context.md](./context.md)
     - andando, a coluna segue a sequência `[0, 1, 0, 2]` a 8 fps, conforme o tempo `t`.
   - **Criar** `src/logic/spriteFrames.ts`: `frameFor(facing, moving, tSeconds): { col: number; row: number }`.
 
-- [ ] **4.4 Controles de teclado**
+- [x] **4.4 Controles de teclado**
   - **Criar** `src/player/controls.ts`, com o mapa de teclas no formato do `KeyboardControls` do drei:
     - `up`: `['ArrowUp', 'KeyW']`
     - `down`: `['ArrowDown', 'KeyS']`
