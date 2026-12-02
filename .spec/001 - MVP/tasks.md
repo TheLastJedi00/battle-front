@@ -320,7 +320,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `src/scene/Lights.tsx`: ler a intensidade e a posição do hook.
   - **Alterar** `src/scene/GameCanvas.tsx`: incluir `{import.meta.env.DEV && <Perf position="top-left" />}` dentro do Canvas.
 
-- [ ] **5.2 Névoa**
+- [x] **5.2 Névoa**
   - **Alterar** `src/scene/GameCanvas.tsx`: adicionar `<color attach="background" args={[fogColor]} />` e `<fogExp2 attach="fog" args={[fogColor, fogDensity]} />`, com os valores de `useVisualControls`.
 
 - [ ] **5.3 Janelas emissivas**

@@ -1,6 +1,7 @@
 import { KeyboardControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { Perf } from 'r3f-perf'
+import { useVisualControls } from '../debug/visualControls'
 import type { MapData } from '../logic/types'
 import { controlsMap } from '../player/controls'
 import { Player } from '../player/Player'
@@ -13,11 +14,22 @@ type GameCanvasProps = {
   map: MapData
 }
 
+function SceneFog() {
+  const { fogColor, fogDensity } = useVisualControls()
+  return (
+    <>
+      <color attach="background" args={[fogColor]} />
+      <fogExp2 attach="fog" args={[fogColor, fogDensity]} />
+    </>
+  )
+}
+
 export function GameCanvas({ map }: GameCanvasProps) {
   return (
     <KeyboardControls map={controlsMap}>
       <Canvas shadows gl={{ antialias: false }} dpr={[1, 2]}>
         {import.meta.env.DEV && <Perf position="top-left" />}
+        <SceneFog />
         <Lights map={map} />
         <CameraRig />
         <Ground map={map} />
