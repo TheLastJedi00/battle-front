@@ -70,7 +70,7 @@ Spec: [context.md](./context.md)
     - `canvas { image-rendering: pixelated; }`.
   - **Como:** rodar `npm i -D vite @vitejs/plugin-react typescript @types/react @types/react-dom` e depois `npm i react react-dom`.
 
-- [ ] **1.3 Instalar as dependências de runtime**
+- [x] **1.3 Instalar as dependências de runtime**
   - **Alterar** `package.json`. Rodar `npm i three @react-three/fiber @react-three/drei @react-three/postprocessing postprocessing zustand` e `npm i -D @types/three`.
   - O `@react-three/fiber` v9 exige React 19. Confirmar que o `react` instalado é a v19.
 
