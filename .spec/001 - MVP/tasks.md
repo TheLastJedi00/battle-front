@@ -471,13 +471,13 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
 
 ## Release (`release/001-mvp`)
 
-- [ ] **R.1 Merge das fases**
+- [x] **R.1 Merge das fases**
   - **Como:**
     1. `git checkout main && git checkout -b release/001-mvp`.
     2. Fazer `git merge --no-ff` das branches `feat/setup`, `feat/grid-logic`, `feat/scene`, `feat/player`, `feat/visual-fx`, `feat/battle-core` e `feat/e2e`, nessa ordem.
     3. Rodar `npm run lint && npm test && npm run build`.
 
-- [ ] **R.2 Teste manual no Chrome (localhost:4200)**
+- [x] **R.2 Teste manual no Chrome (localhost:4200)**
   - Subir com `npm run dev` e conferir:
     - o mapa carrega;
     - as sombras dos sprites saem recortadas;
