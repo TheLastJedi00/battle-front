@@ -355,7 +355,7 @@ Spec: [context.md](./context.md)
 
 Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcleo (`types.ts`, `ports.ts`, `contract/`, `fake/`) é TypeScript puro, sem `three`, React ou `@pkmn/*`. A lógica real de batalhas entra isolada em `src/battle/adapters/pkmn/` usando `@pkmn/sim` e `@pkmn/protocol` (decisão T10), passando pela mesma suíte de contrato e rodando num Web Worker.
 
-- [ ] **6.1 Tipos e portas**
+- [x] **6.1 Tipos e portas**
   - **Criar** `src/battle/types.ts`:
     - `type Side = 'p1' | 'p2'`
     - `type Seed = [number, number, number, number]`
@@ -376,7 +376,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
     - `type EngineBundle = { engine: BattleEngine; dex: CreatureDex }`.
     - `type EngineFactory = () => EngineBundle | Promise<EngineBundle>`.
 
-- [ ] **6.2 Suíte de contrato (falhando)**
+- [x] **6.2 Suíte de contrato (falhando)**
   - **Criar** `src/battle/contract/engineContract.ts`: exporta `describeEngineContract(name: string, factory: EngineFactory, fixture: BattleOptions)`, que registra com `describe`/`it` do vitest os testes que **todo** adaptador precisa passar:
     - `start` devolve `start` como primeiro evento e um `switch` por lado;
     - depois do `start`, `request('p1')` e `request('p2')` não são `null` e listam pelo menos uma ação;
@@ -389,7 +389,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/fake/fakeEngine.test.ts`: chama `describeEngineContract('fake', createFakeEngine, FAKE_FIXTURE)`. Falha porque o motor ainda não existe.
   - **Como:** o arquivo de contrato não termina em `.test.ts`, então não roda sozinho; ele é reaproveitado pelo teste de cada adaptador.
 
-- [ ] **6.3 Motor falso**
+- [x] **6.3 Motor falso**
   - **Criar** `src/battle/fake/fakeDex.ts`: `CreatureDex` com 2 placeholders genéricos, `placeholder-a` e `placeholder-b`, com `spriteKey: 'player'` (reaproveita a textura existente) e status fixos. Não representam nenhuma espécie.
   - **Criar** `src/battle/fake/rng.ts`: PRNG `sfc32(seed: Seed)` puro, que devolve `() => number` em `[0, 1)`.
   - **Criar** `src/battle/fake/fakeEngine.ts`: `createFakeEngine(): EngineBundle`. Regras mínimas, só para exercitar a porta:
@@ -401,14 +401,14 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/fake/fixture.ts`: `FAKE_FIXTURE: BattleOptions` com `format: 'fake-singles'`, seed fixo e 2 criaturas por time.
   - **Como verificar:** os testes da 6.2 passam.
 
-- [ ] **6.4 Instalar `@pkmn/sim` e `@pkmn/protocol` + testes do adaptador (falhando)**
+- [x] **6.4 Instalar `@pkmn/sim` e `@pkmn/protocol` + testes do adaptador (falhando)**
   - **Alterar** `package.json`: rodar `npm i @pkmn/sim @pkmn/protocol`.
   - **Alterar** `vite.config.ts`: adicionar `optimizeDeps: { include: ['@pkmn/sim', '@pkmn/protocol'] }` para garantir pre-bundling limpo dos módulos CJS/ESM no dev server.
   - **Criar** `src/battle/adapters/pkmn/fixture.ts`: `PKMN_FIXTURE: BattleOptions` com `format: 'gen9customgame'` (mecânicas modernas), `seed: [1, 2, 3, 4]` e 2 criaturas por time com golpes de dano determinísticos.
   - **Criar** `src/battle/adapters/pkmn/protocolMapper.test.ts`: testes unitários (falhando) da tradução de linhas do protocolo do `@pkmn/sim` via `@pkmn/protocol` (`|start|`, `|turn|`, `|switch|`, `|move|`, `|-damage|` com `hp/maxHp` e `0 fnt`, `|faint|`, `|win|`, `|tie|`) para `BattleEvent[]`.
   - **Criar** `src/battle/adapters/pkmn/pkmnEngine.test.ts`: chama `describeEngineContract('pkmn', createPkmnEngine, PKMN_FIXTURE)`. Falha porque o adaptador ainda não existe.
 
-- [ ] **6.5 Implementar o adaptador `@pkmn/sim`**
+- [x] **6.5 Implementar o adaptador `@pkmn/sim`**
   - **Criar** `src/battle/adapters/pkmn/pkmnDex.ts`: `createPkmnDex(format: string): CreatureDex`, lendo espécies de `Dex.forFormat(format)` do `@pkmn/sim` e mapeando para `CreatureInfo` (`id`, `name`, `types`, `baseStats`, `spriteKey: 'player'` como fallback até entrarem sprites de batalha).
   - **Criar** `src/battle/adapters/pkmn/protocolMapper.ts`: `mapProtocolChunk(chunk: string): BattleEvent[]`, usando `Protocol.parse` do `@pkmn/protocol` para converter as linhas do stream omnisciente em `BattleEvent[]` sem parsing manual de strings; converte `p1a: ...` / `p2a: ...` em `Side` e `hp/maxHp` / `0 fnt` em `{ hp, maxHp }`.
   - **Criar** `src/battle/adapters/pkmn/pkmnEngine.ts`: `createPkmnEngine(): EngineBundle`, encapsulando `BattleStreams.BattleStream`, `BattleStreams.getPlayerStreams` e `Teams.pack` do `@pkmn/sim`:
@@ -421,7 +421,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/adapters/pkmn/index.ts`: re-exporta apenas `createPkmnEngine` e `PKMN_FIXTURE` (nenhum tipo de `@pkmn/sim` ou `@pkmn/protocol` vaza para fora da pasta).
   - **Como verificar:** os testes da 6.4 (`protocolMapper.test.ts` e `pkmnEngine.test.ts`) passam.
 
-- [ ] **6.6 Registro de motores (teste antes)**
+- [x] **6.6 Registro de motores (teste antes)**
   - **Criar** `src/battle/registry.test.ts`. Testar que:
     - `await createBattleEngine('fake')` e `await createBattleEngine('pkmn')` devolvem `{ engine, dex }`;
     - um nome desconhecido rejeita listando os nomes válidos (`fake`, `pkmn`);
@@ -430,7 +430,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/env.d.ts`: amplia `ImportMetaEnv` com `readonly VITE_BATTLE_ENGINE?: string`.
   - **Criar** `.env.example` com `VITE_BATTLE_ENGINE=pkmn`. O `.gitignore` ignora `.env*`, então adicionar a exceção `!.env.example`.
 
-- [ ] **6.7 Execução em Web Worker**
+- [x] **6.7 Execução em Web Worker**
   - **Alterar** `package.json`: rodar `npm i comlink`.
   - **Criar** `src/battle/worker/battle.worker.ts`: expõe via `Comlink.expose` um controlador de worker com `init(kind?: string): Promise<void>` (instancia o motor via `createBattleEngine(kind)` dentro do worker, mantendo o peso do `@pkmn/sim` fora da main thread) e repassa `start`, `request`, `choose` e `dispose`.
   - **Criar** `src/battle/worker/createWorkerEngine.ts`: `async createWorkerEngine(kind?: string): Promise<{ engine: BattleEngine; terminate(): void }>`, com `new Worker(new URL('./battle.worker.ts', import.meta.url), { type: 'module' })`, `Comlink.wrap` e `await proxy.init(kind)`.
@@ -438,7 +438,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Alterar** `src/debug/exposeGameState.ts` e `src/global.d.ts`: adicionar `window.__game.battleSmoke(engine?: 'fake' | 'pkmn'): Promise<BattleEvent['type'][]>`, que cria o motor no worker (padrão `'pkmn'`), roda o fixture correspondente (`PKMN_FIXTURE` ou `FAKE_FIXTURE`) escolhendo sempre a primeira ação habilitada (ou a primeira troca válida com `!fainted && !active`, se `forceSwitch`) até o `end`, chama `terminate` e devolve a lista de tipos de evento.
   - **Como verificar:** no console do Chrome em modo dev, `await __game.battleSmoke('fake')` e `await __game.battleSmoke('pkmn')` terminam com `'end'` sem travar a renderização. O E2E da 7.1 cobre isso.
 
-- [ ] **6.8 Guia do adaptador**
+- [x] **6.8 Guia do adaptador**
   - **Criar** `src/battle/README.md`, explicando:
     - as portas `BattleEngine` e `CreatureDex`, e por que são assíncronas (worker);
     - como o adaptador `@pkmn/sim` em `src/battle/adapters/pkmn/` implementa as portas usando `@pkmn/protocol` sem vazar tipos externos;

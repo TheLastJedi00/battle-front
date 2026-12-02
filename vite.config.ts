@@ -3,6 +3,12 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  optimizeDeps: {
+    include: ['@pkmn/sim', '@pkmn/protocol'],
+  },
+  worker: {
+    format: 'es',
+  },
   server: {
     port: 4200,
     strictPort: true,
