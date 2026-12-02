@@ -106,7 +106,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Lógica de grid com TDD (`feat/grid-logic`)
 
-- [ ] **2.1 Tipos do domínio**
+- [x] **2.1 Tipos do domínio**
   - **Criar** `src/logic/types.ts`:
     - `type Direction = 'up' | 'down' | 'left' | 'right'`
     - `type TilePos = { x: number; y: number }`
