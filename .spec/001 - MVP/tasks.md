@@ -172,7 +172,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena e mundo (`feat/scene`)
 
-- [ ] **3.1 Registro de assets e placeholders**
+- [x] **3.1 Registro de assets e placeholders**
   - **Criar** `src/world/assets.ts`:
     - `SPRITES`: registro `Record<SpriteKey, { url?: string; widthTiles: number; heightTiles: number; frames?: { cols: number; rows: number } }>`, com as chaves `ground-1`, `ground-2`, `ground-3`, `building-facility-a` a `building-facility-d`, `tree-pine`, `tree-oak` e `player`. O `player` tem `frames: { cols: 3, rows: 4 }`.
     - `loadSpriteTexture(key): THREE.Texture`, que:
