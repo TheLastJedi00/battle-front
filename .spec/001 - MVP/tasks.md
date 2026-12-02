@@ -304,7 +304,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Efeitos visuais (`feat/visual-fx`)
 
-- [ ] **5.1 Painel de ajuste visual**
+- [x] **5.1 Painel de ajuste visual**
   - **Criar** `src/debug/visualControls.ts`: hook `useVisualControls()` com `useControls` do leva, organizado em pastas.
 
     | Pasta | Campos |
@@ -320,16 +320,16 @@ Spec: [context.md](./context.md)
   - **Alterar** `src/scene/Lights.tsx`: ler a intensidade e a posição do hook.
   - **Alterar** `src/scene/GameCanvas.tsx`: incluir `{import.meta.env.DEV && <Perf position="top-left" />}` dentro do Canvas.
 
-- [ ] **5.2 Névoa**
+- [x] **5.2 Névoa**
   - **Alterar** `src/scene/GameCanvas.tsx`: adicionar `<color attach="background" args={[fogColor]} />` e `<fogExp2 attach="fog" args={[fogColor, fogDensity]} />`, com os valores de `useVisualControls`.
 
-- [ ] **5.3 Janelas emissivas**
+- [x] **5.3 Janelas emissivas**
   - **Alterar** `src/world/SpriteObject.tsx`: aceitar `children`, renderizados dentro do grupo.
   - **Alterar** `src/world/WorldObjects.tsx`. Em cada `building`, adicionar como filho um plano das janelas:
     - posicionado a `z + 0.01`, sobre a área das janelas do placeholder;
     - `meshBasicMaterial`, `toneMapped = false` e cor `[2.5, 2.0, 1.2]`, acima de 1 para passar do limiar do bloom.
 
-- [ ] **5.4 Pós-processamento**
+- [x] **5.4 Pós-processamento**
   - **Criar** `src/scene/Effects.tsx` com um `<EffectComposer multisampling={0}>` contendo:
     - `<Bloom mipmapBlur luminanceThreshold={threshold} intensity={intensity} />`;
     - `<DepthOfField ref={dofRef} focalLength bokehScale />`, com `dofRef.current.target.copy(playerVisual)` atualizado no `useFrame`;
@@ -337,7 +337,7 @@ Spec: [context.md](./context.md)
     - `<ToneMapping mode={ToneMappingMode.ACES_FILMIC} />`.
   - **Alterar** `GameCanvas.tsx`: renderizar `<Effects />` por último.
 
-- [ ] **5.5 Partículas de poeira**
+- [x] **5.5 Partículas de poeira**
   - **Criar** `src/scene/particles/dustShader.ts` com `vertexShader` e `fragmentShader`:
     - **uniforms:** `uTime`, `uSpeed`, `uSize`, `uColor`;
     - **vértice:** deriva com `sin(uTime * uSpeed + aSeed * 6.28)` em xz e flutuação em y; `gl_PointSize` com atenuação por distância;

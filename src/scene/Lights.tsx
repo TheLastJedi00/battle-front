@@ -1,13 +1,14 @@
 import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
+import { useVisualControls } from '../debug/visualControls'
 import type { MapData } from '../logic/types'
-import { LIGHT_DEFAULTS } from './constants'
 
 type LightsProps = {
   map: MapData
 }
 
 export function Lights({ map }: LightsProps) {
+  const { sunIntensity, ambient, sunPosition } = useVisualControls()
   const centerX = map.width / 2
   const centerZ = map.height / 2
 
@@ -22,16 +23,16 @@ export function Lights({ map }: LightsProps) {
     target.updateMatrixWorld()
   }, [target, centerX, centerZ])
 
-  const [sx, sy, sz] = LIGHT_DEFAULTS.sunPosition
+  const [sx, sy, sz] = sunPosition
 
   return (
     <>
-      <ambientLight intensity={LIGHT_DEFAULTS.ambient} />
+      <ambientLight intensity={ambient} />
       <hemisphereLight args={['#9fb4ff', '#3a2f25', 0.4]} />
       <primitive object={target} />
       <directionalLight
         castShadow
-        intensity={LIGHT_DEFAULTS.sunIntensity}
+        intensity={sunIntensity}
         position={[centerX + sx, sy, centerZ + sz]}
         target={target}
         shadow-mapSize-width={2048}
