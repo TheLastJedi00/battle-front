@@ -106,7 +106,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Lógica de grid com TDD (`feat/grid-logic`)
 
-- [ ] **2.1 Tipos do domínio**
+- [x] **2.1 Tipos do domínio**
   - **Criar** `src/logic/types.ts`:
     - `type Direction = 'up' | 'down' | 'left' | 'right'`
     - `type TilePos = { x: number; y: number }`
@@ -115,7 +115,7 @@ Spec: [context.md](./context.md)
     - `type MapData = { width: number; height: number; ground: number[]; blocked: boolean[]; objects: MapObject[]; spawn: TilePos }`. Os arrays têm tamanho `width * height`, e o índice é `y * width + x`.
     - `type PlayerGridState = { pos: TilePos; facing: Direction }`
 
-- [ ] **2.2 Testes do parser Tiled (falhando)**
+- [x] **2.2 Testes do parser Tiled (falhando)**
   - **Criar** `src/logic/tiledMap.test.ts` com fixtures inline: um mapa 4×3 em formato Tiled JSON, com as camadas `ground`, `collision` e `objects`. Testar que:
     - `width` e `height` vêm do JSON;
     - `ground` é a cópia de `layers[ground].data`;
@@ -127,7 +127,7 @@ Spec: [context.md](./context.md)
     - lança erro quando falta uma camada, quando `tilewidth !== 32` ou quando não há `spawn`.
   - **Alterar** `package.json`: remover `--passWithNoTests`, se existir.
 
-- [ ] **2.3 Implementar o parser**
+- [x] **2.3 Implementar o parser**
   - **Criar** `src/logic/tiledMap.ts`:
     - exportar `TILE_SIZE = 32`;
     - exportar os tipos `TiledMapJson`, um subconjunto do formato do Tiled (`width`, `height`, `tilewidth`, `tileheight`, `layers[]` com `type`, `name`, `data?` e `objects?`);
@@ -138,7 +138,7 @@ Spec: [context.md](./context.md)
     3. Percorrer `objects`, convertendo px em tiles com `Math.round`, e marcar a área ocupada.
   - **Como verificar:** os testes da 2.2 passam.
 
-- [ ] **2.4 Testes de grid e movimento (falhando)**
+- [x] **2.4 Testes de grid e movimento (falhando)**
   - **Criar** `src/logic/grid.test.ts`. Testar:
     - `DIRECTION_VECTORS`: `up = {0,-1}`, `down = {0,1}`, `left = {-1,0}`, `right = {1,0}`;
     - `isInside(map, pos)`;
@@ -148,11 +148,11 @@ Spec: [context.md](./context.md)
       - com o destino bloqueado ou fora do mapa, retorna `{ moved: false, state: { pos: original, facing: dir } }`, ou seja, vira sem andar;
       - não modifica o `state` recebido.
 
-- [ ] **2.5 Implementar grid e movimento**
+- [x] **2.5 Implementar grid e movimento**
   - **Criar** `src/logic/grid.ts` com `DIRECTION_VECTORS`, `isInside`, `isBlocked` e `tryMove`, todas funções puras e sem import de `three`.
   - **Como verificar:** os testes da 2.4 passam.
 
-- [ ] **2.6 Gerar o mapa do hub**
+- [x] **2.6 Gerar o mapa do hub**
   - **Criar** `scripts/generate-hub-map.mjs`, em Node puro e sem dependências, que escreve `public/maps/hub.json` em formato Tiled JSON (`orientation: 'orthogonal'`, `infinite: false`, `tilewidth` e `tileheight` 32, 40×30):
     - **Tileset `ground`:** `firstgid: 1`, com `1` = grama, `2` = caminho e `3` = piso de praça. Fica em `image: '../sprites/ground.png'`, que é opcional (ver 3.1).
     - **Camada `ground`:** grama em todo o mapa; caminhos em cruz com 2 tiles de largura (`x` de 19 a 20 e `y` de 14 a 15); praça de piso de 6×6 no centro.
