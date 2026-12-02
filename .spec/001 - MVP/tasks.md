@@ -295,7 +295,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `GameCanvas.tsx`: renderizar `<Player map={map} />`.
   - **Como verificar:** o jogador anda em grid, anima, vira sem andar quando bloqueado, e a câmera segue.
 
-- [ ] **4.6 Estado exposto para depuração e E2E**
+- [x] **4.6 Estado exposto para depuração e E2E**
   - **Criar** `src/debug/exposeGameState.ts`. Quando `import.meta.env.DEV`, define `window.__game = { player: () => usePlayerStore.getState(), map: () => useMapStore.getState().map }`.
   - **Criar** `src/global.d.ts`, com a declaração de tipo de `window.__game`.
   - **Alterar** `src/main.tsx`: chamar `exposeGameState()`.
