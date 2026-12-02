@@ -152,7 +152,7 @@ Spec: [context.md](./context.md)
   - **Criar** `src/logic/grid.ts` com `DIRECTION_VECTORS`, `isInside`, `isBlocked` e `tryMove`, todas funções puras e sem import de `three`.
   - **Como verificar:** os testes da 2.4 passam.
 
-- [ ] **2.6 Gerar o mapa do hub**
+- [x] **2.6 Gerar o mapa do hub**
   - **Criar** `scripts/generate-hub-map.mjs`, em Node puro e sem dependências, que escreve `public/maps/hub.json` em formato Tiled JSON (`orientation: 'orthogonal'`, `infinite: false`, `tilewidth` e `tileheight` 32, 40×30):
     - **Tileset `ground`:** `firstgid: 1`, com `1` = grama, `2` = caminho e `3` = piso de praça. Fica em `image: '../sprites/ground.png'`, que é opcional (ver 3.1).
     - **Camada `ground`:** grama em todo o mapa; caminhos em cruz com 2 tiles de largura (`x` de 19 a 20 e `y` de 14 a 15); praça de piso de 6×6 no centro.
