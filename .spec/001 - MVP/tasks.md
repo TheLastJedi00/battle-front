@@ -231,7 +231,7 @@ Spec: [context.md](./context.md)
     São 1200 tiles no total, em no máximo 3 draw calls.
   - **Alterar** `GameCanvas.tsx`: renderizar `<Ground map={map} />`.
 
-- [ ] **3.6 Componente de sprite com sombra**
+- [x] **3.6 Componente de sprite com sombra**
   - **Criar** `src/world/SpriteObject.tsx`:
     - **props:** `texture`, `widthTiles`, `heightTiles`, `position: [x, y, z]`;
     - **geometria:** `PlaneGeometry(w, h)` com `translate(0, h / 2, 0)`, para que a origem fique na base;
