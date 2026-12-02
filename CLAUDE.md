@@ -18,9 +18,14 @@ Workflow docs:
 - `RULES.md` — the workflow rules (in Portuguese). It is authoritative; read it before acting on any command.
 - `.spec/<NNN - name>/context.md` and `tasks.md` — spec requirements and phases → tasks with change log.
 
-## Planned stack (from `.spec/001 - MVP/context.md`)
+## Architecture
 
-An original battle-facility game. The MVP is exploration only: grid movement on a 32 px Tiled map with a fixed 3/4 camera. React + Vite (port 4200) with Three.js through `@react-three/fiber`/`drei`/`postprocessing`. There is no backend. Battles are deferred to a later spec. The visual focus is 2D sprites as vertical, camera-facing planes in a 3D scene, with perspective shadows, bloom, depth of field, fog and particles. The spec's dependency tables and open questions are the source of truth.
+- **`src/logic/`**: pure, framework-agnostic grid movement, collision, coordinate helpers (`tileToWorld`, `footprintAnchor`), Tiled JSON parser, and walk animation frames (tested with Vitest).
+- **`src/scene/`, `src/world/`, `src/player/`**: React Three Fiber 3D layer with a fixed 3/4 `PerspectiveCamera`, vertical camera-facing sprite planes (`SpriteObject`) with alpha-tested shadow depth materials, instanced ground, emissive windows, Bloom, Depth of Field, exponential fog, and custom shader dust particles.
+- **`src/player/playerVisual.ts`**: shared `THREE.Vector3` bridging player visual interpolation, camera tracking (`CameraRig`), and Depth of Field focus without React re-renders.
+- **`src/world/assets.ts`**: sprite registry that falls back to deterministic `<canvas>` placeholders (`placeholders.ts`) whenever final PNGs are absent in `public/sprites/`.
+- **`scripts/generate-hub-map.mjs`**: generates the deterministic 40×30 Tiled JSON hub map at `public/maps/hub.json` via `npm run map:generate`.
+- **`src/battle/`**: Ports & Adapters battle foundation (`BattleEngine`, `CreatureDex`), contract test suite (`describeEngineContract`), deterministic `fake` engine, and real `pkmn` adapter (`@pkmn/sim` + `@pkmn/protocol`, `gen9customgame`) running inside a Web Worker via `comlink` and selected by `VITE_BATTLE_ENGINE` (see `src/battle/README.md`).
 
 ## Workflow commands (summary of `RULES.md`)
 

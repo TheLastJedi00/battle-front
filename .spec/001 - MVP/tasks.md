@@ -459,7 +459,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
     - **Motores de batalha no worker:** `await page.evaluate(() => window.__game.battleSmoke('fake'))` e `await page.evaluate(() => window.__game.battleSmoke('pkmn'))` devolvem listas que começam com `'start'` e terminam com `'end'` sem erros no console (valida o bundle do `@pkmn/sim` no Chrome real).
   - **Como verificar:** `npm run e2e` passa.
 
-- [ ] **7.2 Atualizar o CLAUDE.md e o AGENTS.md**
+- [x] **7.2 Atualizar o CLAUDE.md e o AGENTS.md**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`: trocar a seção "Planned stack" por uma de arquitetura que explique:
     - `logic/` é puro e testado; `scene/`, `world/` e `player/` são a camada R3F;
     - `playerVisual` é a ponte entre jogador, câmera e DoF;
