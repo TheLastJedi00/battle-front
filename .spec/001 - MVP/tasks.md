@@ -115,7 +115,7 @@ Spec: [context.md](./context.md)
     - `type MapData = { width: number; height: number; ground: number[]; blocked: boolean[]; objects: MapObject[]; spawn: TilePos }`. Os arrays têm tamanho `width * height`, e o índice é `y * width + x`.
     - `type PlayerGridState = { pos: TilePos; facing: Direction }`
 
-- [ ] **2.2 Testes do parser Tiled (falhando)**
+- [x] **2.2 Testes do parser Tiled (falhando)**
   - **Criar** `src/logic/tiledMap.test.ts` com fixtures inline: um mapa 4×3 em formato Tiled JSON, com as camadas `ground`, `collision` e `objects`. Testar que:
     - `width` e `height` vêm do JSON;
     - `ground` é a cópia de `layers[ground].data`;
