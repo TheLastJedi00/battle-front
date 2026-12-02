@@ -259,7 +259,7 @@ Spec: [context.md](./context.md)
     - `step` é ignorado enquanto `moving === true`;
     - `finishStep()` põe `moving = false`.
 
-- [ ] **4.2 Implementar o store do jogador**
+- [x] **4.2 Implementar o store do jogador**
   - **Criar** `src/state/playerStore.ts`, um zustand com:
     - `{ grid: PlayerGridState; from: TilePos; moving: boolean; init(spawn); step(map, dir): boolean; finishStep() }`;
     - `step` usando `tryMove` de `logic/grid`.
