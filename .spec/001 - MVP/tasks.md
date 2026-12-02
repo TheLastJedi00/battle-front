@@ -449,7 +449,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
 
 ## Fase 7 — E2E e documentação (`feat/e2e`)
 
-- [ ] **7.1 Testes E2E de exploração**
+- [x] **7.1 Testes E2E de exploração**
   - **Criar** `e2e/explore.spec.ts`:
     - **Antes de cada teste:** `page.goto('/')`, esperar o `canvas` ficar visível e `await page.waitForFunction(() => window.__game?.map())`.
     - **Console limpo:** durante o carregamento não aparece nenhum `console.error`, verificado com `page.on('console')`.
