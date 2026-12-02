@@ -58,7 +58,7 @@ Spec: [context.md](./context.md)
     - exportar `blitSubTile8x8(src, tileIndex, palette, dstRgba, dstWidth, dstX, dstY, opts)` com suporte a `flipH`, `flipV` e `transparentZero`.
   - **Como verificar:** os testes da 1.2 passam.
 
-- [ ] **1.4 Testes dos decodificadores de `metatiles.bin`, `metatile_attributes.bin` e `map.bin` (falhando)**
+- [x] **1.4 Testes dos decodificadores de `metatiles.bin`, `metatile_attributes.bin` e `map.bin` (falhando)**
   - **Criar** `src/logic/pokeemerald/metatiles.test.ts` com buffers binários sintéticos (`Uint8Array` little-endian). Testar que:
     - `parseMetatiles(bytes, layersPerMetatile)` extrai corretamente `tileIndex` (bits `0–9`), `flipH` (bit `10`), `flipV` (bit `11`) e `paletteId` (bits `12–14`) para dual-layer (8 sub-tiles) e triple-layer (12 sub-tiles);
     - `parseMetatileAttributes(bytes, metatileCount)` detecta automaticamente formato 16-bit (`bytes.length === metatileCount * 2`) e 32-bit (`bytes.length === metatileCount * 4`), retornando `{ behavior, layerType }` (`0 = Normal`, `1 = Covered`, `2 = Split`);
