@@ -77,7 +77,7 @@ Spec: [context.md](./context.md)
       - diferencia `metatileId` dos tilesets secundários (`>= 0x200`) de West e East atribuindo um namespace/offset distinto para que não colidam no atlas unificado;
       - ajusta as coordenadas `(x, y)` de `warp_events` e `object_events` de ambos os mapas para o sistema global costurado.
 
-- [ ] **1.7 Implementar costura West + East**
+- [x] **1.7 Implementar costura West + East**
   - **Criar** `src/logic/pokeemerald/stitch.ts` com `stitchHorizontalMaps`, normalização de IDs de metatile (`primary` `0..511`, `secondaryWest` `512..1023`, `secondaryEast` `1024..1535`), preenchimento de bordas e remapeamento de `warps` e `npcs`.
   - **Como verificar:** os testes da 1.6 passam (`npm test` + `npm run lint`).
 
