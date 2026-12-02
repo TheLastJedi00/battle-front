@@ -201,7 +201,7 @@ Spec: [context.md](./context.md)
     - mostrar "Carregando…" ou a mensagem de erro fora do Canvas;
     - renderizar `<GameCanvas />` só com `status === 'ready'`.
 
-- [ ] **3.4 Constantes, luzes e câmera fixa**
+- [x] **3.4 Constantes, luzes e câmera fixa**
   - **Criar** `src/scene/constants.ts`:
     - `CAMERA_FOV = 30`;
     - `CAMERA_OFFSET = [0, 14, 12]`;
