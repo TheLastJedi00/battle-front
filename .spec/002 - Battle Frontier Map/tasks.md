@@ -50,7 +50,7 @@ Spec: [context.md](./context.md)
       - aplica `flipH` e `flipV` corretamente;
       - torna índice `0` com `alpha = 0` quando `transparentZero: true`, e opaco (`alpha = 255`) quando `false`.
 
-- [ ] **1.3 Implementar parser `JASC-PAL` e decodificador 4bpp**
+- [x] **1.3 Implementar parser `JASC-PAL` e decodificador 4bpp**
   - **Criar** `src/logic/pokeemerald/palette.ts`:
     - exportar `type RgbColor = [number, number, number]` e `type Palette16 = RgbColor[]`;
     - exportar `parseJascPal(text: string): Palette16`;
