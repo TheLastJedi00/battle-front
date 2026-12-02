@@ -41,7 +41,7 @@ Spec: [context.md](./context.md)
     - adicionar o script `"map:import": "tsx scripts/import-battle-frontier.ts"`.
   - **Como verificar:** `npm run lint` e `npm test` continuam passando sem erro.
 
-- [ ] **1.2 Testes do parser `JASC-PAL` e leitura de PNG 4bpp (falhando)**
+- [x] **1.2 Testes do parser `JASC-PAL` e leitura de PNG 4bpp (falhando)**
   - **Criar** `src/logic/pokeemerald/palette.test.ts`. Testar que:
     - `parseJascPal(text)` lê cabeçalho `JASC-PAL`, versão `0100`, contagem `16` e devolve 16 entradas `[r, g, b]`;
     - lança erro se o cabeçalho não for `JASC-PAL` ou se faltarem cores;
