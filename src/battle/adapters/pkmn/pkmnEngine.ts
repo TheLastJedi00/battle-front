@@ -78,8 +78,8 @@ function parseSideRequest(side: Side, rawJson: string): BattleRequest | null {
     const activeMoves = parsed.active[0]?.moves ?? []
     const actions = activeMoves.map((m, index) => ({
       index,
-      id: toID(m.id ?? m.move),
-      disabled: Boolean(m.disabled),
+      id: toID(m.id),
+      disabled: 'disabled' in m ? Boolean(m.disabled) : false,
     }))
     return {
       side,

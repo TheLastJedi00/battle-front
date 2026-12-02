@@ -430,7 +430,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/env.d.ts`: amplia `ImportMetaEnv` com `readonly VITE_BATTLE_ENGINE?: string`.
   - **Criar** `.env.example` com `VITE_BATTLE_ENGINE=pkmn`. O `.gitignore` ignora `.env*`, então adicionar a exceção `!.env.example`.
 
-- [ ] **6.7 Execução em Web Worker**
+- [x] **6.7 Execução em Web Worker**
   - **Alterar** `package.json`: rodar `npm i comlink`.
   - **Criar** `src/battle/worker/battle.worker.ts`: expõe via `Comlink.expose` um controlador de worker com `init(kind?: string): Promise<void>` (instancia o motor via `createBattleEngine(kind)` dentro do worker, mantendo o peso do `@pkmn/sim` fora da main thread) e repassa `start`, `request`, `choose` e `dispose`.
   - **Criar** `src/battle/worker/createWorkerEngine.ts`: `async createWorkerEngine(kind?: string): Promise<{ engine: BattleEngine; terminate(): void }>`, com `new Worker(new URL('./battle.worker.ts', import.meta.url), { type: 'module' })`, `Comlink.wrap` e `await proxy.init(kind)`.
