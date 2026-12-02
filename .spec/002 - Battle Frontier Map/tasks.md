@@ -31,7 +31,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 1 — Infraestrutura de importação e decodificadores GBA com TDD (`feat/frontier-decoders`)
 
-- [ ] **1.1 Configurar `.gitignore`, dependências de importação e scripts npm**
+- [x] **1.1 Configurar `.gitignore`, dependências de importação e scripts npm**
   - **Alterar** `.gitignore`: adicionar:
     - `vendor/`
     - `public/maps/battle-frontier/`

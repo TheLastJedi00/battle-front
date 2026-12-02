@@ -6,3 +6,6 @@ playwright-report/
 !.env.example
 *.local
 *.tsbuildinfo
+vendor/
+public/maps/battle-frontier/
+public/sprites/pokeemerald/
