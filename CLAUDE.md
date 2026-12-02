@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project state
+
+There is no application code yet: no `package.json`, no build, lint or test commands, and the folder is not yet a git repository. The repository currently holds only the spec-driven workflow:
+
+- `RULES.md` — the workflow rules (in Portuguese). It is authoritative; read it before acting on any command.
+- `.spec/<NNN - name>/context.md` — one folder per spec, holding its requirements. Each spec also has a `tasks.md` (phases → tasks) with a change log.
+
+When application code is added, update this file with the real commands (dev server, build, lint, single-test invocation) and architecture.
+
+## Planned stack (from `.spec/001 - MVP/context.md`)
+
+An original battle-facility game. The MVP is exploration only: grid movement on a 32 px Tiled map with a fixed 3/4 camera. React + Vite (port 4200) with Three.js through `@react-three/fiber`/`drei`/`postprocessing`. There is no backend. Battles are deferred to a later spec. The visual focus is 2D sprites as vertical, camera-facing planes in a 3D scene, with perspective shadows, bloom, depth of field, fog and particles. The spec's dependency tables and open questions are the source of truth.
+
+## Workflow commands (summary of `RULES.md`)
+
+The user drives work with one-word commands. With no command given, default to **Revisar**.
+
+- **Revisar** (review): learn the conventions from earlier specs, review the current spec, find inconsistencies between `context.md` and `tasks.md`, fix the obvious ones, ask about complex ones, and write the fixes into both files.
+- **Executar** (execute):
+  - One branch `feat/<name>` per phase and one commit per task in that phase.
+  - Backend work is TDD: write the test suite before the implementation.
+  - When all phases are done, merge the feature branches into `release/<spec-name>`.
+  - Serve the app locally: frontend on port **4200**, backend on port **3000**.
+  - Open Chrome and test every feature that was added, changed or removed.
+- **Discrepancies in `context.md` / `tasks.md`**: choose the option that is easiest to maintain and scale, and list those decisions at the top of the PR.
+- **fix.md** (bug fixes):
+  - If the spec is already merged into `main`, open a `fix/<bug-name>` branch and a PR against `main`.
+  - If the spec's PR against `main` is still open, add a fix commit to the branch that owns that PR.
+  - Correct any inconsistencies in `fix.md` and call out the changes in the PR.
+- **Formatar** (format): rewrite the spec's `context.md` as proper Markdown without changing its meaning. Ask questions if needed to make it specific and objective.
+- **Spec**: create a new spec folder under `.spec/`, work out what the prompt's requirements affect, and write its `context.md` in Markdown. Ask questions when something is unclear.
+- **Task**: create the spec's `tasks.md` with phases → tasks, each with a checkbox that is ticked right after the task is done. Every task states which files to create or change, and what to add to each and how. Any later change must be recorded in the tasks, in the phases and in the PR.
