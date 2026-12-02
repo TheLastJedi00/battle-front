@@ -74,7 +74,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `package.json`. Rodar `npm i three @react-three/fiber @react-three/drei @react-three/postprocessing postprocessing zustand` e `npm i -D @types/three`.
   - O `@react-three/fiber` v9 exige React 19. Confirmar que o `react` instalado é a v19.
 
-- [ ] **1.4 Configurar as ferramentas de desenvolvimento**
+- [x] **1.4 Configurar as ferramentas de desenvolvimento**
   - **Alterar** `package.json`. Rodar `npm i -D vitest jsdom @testing-library/react @testing-library/jest-dom eslint @eslint/js typescript-eslint eslint-plugin-react-hooks prettier @playwright/test leva r3f-perf` e `npx playwright install chromium`.
   - **Criar** `src/test/setup.ts` com `import '@testing-library/jest-dom/vitest'`.
   - **Criar** `eslint.config.js` em formato flat:
