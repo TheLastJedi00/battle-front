@@ -1,6 +1,12 @@
 import { Canvas } from '@react-three/fiber'
+import type { MapData } from '../logic/types'
 
-export function GameCanvas() {
+type GameCanvasProps = {
+  map: MapData
+}
+
+export function GameCanvas({ map }: GameCanvasProps) {
+  void map
   return (
     <Canvas shadows gl={{ antialias: false }} dpr={[1, 2]}>
       <ambientLight intensity={0.6} />

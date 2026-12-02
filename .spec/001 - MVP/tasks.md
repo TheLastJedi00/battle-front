@@ -191,7 +191,7 @@ Spec: [context.md](./context.md)
     - `footprintAnchor(obj)` = `[obj.x + obj.w / 2, 0, obj.y + obj.h]`, que é a base frontal da área do objeto.
   - **Criar** `src/logic/coords.ts` com essas duas funções, retornando tuplas `[number, number, number]` sem `three`.
 
-- [ ] **3.3 Store e carregamento do mapa**
+- [x] **3.3 Store e carregamento do mapa**
   - **Criar** `src/state/mapStore.ts`, um zustand com:
     - `{ map: MapData | null; status: 'idle' | 'loading' | 'ready' | 'error'; error?: string; load(url): Promise<void> }`;
     - `load`, que faz `fetch` e `parseTiledMap` e atualiza o `status`.
