@@ -69,7 +69,7 @@ Spec: [context.md](./context.md)
   - **Criar** `src/logic/pokeemerald/metatiles.ts` com `parseMetatiles`, `parseMetatileAttributes`, `parseMapBin` e `parseBehaviorsHeader`, em TypeScript puro sem dependências externas.
   - **Como verificar:** os testes da 1.4 passam.
 
-- [ ] **1.6 Testes de costura (`stitch`) West + East e normalização de eventos (falhando)**
+- [x] **1.6 Testes de costura (`stitch`) West + East e normalização de eventos (falhando)**
   - **Criar** `src/logic/pokeemerald/stitch.test.ts`. Testar que:
     - `stitchHorizontalMaps(west, east, eastOffsetY)` alinha dois mapas conectados horizontalmente (`west` à esquerda, `east` à direita deslocado em `eastOffsetY`):
       - calcula corretamente `width = west.width + east.width` e `height` cobrindo o intervalo vertical completo (inclusive quando `eastOffsetY` é negativo ou positivo);
