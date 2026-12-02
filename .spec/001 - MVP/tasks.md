@@ -408,7 +408,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/adapters/pkmn/protocolMapper.test.ts`: testes unitários (falhando) da tradução de linhas do protocolo do `@pkmn/sim` via `@pkmn/protocol` (`|start|`, `|turn|`, `|switch|`, `|move|`, `|-damage|` com `hp/maxHp` e `0 fnt`, `|faint|`, `|win|`, `|tie|`) para `BattleEvent[]`.
   - **Criar** `src/battle/adapters/pkmn/pkmnEngine.test.ts`: chama `describeEngineContract('pkmn', createPkmnEngine, PKMN_FIXTURE)`. Falha porque o adaptador ainda não existe.
 
-- [ ] **6.5 Implementar o adaptador `@pkmn/sim`**
+- [x] **6.5 Implementar o adaptador `@pkmn/sim`**
   - **Criar** `src/battle/adapters/pkmn/pkmnDex.ts`: `createPkmnDex(format: string): CreatureDex`, lendo espécies de `Dex.forFormat(format)` do `@pkmn/sim` e mapeando para `CreatureInfo` (`id`, `name`, `types`, `baseStats`, `spriteKey: 'player'` como fallback até entrarem sprites de batalha).
   - **Criar** `src/battle/adapters/pkmn/protocolMapper.ts`: `mapProtocolChunk(chunk: string): BattleEvent[]`, usando `Protocol.parse` do `@pkmn/protocol` para converter as linhas do stream omnisciente em `BattleEvent[]` sem parsing manual de strings; converte `p1a: ...` / `p2a: ...` em `Side` e `hp/maxHp` / `0 fnt` em `{ hp, maxHp }`.
   - **Criar** `src/battle/adapters/pkmn/pkmnEngine.ts`: `createPkmnEngine(): EngineBundle`, encapsulando `BattleStreams.BattleStream`, `BattleStreams.getPlayerStreams` e `Teams.pack` do `@pkmn/sim`:
