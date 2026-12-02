@@ -355,7 +355,7 @@ Spec: [context.md](./context.md)
 
 Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcleo (`types.ts`, `ports.ts`, `contract/`, `fake/`) é TypeScript puro, sem `three`, React ou `@pkmn/*`. A lógica real de batalhas entra isolada em `src/battle/adapters/pkmn/` usando `@pkmn/sim` e `@pkmn/protocol` (decisão T10), passando pela mesma suíte de contrato e rodando num Web Worker.
 
-- [ ] **6.1 Tipos e portas**
+- [x] **6.1 Tipos e portas**
   - **Criar** `src/battle/types.ts`:
     - `type Side = 'p1' | 'p2'`
     - `type Seed = [number, number, number, number]`
