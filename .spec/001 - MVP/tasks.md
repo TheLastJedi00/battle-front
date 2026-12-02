@@ -44,7 +44,7 @@ Spec: [context.md](./context.md)
     - commitar `RULES.md`, `CLAUDE.md`, `AGENTS.md`, `.spec/` e `.gitignore` na `main` com a mensagem `chore: specs e regras iniciais`;
     - criar a branch `feat/setup`.
 
-- [ ] **1.2 Criar o projeto Vite + React + TypeScript, escrito à mão porque a pasta não está vazia**
+- [x] **1.2 Criar o projeto Vite + React + TypeScript, escrito à mão porque a pasta não está vazia**
   - **Criar** `package.json`:
     - `"type": "module"`;
     - scripts:
