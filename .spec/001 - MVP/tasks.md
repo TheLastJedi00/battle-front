@@ -265,7 +265,7 @@ Spec: [context.md](./context.md)
     - `step` usando `tryMove` de `logic/grid`.
   - **Como verificar:** os testes da 4.1 passam.
 
-- [ ] **4.3 Frames de animação, com teste antes**
+- [x] **4.3 Frames de animação, com teste antes**
   - **Criar** `src/logic/spriteFrames.test.ts`. Testar que:
     - a linha do sheet vem da direção (`down` 0, `left` 1, `right` 2, `up` 3);
     - parado, a coluna é 0;
