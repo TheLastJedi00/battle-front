@@ -172,7 +172,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena e mundo (`feat/scene`)
 
-- [ ] **3.1 Registro de assets e placeholders**
+- [x] **3.1 Registro de assets e placeholders**
   - **Criar** `src/world/assets.ts`:
     - `SPRITES`: registro `Record<SpriteKey, { url?: string; widthTiles: number; heightTiles: number; frames?: { cols: number; rows: number } }>`, com as chaves `ground-1`, `ground-2`, `ground-3`, `building-facility-a` a `building-facility-d`, `tree-pine`, `tree-oak` e `player`. O `player` tem `frames: { cols: 3, rows: 4 }`.
     - `loadSpriteTexture(key): THREE.Texture`, que:
@@ -185,13 +185,13 @@ Spec: [context.md](./context.md)
     - **tree:** tronco e copa em círculo, com fundo transparente;
     - **player:** sheet de 96×128, com 3 frames por 4 direções nas linhas down, left, right e up. Corpo simples, com um indicador da direção e as pernas deslocadas nos frames 1 e 2.
 
-- [ ] **3.2 Helpers de coordenadas, com teste antes**
+- [x] **3.2 Helpers de coordenadas, com teste antes**
   - **Criar** `src/logic/coords.test.ts`, testando:
     - `tileToWorld({x: 0, y: 0})` = `[0.5, 0, 0.5]`;
     - `footprintAnchor(obj)` = `[obj.x + obj.w / 2, 0, obj.y + obj.h]`, que é a base frontal da área do objeto.
   - **Criar** `src/logic/coords.ts` com essas duas funções, retornando tuplas `[number, number, number]` sem `three`.
 
-- [ ] **3.3 Store e carregamento do mapa**
+- [x] **3.3 Store e carregamento do mapa**
   - **Criar** `src/state/mapStore.ts`, um zustand com:
     - `{ map: MapData | null; status: 'idle' | 'loading' | 'ready' | 'error'; error?: string; load(url): Promise<void> }`;
     - `load`, que faz `fetch` e `parseTiledMap` e atualiza o `status`.
@@ -201,7 +201,7 @@ Spec: [context.md](./context.md)
     - mostrar "Carregando…" ou a mensagem de erro fora do Canvas;
     - renderizar `<GameCanvas />` só com `status === 'ready'`.
 
-- [ ] **3.4 Constantes, luzes e câmera fixa**
+- [x] **3.4 Constantes, luzes e câmera fixa**
   - **Criar** `src/scene/constants.ts`:
     - `CAMERA_FOV = 30`;
     - `CAMERA_OFFSET = [0, 14, 12]`;
@@ -222,7 +222,7 @@ Spec: [context.md](./context.md)
       - `target` no centro do mapa, adicionado à cena.
   - **Alterar** `src/scene/GameCanvas.tsx`: remover a mesh de teste e renderizar `<Lights />` e `<CameraRig />`.
 
-- [ ] **3.5 Chão**
+- [x] **3.5 Chão**
   - **Criar** `src/world/Ground.tsx`. Para cada id de tile presente em `map.ground`:
     - criar um `InstancedMesh` de `PlaneGeometry(1, 1)`, rotacionado -90° em X;
     - usar `meshStandardMaterial` com a textura `ground-<id>` e `receiveShadow`;
@@ -231,7 +231,7 @@ Spec: [context.md](./context.md)
     São 1200 tiles no total, em no máximo 3 draw calls.
   - **Alterar** `GameCanvas.tsx`: renderizar `<Ground map={map} />`.
 
-- [ ] **3.6 Componente de sprite com sombra**
+- [x] **3.6 Componente de sprite com sombra**
   - **Criar** `src/world/SpriteObject.tsx`:
     - **props:** `texture`, `widthTiles`, `heightTiles`, `position: [x, y, z]`;
     - **geometria:** `PlaneGeometry(w, h)` com `translate(0, h / 2, 0)`, para que a origem fique na base;
@@ -239,7 +239,7 @@ Spec: [context.md](./context.md)
     - **material:** `meshStandardMaterial` com `map`, `alphaTest = 0.5` e `transparent = false`;
     - **sombra:** `castShadow`, `receiveShadow` e `customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: texture, alphaTest: 0.5 })`, criado com `useMemo`. Com isso a sombra respeita o recorte do sprite.
 
-- [ ] **3.7 Construções e árvores**
+- [x] **3.7 Construções e árvores**
   - **Criar** `src/world/WorldObjects.tsx`. Para cada objeto de `map.objects`, renderizar um `<SpriteObject>` com:
     - `texture = loadSpriteTexture(`${kind}-${variant}`)`;
     - `position = footprintAnchor(obj)`;
