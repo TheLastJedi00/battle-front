@@ -185,7 +185,7 @@ Spec: [context.md](./context.md)
     - **tree:** tronco e copa em círculo, com fundo transparente;
     - **player:** sheet de 96×128, com 3 frames por 4 direções nas linhas down, left, right e up. Corpo simples, com um indicador da direção e as pernas deslocadas nos frames 1 e 2.
 
-- [ ] **3.2 Helpers de coordenadas, com teste antes**
+- [x] **3.2 Helpers de coordenadas, com teste antes**
   - **Criar** `src/logic/coords.test.ts`, testando:
     - `tileToWorld({x: 0, y: 0})` = `[0.5, 0, 0.5]`;
     - `footprintAnchor(obj)` = `[obj.x + obj.w / 2, 0, obj.y + obj.h]`, que é a base frontal da área do objeto.
