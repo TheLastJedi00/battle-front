@@ -148,7 +148,7 @@ Spec: [context.md](./context.md)
       - com o destino bloqueado ou fora do mapa, retorna `{ moved: false, state: { pos: original, facing: dir } }`, ou seja, vira sem andar;
       - não modifica o `state` recebido.
 
-- [ ] **2.5 Implementar grid e movimento**
+- [x] **2.5 Implementar grid e movimento**
   - **Criar** `src/logic/grid.ts` com `DIRECTION_VECTORS`, `isInside`, `isBlocked` e `tryMove`, todas funções puras e sem import de `three`.
   - **Como verificar:** os testes da 2.4 passam.
 
