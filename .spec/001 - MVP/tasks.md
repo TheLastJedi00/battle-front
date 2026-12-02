@@ -44,7 +44,7 @@ Spec: [context.md](./context.md)
     - commitar `RULES.md`, `CLAUDE.md`, `AGENTS.md`, `.spec/` e `.gitignore` na `main` com a mensagem `chore: specs e regras iniciais`;
     - criar a branch `feat/setup`.
 
-- [ ] **1.2 Criar o projeto Vite + React + TypeScript, escrito à mão porque a pasta não está vazia**
+- [x] **1.2 Criar o projeto Vite + React + TypeScript, escrito à mão porque a pasta não está vazia**
   - **Criar** `package.json`:
     - `"type": "module"`;
     - scripts:
@@ -70,11 +70,11 @@ Spec: [context.md](./context.md)
     - `canvas { image-rendering: pixelated; }`.
   - **Como:** rodar `npm i -D vite @vitejs/plugin-react typescript @types/react @types/react-dom` e depois `npm i react react-dom`.
 
-- [ ] **1.3 Instalar as dependências de runtime**
+- [x] **1.3 Instalar as dependências de runtime**
   - **Alterar** `package.json`. Rodar `npm i three @react-three/fiber @react-three/drei @react-three/postprocessing postprocessing zustand` e `npm i -D @types/three`.
   - O `@react-three/fiber` v9 exige React 19. Confirmar que o `react` instalado é a v19.
 
-- [ ] **1.4 Configurar as ferramentas de desenvolvimento**
+- [x] **1.4 Configurar as ferramentas de desenvolvimento**
   - **Alterar** `package.json`. Rodar `npm i -D vitest jsdom @testing-library/react @testing-library/jest-dom eslint @eslint/js typescript-eslint eslint-plugin-react-hooks prettier @playwright/test leva r3f-perf` e `npx playwright install chromium`.
   - **Criar** `src/test/setup.ts` com `import '@testing-library/jest-dom/vitest'`.
   - **Criar** `eslint.config.js` em formato flat:
@@ -90,13 +90,13 @@ Spec: [context.md](./context.md)
     - `webServer: { command: 'npm run dev', port: 4200, reuseExistingServer: true }`.
   - **Como verificar:** `npm run lint` e `npm test` rodam sem erro. Até aqui o `test` usa `--passWithNoTests`; esse flag sai na Fase 2.
 
-- [ ] **1.5 Criar a estrutura de pastas e o Canvas base**
+- [x] **1.5 Criar a estrutura de pastas e o Canvas base**
   - **Criar** as pastas `src/scene/`, `src/world/`, `src/player/`, `src/logic/`, `src/state/`, `src/battle/`, `src/debug/`, `scripts/`, `e2e/`, `public/maps/` e `public/sprites/`, cada uma com um `.gitkeep` enquanto estiver vazia.
   - **Criar** `src/scene/GameCanvas.tsx`: `<Canvas shadows gl={{ antialias: false }} dpr={[1, 2]}>` com uma `<mesh>` de teste.
   - **Alterar** `src/App.tsx`: renderizar `<GameCanvas />` em tela cheia.
   - **Como verificar:** `npm run dev` abre em `localhost:4200` e mostra a mesh.
 
-- [ ] **1.6 Documentar os comandos**
+- [x] **1.6 Documentar os comandos**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`: na seção "Project state", trocar o aviso de que não há código pelos comandos reais:
     - `npm run dev`, `npm test`;
     - um teste só: `npx vitest run src/logic/grid.test.ts` ou `-t "<nome>"`;
