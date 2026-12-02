@@ -65,7 +65,7 @@ Spec: [context.md](./context.md)
     - `parseMapBin(bytes, width, height)` decodifica cada `uint16` em `{ metatileId, collision, elevation }` (bits `0–9`, `10–11`, `12–15`) e lança erro se `bytes.length !== width * height * 2`;
     - `parseBehaviorsHeader(cHeaderText)` extrai um mapa `Record<string, number>` de `#define MB_* 0x..` a partir de `metatile_behaviors.h`.
 
-- [ ] **1.5 Implementar decodificadores de metatiles, atributos e `map.bin`**
+- [x] **1.5 Implementar decodificadores de metatiles, atributos e `map.bin`**
   - **Criar** `src/logic/pokeemerald/metatiles.ts` com `parseMetatiles`, `parseMetatileAttributes`, `parseMapBin` e `parseBehaviorsHeader`, em TypeScript puro sem dependências externas.
   - **Como verificar:** os testes da 1.4 passam.
 
