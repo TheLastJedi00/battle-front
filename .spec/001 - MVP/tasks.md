@@ -389,7 +389,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/fake/fakeEngine.test.ts`: chama `describeEngineContract('fake', createFakeEngine, FAKE_FIXTURE)`. Falha porque o motor ainda não existe.
   - **Como:** o arquivo de contrato não termina em `.test.ts`, então não roda sozinho; ele é reaproveitado pelo teste de cada adaptador.
 
-- [ ] **6.3 Motor falso**
+- [x] **6.3 Motor falso**
   - **Criar** `src/battle/fake/fakeDex.ts`: `CreatureDex` com 2 placeholders genéricos, `placeholder-a` e `placeholder-b`, com `spriteKey: 'player'` (reaproveita a textura existente) e status fixos. Não representam nenhuma espécie.
   - **Criar** `src/battle/fake/rng.ts`: PRNG `sfc32(seed: Seed)` puro, que devolve `() => number` em `[0, 1)`.
   - **Criar** `src/battle/fake/fakeEngine.ts`: `createFakeEngine(): EngineBundle`. Regras mínimas, só para exercitar a porta:
