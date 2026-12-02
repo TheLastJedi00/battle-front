@@ -421,7 +421,7 @@ Prepara o terreno das batalhas sem UI (decisões 8 e 9 do `context.md`). O núcl
   - **Criar** `src/battle/adapters/pkmn/index.ts`: re-exporta apenas `createPkmnEngine` e `PKMN_FIXTURE` (nenhum tipo de `@pkmn/sim` ou `@pkmn/protocol` vaza para fora da pasta).
   - **Como verificar:** os testes da 6.4 (`protocolMapper.test.ts` e `pkmnEngine.test.ts`) passam.
 
-- [ ] **6.6 Registro de motores (teste antes)**
+- [x] **6.6 Registro de motores (teste antes)**
   - **Criar** `src/battle/registry.test.ts`. Testar que:
     - `await createBattleEngine('fake')` e `await createBattleEngine('pkmn')` devolvem `{ engine, dex }`;
     - um nome desconhecido rejeita listando os nomes válidos (`fake`, `pkmn`);
