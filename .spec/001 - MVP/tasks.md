@@ -280,7 +280,7 @@ Spec: [context.md](./context.md)
     - `right`: `['ArrowRight', 'KeyD']`
   - **Alterar** `src/scene/GameCanvas.tsx`: envolver o `<Canvas>` com `<KeyboardControls map={controlsMap}>`.
 
-- [ ] **4.5 Componente do jogador**
+- [x] **4.5 Componente do jogador**
   - **Criar** `src/player/Player.tsx`:
     - **Textura:** `loadSpriteTexture('player').clone()`, com `repeat = (1/3, 1/4)`.
     - **Inicialização:** no mount, chamar `usePlayerStore.getState().init(map.spawn)` e definir `playerVisual.set(...tileToWorld(map.spawn))` para evitar lerp da câmera a partir de `(0, 0, 0)` no primeiro frame.
