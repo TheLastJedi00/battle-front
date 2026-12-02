@@ -239,7 +239,7 @@ Spec: [context.md](./context.md)
     - **material:** `meshStandardMaterial` com `map`, `alphaTest = 0.5` e `transparent = false`;
     - **sombra:** `castShadow`, `receiveShadow` e `customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: texture, alphaTest: 0.5 })`, criado com `useMemo`. Com isso a sombra respeita o recorte do sprite.
 
-- [ ] **3.7 Construções e árvores**
+- [x] **3.7 Construções e árvores**
   - **Criar** `src/world/WorldObjects.tsx`. Para cada objeto de `map.objects`, renderizar um `<SpriteObject>` com:
     - `texture = loadSpriteTexture(`${kind}-${variant}`)`;
     - `position = footprintAnchor(obj)`;
