@@ -442,14 +442,14 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(11, 41)`, a Battle Factory deve parecer uma instalação high-tech de pesquisa e manufatura Pokémon: larga (`15` tiles), metálica, rica em tubulações/dutos/chaminés legíveis na silhueta e com iluminação fria tecnológica contrastando com o resto da ilha.
 
-- [ ] **9.1 Implementar componente 3D `BattleFactory3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **9.1 Implementar componente 3D `BattleFactory3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/BattleFactory3D.tsx`:
     - modelar nave metálica principal com contrafortes, faixa de cor, módulo superior com claraboia, 2 chaminés cilíndricas, tubulações externas em L, baia de entrada central em `(11, 38)` com recorte original e janelas/visores ciano-verde emissivos.
   - **Alterar** `src/world/buildings/registry.ts`:
     - registrar `'battle-factory': BattleFactory3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **9.2 Verificar visualmente a Battle Factory no Chrome**
+- [x] **9.2 Verificar visualmente a Battle Factory no Chrome**
   - Teleportar via `window.__game.teleport(11, 41)` e `(11, 32)`, validar largura completa de `15` tiles, leitura dos tubos/chaminés, bloom ciano-verde e alinhamento exato da porta `(11, 38)`.
 
 ---
