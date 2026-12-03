@@ -24,7 +24,7 @@ Spec: [context.md](./context.md)
 - [x] **2.1 Testes TDD em `src/logic/receptionGateScripts.test.ts` (falhando)**
   - Testar `Greeter`, `FacilityGuide` (menu com as 7 instalações + `EXIT` com `reopenParentChoice`), `RulesGuide`, `FrontierPassGuide` e interação com `Scott`.
 
-- [ ] **2.2 Implementar `src/logic/receptionGateScripts.ts` e conectar em `npcScripts.ts`**
+- [x] **2.2 Implementar `src/logic/receptionGateScripts.ts` e conectar em `npcScripts.ts`**
   - **Como verificar:** `npx vitest run src/logic/receptionGateScripts.test.ts`, `npm run lint` e `npm run build` passam.
 
 ---
