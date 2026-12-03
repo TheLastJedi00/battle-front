@@ -595,7 +595,7 @@ Spec: [context.md](./context.md)
     - registrar `'ranking-hall': RankingHall3D` e `'exchange-corner': ExchangeCorner3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **12.2 Verificar visualmente Ranking Hall e Exchange Service Corner no Chrome**
+- [x] **12.2 Verificar visualmente Ranking Hall e Exchange Service Corner no Chrome**
   - Teleportar via `window.__game.teleport(91, 14)` e `(66, 30)`, validar proporções, paletas distintas, alinhamento de portas e caminhos laterais/norte livres.
 
 ---
