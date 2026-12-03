@@ -225,7 +225,7 @@ Spec: [context.md](./context.md)
     - adicionar `loadExternalSpriteTexture(url: string, fallbackKey?: SpriteKey): THREE.Texture`, com cache por URL, `NearestFilter`, `generateMipmaps = false`, `SRGBColorSpace` e fallback para placeholder se falhar;
     - manter `loadSpriteTexture` e `SPRITES` intactos para compatibilidade.
 
-- [ ] **5.2 Protagonista original (Brendan/May) e arco de pulo em `Player.tsx`**
+- [x] **5.2 Protagonista original (Brendan/May) e arco de pulo em `Player.tsx`**
   - **Alterar** `src/env.d.ts`: adicionar `readonly VITE_PLAYER_SPRITE?: string` e `readonly VITE_MAP_URL?: string`.
   - **Alterar** `src/player/Player.tsx`:
     - carregar `/sprites/pokeemerald/${import.meta.env.VITE_PLAYER_SPRITE || 'brendan'}.png` (com fallback para placeholder `'player'`), clonando com `repeat = (1/3, 1/4)` e renderizando `<SpriteObject>` em `widthTiles={1}` e `heightTiles={2}` (proporção 16×32 do GBA);
