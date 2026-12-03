@@ -270,7 +270,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Ao subir as escadas do terraço norte e chegar em `(72, 17)`, a Battle Tower deve impor respeito imediato: silhueta em pirâmide escalonada de 3 andares com torres laterais azuis, proporção majestosa sem parecer "caixa lisa" e sombras nítidas projetadas sobre o terraço `+0.85`.
 
-- [ ] **5.1 Implementar componente 3D `BattleTower3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **5.1 Implementar componente 3D `BattleTower3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/BattleTower3D.tsx`:
     - modelar pódio/base, torres gêmeas laterais com telhados piramidais azuis, 2º e 3º níveis escalonados, pináculo/coroa dourada, pórtico de 4 colunas alinhado a `(72, 14)`, recorte original da entrada/brasão e janelas verticais emissivas.
   - **Alterar** `src/world/buildings/registry.ts`:
