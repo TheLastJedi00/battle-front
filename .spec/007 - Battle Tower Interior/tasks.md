@@ -139,7 +139,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Regra `MB_COUNTER`, Cutscenes no Motor de Scripts & Scripts do Lobby (`feat/tower-lobby-scripts`)
 
-- [ ] **4.1 Testes TDD de `MB_COUNTER`, passos de cutscene e scripts do `BattleTowerLobby` (falhando)**
+- [x] **4.1 Testes TDD de `MB_COUNTER`, passos de cutscene e scripts do `BattleTowerLobby` (falhando)**
   - **Alterar** `src/logic/npcScripts.test.ts`:
     - adicionar teste garantindo que `findInteractionTarget` alcança uma atendente posicionada 1 tile atrás de um tile com behavior `MB_COUNTER` (`0x80`), e retorna `null` se não houver NPC atrás do balcão.
   - **Criar** `src/logic/battleTowerScripts.test.ts`. Testar que:
