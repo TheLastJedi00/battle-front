@@ -1,6 +1,8 @@
+import { useVisualControls } from '../debug/visualControls'
 import { footprintAnchor } from '../logic/coords'
 import type { ElevatedObject, MapData } from '../logic/types'
 import { loadExternalSpriteTexture, loadSpriteTexture, type SpriteKey } from './assets'
+import { BuildingAnchor } from './buildings/BuildingAnchor'
 import { SpriteObject } from './SpriteObject'
 
 type WorldObjectsProps = {
@@ -64,8 +66,20 @@ function ElevatedFacade({ obj }: { obj: ElevatedObject }) {
 }
 
 export function WorldObjects({ map }: WorldObjectsProps) {
+  const { terrainRelief, normalStrength, buildings3D, buildingScaleY } = useVisualControls()
+
   return (
     <group>
+      {buildings3D &&
+        map.buildings?.map((building) => (
+          <BuildingAnchor
+            key={building.id}
+            building={building}
+            terrainRelief={terrainRelief}
+            normalStrength={normalStrength}
+            buildingScaleY={buildingScaleY}
+          />
+        ))}
       {map.elevatedObjects?.map((obj) => (
         <ElevatedFacade key={obj.id} obj={obj} />
       ))}

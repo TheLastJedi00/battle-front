@@ -90,7 +90,7 @@ Spec: [context.md](./context.md)
     - criar helper `createEmissiveWindowMaterial(color, intensity)` com `toneMapped: false` para integração com `Bloom`.
   - **Como verificar:** `npm run build` e `npm run lint` passam sem erros.
 
-- [ ] **1.6 Criar `BuildingAnchor.tsx`, `registry.ts`, integração em `WorldObjects.tsx`, `Lights.tsx` e Leva**
+- [x] **1.6 Criar `BuildingAnchor.tsx`, `registry.ts`, integração em `WorldObjects.tsx`, `Lights.tsx` e Leva**
   - **Criar** `src/world/buildings/BuildingAnchor.tsx`:
     - posicionar `<group position={[x + w / 2, baseY * terrainRelief, y + h / 2]} scale={[1, buildingScaleY, 1]}>`;
     - se `building.glbUrl` estiver definido, renderizar componente `GlbBuildingOverride` com `<Suspense>` + `useGLTF(building.glbUrl)` normalizando escala para o footprint `(w, h)` e ativando `castShadow`/`receiveShadow`; caso contrário, renderizar o componente procedural do registro;

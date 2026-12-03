@@ -62,13 +62,14 @@ export function Lights({ map }: LightsProps) {
         target={target}
         shadow-mapSize-width={SHADOW_MAP_SIZE}
         shadow-mapSize-height={SHADOW_MAP_SIZE}
-        shadow-bias={-0.0005}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.035}
         shadow-camera-left={-SHADOW_FRUSTUM}
         shadow-camera-right={SHADOW_FRUSTUM}
         shadow-camera-top={SHADOW_FRUSTUM}
         shadow-camera-bottom={-SHADOW_FRUSTUM}
         shadow-camera-near={1}
-        shadow-camera-far={80}
+        shadow-camera-far={70}
       />
     </>
   )

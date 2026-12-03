@@ -32,4 +32,6 @@ export const RELIEF_DEFAULTS = {
   normalStrength: 1.4,
   textureMode: 'blended' as 'blended' | 'recreated' | 'original',
   grassTufts: true,
+  buildings3D: true,
+  buildingScaleY: 1.0,
 }

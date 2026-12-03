@@ -25,6 +25,8 @@ export function useVisualControls() {
         },
       },
       grassTufts: { value: RELIEF_DEFAULTS.grassTufts },
+      buildings3D: { value: RELIEF_DEFAULTS.buildings3D },
+      buildingScaleY: { value: RELIEF_DEFAULTS.buildingScaleY, min: 0.5, max: 1.5, step: 0.05 },
     }),
     Luz: folder({
       sunIntensity: { value: LIGHT_DEFAULTS.sunIntensity, min: 0, max: 5, step: 0.05 },
