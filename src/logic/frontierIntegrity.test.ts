@@ -414,5 +414,16 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(factoryLobby.npcs).toHaveLength(6)
     expect(factoryLobby.signs).toHaveLength(3)
     expect(existsSync(resolve('public/sprites/pokeemerald/noland.png'))).toBe(true)
+
+    // BattlePalace 3 rooms + spenser.png + roaming Pokémon sprites
+    const palaceLobbyPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY.replace(/^\//, ''),
+    )
+    const palaceLobby = JSON.parse(readFileSync(palaceLobbyPath, 'utf8')) as InteriorMapJson
+    expect(palaceLobby.npcs).toHaveLength(6)
+    expect(palaceLobby.signs).toHaveLength(3)
+    expect(existsSync(resolve('public/sprites/pokeemerald/spenser.png'))).toBe(true)
+    expect(existsSync(resolve('public/sprites/pokeemerald/azurill.png'))).toBe(true)
   })
 })
