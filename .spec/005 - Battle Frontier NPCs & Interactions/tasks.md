@@ -188,7 +188,7 @@ Spec: [context.md](./context.md)
           - escolher `Yes` executa `animate('water-splash')` → `sfx('sudowoodo-shake')` + `animate('sudowoodo-shake')` → `message(gText_Sudowoodo_Attacked)` → `setFlag('FLAG_DEFEATED_SUDOWOODO')` → `hideNpc(LOCALID_FRONTIER_SUDOWOODO)`;
           - Old Woman lê `OddTreeHereSeemsToWiggle` quando `FLAG_DEFEATED_SUDOWOODO` é falso e `OnceAnOddTreePastHere` quando verdadeiro.
 
-- [ ] **4.2 Implementar `src/logic/npcScripts.ts`**
+- [x] **4.2 Implementar `src/logic/npcScripts.ts`**
   - **Criar** `src/logic/npcScripts.ts`:
     - definir união discriminada `ScriptStep`:
       - `{ type: 'lockNpcs'; npcIds: string[] }`
