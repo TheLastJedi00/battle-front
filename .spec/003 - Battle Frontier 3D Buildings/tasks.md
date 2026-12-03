@@ -60,7 +60,7 @@ Spec: [context.md](./context.md)
       - nivela `terrainHeights` dentro do footprint para `baseY` (sem alterar tiles fora do footprint e sem tocar em `blocked[]` nem `warps[]`);
       - respeita `clearGround: false` para entradas da Artisan Cave (que ficam embutidas no barranco natural).
 
-- [ ] **1.4 Implementar `extractBuildingTextures.ts` e integrar no `import-battle-frontier.ts`**
+- [x] **1.4 Implementar `extractBuildingTextures.ts` e integrar no `import-battle-frontier.ts`**
   - **Criar** `scripts/pokeemerald/extractBuildingTextures.ts`:
     - implementar `extractDominantPalette`, `cropRegionRgba`, `clearBuildingFootprint` e `extractAllBuildingAssets(opts)` que:
       - compõe e salva `public/sprites/pokeemerald/buildings/<id>-facade.png` e `<id>-door.png` (e `<id>-sign.png` quando houver placa/emblema) usando `encode` do `fast-png`;
