@@ -55,7 +55,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Extrator de Áudio no `map:import` & `.gitignore` (`feat/audio-extractor`)
 
-- [ ] **2.1 Testes unitários TDD do extrator de áudio (`scripts/pokeemerald/extractAudio.test.ts`, falhando)**
+- [x] **2.1 Testes unitários TDD do extrator de áudio (`scripts/pokeemerald/extractAudio.test.ts`, falhando)**
   - **Criar** `scripts/pokeemerald/extractAudio.test.ts`. Testar que:
     - `FRONTIER_MUSIC_TRACKS` lista exatamente as **8 faixas** (`mus_b_frontier` + as 7 instalações) e `FRONTIER_SFX_ENTRIES` lista os **7 SFX** (`se_select`, `se_click`, `se_failure`, `se_wall_hit`, `se_ledge`, `se_sudowoodo_shake`, `se_m_waterfall`) + os **2 cries** (`zigzagoon`, `sudowoodo`);
     - `extractBattleFrontierAudio(repoDir, outDir, publicBaseUrl)` (executado em diretório temporário quando `vendor/pokeemerald-expansion` estiver presente):
