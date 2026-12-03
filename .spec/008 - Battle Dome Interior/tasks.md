@@ -58,12 +58,12 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Integridade, E2E no Chrome & Documentação (`feat/dome-tests-docs`)
 
-- [ ] **4.1 Expandir `src/logic/frontierIntegrity.test.ts` e criar `e2e/battle-dome.spec.ts`**
+- [x] **4.1 Expandir `src/logic/frontierIntegrity.test.ts` e criar `e2e/battle-dome.spec.ts`**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`: validar os 4 JSONs + PNGs da Battle Dome, `mus_b_dome_lobby`, `applause` e resolução de todos os NPCs/signs do `BattleDomeLobby`.
   - **Criar** `e2e/battle-dome.spec.ts`: testar no Chrome (`http://localhost:4200`) entrada/saída por `(19, 17)` ↔ `(19, 18)` com troca `mus_b_frontier` ↔ `mus_b_dome_lobby`, `ShowPrevTourneyTree` (`[data-testid="tourney-tree"]`), `RulesBoard`, `ResultsBoard` e fluxo completo `Lobby → Corridor → PreBattleRoom → BattleRoom (mus_b_dome + applause) → Lobby`, zero 404s e zero erros de console.
   - **Como verificar:** `npm test` e `npm run e2e` passam 100%.
 
-- [ ] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/008-battle-dome-interior`**
+- [x] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/008-battle-dome-interior`**
   - Documentar as 4 salas da Battle Dome e `TourneyTreeOverlay.tsx`; validar `lint`, `test`, `build` e `e2e`.
 
 ---
