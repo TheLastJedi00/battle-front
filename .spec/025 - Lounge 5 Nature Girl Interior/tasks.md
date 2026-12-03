@@ -15,7 +15,7 @@ Spec: [context.md](./context.md)
 - [x] **1.1 Adicionar `BattleFrontier_Lounge5`, `little_girl` e `little_boy` ao extrator e registrar warp `(78, 51)` ↔ `(78, 52)`**
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`, `scripts/import-battle-frontier.ts` e `src/logic/interiorMap.ts`.
 
-- [ ] **1.2 Testes TDD e implementação de `src/logic/lounge5Scripts.ts`**
+- [x] **1.2 Testes TDD e implementação de `src/logic/lounge5Scripts.ts`**
   - Testar o mapeamento das 25 Naturezas para as falas oficiais da `NatureGirl` (HP cheio / HP baixo), menu interativo e diálogos de `Gentleman`, `BlackBelt` e `LittleBoy`.
 
 - [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge5.spec.ts` e atualizar docs**
