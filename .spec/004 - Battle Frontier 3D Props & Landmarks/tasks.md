@@ -112,7 +112,7 @@ Spec: [context.md](./context.md)
     - conectar `TreesAndPalms3D` para `palm-tree` e `round-tree`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **2.2 Verificar visualmente árvores e palmeiras no Chrome**
+- [x] **2.2 Verificar visualmente árvores e palmeiras no Chrome**
   - Teleportar via `window.__game.teleport` para Poké Mart `(51, 53)`, Lounge 8 `(68, 52)` e Scott's House `(43, 7)`, validar sombras, proporção, ausência de sprite duplicado no chão e balanço suave das folhas.
 
 ---
