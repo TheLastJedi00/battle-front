@@ -154,7 +154,7 @@ Spec: [context.md](./context.md)
     - caso contrário, validar `isBlocked` e `canTransitionElevation` (quando `map.elevation` estiver presente).
   - **Como verificar:** todos os testes em `src/logic/grid.test.ts` passam.
 
-- [ ] **3.4 Testes do parser `parseFrontierMap` e atualização do `mapStore` (falhando)**
+- [x] **3.4 Testes do parser `parseFrontierMap` e atualização do `mapStore` (falhando)**
   - **Criar** `src/logic/frontierMap.test.ts`: com fixture sintética de `FrontierMapJson`, testar que `parseFrontierMap`:
     - valida `version === 2` e tamanho dos arrays (`width * height`);
     - popula `ground`, `overhead`, `blocked`, `elevation`, `behaviors`, `warps`, `npcs`, `atlas` e `elevatedObjects`;
