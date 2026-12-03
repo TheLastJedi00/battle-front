@@ -41,7 +41,7 @@ Spec: [context.md](./context.md)
     - `parseScriptsInc(source)` extrai mapa `textLabel -> string[][]` (páginas de linhas) e mapa `scriptLabel -> { kind: 'npc' | 'sign' | 'default', textLabels: string[], facePlayer: boolean }`;
     - `extractBattleFrontierScripts(repoDir)` (usando fixtures ou leitura controlada) resolve todos os 49 scripts de NPC (incluindo `BattleFrontier_OutsideWest_EventScript_Man3` de `BattleFrontier_BattleDomeLobby/scripts.inc`), as 13 placas `bg_events` (incluindo `Common_EventScript_ShowPokemonCenterSign` e `Common_EventScript_ShowPokemartSign`) e `gText_Sudowoodo_Attacked`.
 
-- [ ] **1.2 Implementar `scripts/pokeemerald/extractScripts.ts`, estender tipos e costura**
+- [x] **1.2 Implementar `scripts/pokeemerald/extractScripts.ts`, estender tipos e costura**
   - **Criar** `scripts/pokeemerald/extractScripts.ts`:
     - implementar `parseGbaStringLiteral`, `parseScriptsInc` e `extractBattleFrontierScripts(repoDir)` lendo `BattleFrontier_OutsideWest/scripts.inc`, `BattleFrontier_OutsideEast/scripts.inc`, `BattleFrontier_BattleDomeLobby/scripts.inc`, `data/text/general.inc` / `data/scripts/common_events.inc` (ou fallback literal exato do decomp para textos comuns de Center/Mart/Sudowoodo caso residam em `strings.c`);
     - exportar `ExtractedDialogues = Record<string, string[][]>` (label de texto → array de páginas, cada página com array de linhas) e `ExtractedScriptMeta = Record<string, { facePlayer: boolean; textLabels: string[] }>`.

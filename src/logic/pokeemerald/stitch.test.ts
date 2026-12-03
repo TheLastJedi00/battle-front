@@ -20,7 +20,20 @@ describe('stitchHorizontalMaps', () => {
       borderWidth: 2,
       borderHeight: 2,
       warps: [{ x: 1, y: 1, destMap: 'MAP_BATTLE_TOWER', destWarpId: 0 }],
-      npcs: [{ id: 'w-1', x: 0, y: 0, elevation: 3, graphicsId: 'OBJ_EVENT_GFX_MAN_1', movementType: 'MOVEMENT_TYPE_FACE_DOWN' }],
+      npcs: [
+        {
+          id: 'w-1',
+          x: 0,
+          y: 0,
+          elevation: 3,
+          graphicsId: 'OBJ_EVENT_GFX_MAN_1',
+          movementType: 'MOVEMENT_TYPE_WANDER_AROUND',
+          movementRangeX: 2,
+          movementRangeY: 1,
+          scriptId: 'West_Script_1',
+        },
+      ],
+      signs: [{ id: 'west-sign-0', x: 1, y: 0, scriptId: 'West_Sign_0' }],
     }
 
     const east: RawPokeMapInput = {
@@ -36,7 +49,20 @@ describe('stitchHorizontalMaps', () => {
       borderWidth: 2,
       borderHeight: 2,
       warps: [{ x: 0, y: 1, destMap: 'MAP_BATTLE_ARENA', destWarpId: 0 }],
-      npcs: [{ id: 'e-1', x: 1, y: 0, elevation: 4, graphicsId: 'OBJ_EVENT_GFX_GIRL_1', movementType: 'MOVEMENT_TYPE_FACE_LEFT' }],
+      npcs: [
+        {
+          id: 'e-1',
+          x: 1,
+          y: 0,
+          elevation: 4,
+          graphicsId: 'OBJ_EVENT_GFX_GIRL_1',
+          movementType: 'MOVEMENT_TYPE_FACE_LEFT',
+          movementRangeX: 1,
+          movementRangeY: 1,
+          scriptId: 'East_Script_1',
+        },
+      ],
+      signs: [{ id: 'east-sign-0', x: 0, y: 0, scriptId: 'East_Sign_0' }],
     }
 
     // East starts 1 tile higher than West (eastOffsetY = -1)
@@ -69,10 +95,36 @@ describe('stitchHorizontalMaps', () => {
       { x: 2, y: 1, destMap: 'MAP_BATTLE_ARENA', destWarpId: 0 },
     ])
 
-    // NPCs shifted into global coords
+    // NPCs shifted into global coords with movement ranges and scriptId preserved
     expect(stitched.npcs).toEqual([
-      { id: 'w-1', x: 0, y: 1, elevation: 3, graphicsId: 'OBJ_EVENT_GFX_MAN_1', movementType: 'MOVEMENT_TYPE_FACE_DOWN' },
-      { id: 'e-1', x: 3, y: 0, elevation: 4, graphicsId: 'OBJ_EVENT_GFX_GIRL_1', movementType: 'MOVEMENT_TYPE_FACE_LEFT' },
+      {
+        id: 'w-1',
+        x: 0,
+        y: 1,
+        elevation: 3,
+        graphicsId: 'OBJ_EVENT_GFX_MAN_1',
+        movementType: 'MOVEMENT_TYPE_WANDER_AROUND',
+        movementRangeX: 2,
+        movementRangeY: 1,
+        scriptId: 'West_Script_1',
+      },
+      {
+        id: 'e-1',
+        x: 3,
+        y: 0,
+        elevation: 4,
+        graphicsId: 'OBJ_EVENT_GFX_GIRL_1',
+        movementType: 'MOVEMENT_TYPE_FACE_LEFT',
+        movementRangeX: 1,
+        movementRangeY: 1,
+        scriptId: 'East_Script_1',
+      },
+    ])
+
+    // Signs shifted into global coords
+    expect(stitched.signs).toEqual([
+      { id: 'west-sign-0', x: 1, y: 1, scriptId: 'West_Sign_0' },
+      { id: 'east-sign-0', x: 2, y: 0, scriptId: 'East_Sign_0' },
     ])
   })
 })
