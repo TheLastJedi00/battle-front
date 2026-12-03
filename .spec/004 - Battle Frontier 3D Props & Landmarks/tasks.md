@@ -339,13 +339,13 @@ Spec: [context.md](./context.md)
 
 ## Release (`release/004-3d-props`)
 
-- [ ] **R.1 Merge de todas as branches de fase em `release/004-3d-props`**
+- [x] **R.1 Merge de todas as branches de fase em `release/004-3d-props`**
   - Criar `release/004-3d-props` a partir de `release/003-3d-buildings` (ou `main`) e fazer merge `--no-ff` das 9 branches em ordem (`feat/prop-foundation` até `feat/prop-e2e-docs`).
 
-- [ ] **R.2 Validação completa da suíte (import, lint, unit, build, E2E)**
+- [x] **R.2 Validação completa da suíte (import, lint, unit, build, E2E)**
   - Rodar `npm run map:import`, `npm run lint`, `npm test`, `npm run build` e `npm run e2e` sem falhas.
 
-- [ ] **R.3 Tour visual completo no Chrome (`http://localhost:4200`)**
+- [x] **R.3 Tour visual completo no Chrome (`http://localhost:4200`)**
   - Inspecionar todas as categorias na ilha:
     - passar por baixo dos **3 arcos da entrada norte** e do **arco da Battle Arena**;
     - observar **bandeiras balançando ao vento** na avenida do Mart/Center e no cais (testando `windStrength` e `props3D` no Leva);
