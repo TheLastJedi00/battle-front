@@ -211,7 +211,7 @@ export function findInteractionTarget(
       if (npc.x === tx && npc.y === ty) {
         const isInteractiveInteriorNpc =
           map.kind === 'interior' &&
-          (npc.id.startsWith('LOCALID_') || npc.id.startsWith('lounge9-'))
+          (npc.id.startsWith('LOCALID_') || npc.id.startsWith('lounge-9-'))
         if ((!npc.scriptId || npc.scriptId === '0x0') && !isInteractiveInteriorNpc) {
           return null
         }
@@ -472,6 +472,19 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_Lounge6')) {
     const l6Steps = buildLounge6InteractionSteps(target, dialogues, flags, playerName)
     if (l6Steps) return l6Steps
+  }
+  if (target.kind === 'npc' && target.npc.id.startsWith('lounge-9-')) {
+    return [
+      { type: 'lockNpcs', npcIds: [target.npc.id] },
+      { type: 'facePlayer', npcId: target.npc.id },
+      {
+        type: 'message',
+        pages: [
+          ['Oh, hello there!'],
+          ['It is so peaceful in this quiet', 'BATTLE FRONTIER rest house…'],
+        ],
+      },
+    ]
   }
   if (
     scriptIdForRoute === 'Common_EventScript_FindItem' ||

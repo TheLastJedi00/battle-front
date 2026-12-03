@@ -55,6 +55,9 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_LOUNGE1: '/maps/interiors/lounge-1.json',
   MAP_BATTLE_FRONTIER_LOUNGE5: '/maps/interiors/lounge-5.json',
   MAP_BATTLE_FRONTIER_LOUNGE6: '/maps/interiors/lounge-6.json',
+  MAP_BATTLE_FRONTIER_LOUNGE4: '/maps/interiors/lounge-4.json',
+  MAP_BATTLE_FRONTIER_LOUNGE8: '/maps/interiors/lounge-8.json',
+  MAP_BATTLE_FRONTIER_LOUNGE9: '/maps/interiors/lounge-9.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
