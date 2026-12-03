@@ -454,5 +454,16 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(gate.npcs).toHaveLength(5)
     expect(gate.warps).toHaveLength(2)
     expect(existsSync(resolve('public/sprites/pokeemerald/scott.png'))).toBe(true)
+
+    // Ranking Hall — 53x15, 12 signs, mus_lilycove_museum
+    const rankPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_RANKING_HALL.replace(/^\//, ''),
+    )
+    const rank = JSON.parse(readFileSync(rankPath, 'utf8')) as InteriorMapJson
+    expect(rank.width).toBe(53)
+    expect(rank.height).toBe(15)
+    expect(rank.signs).toHaveLength(12)
+    expect(rank.musicTrack).toBe('mus_lilycove_museum')
   })
 })
