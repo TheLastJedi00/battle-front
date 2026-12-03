@@ -124,7 +124,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Lógica de grid: elevação, ledges e parser da Battle Frontier com TDD (`feat/frontier-grid-logic`)
 
-- [ ] **3.1 Estender tipos do domínio e constantes de behavior**
+- [x] **3.1 Estender tipos do domínio e constantes de behavior**
   - **Criar** `src/logic/behaviors.ts`: exportar constantes usadas em runtime (`MB_JUMP_EAST`, `MB_JUMP_WEST`, `MB_JUMP_NORTH`, `MB_JUMP_SOUTH` e helper `ledgeDirectionFor(behavior): Direction | null`).
   - **Alterar** `src/logic/types.ts` (de forma retrocompatível, todos os novos campos opcionais em `MapData`):
     - `type MoveKind = 'none' | 'walk' | 'jump'`
