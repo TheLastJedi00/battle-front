@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import type { PropPlacement } from '../../logic/types'
 import { BushesAndHedges3D } from './BushesAndHedges3D'
+import { FlowerBeds3D } from './FlowerBeds3D'
 import { sharedWindUniforms } from './propMaterials'
 import { RocksAndBoulders3D } from './RocksAndBoulders3D'
 import { TreesAndPalms3D } from './TreesAndPalms3D'
@@ -47,6 +48,12 @@ export function WorldProps({
         windUniforms={sharedWindUniforms}
       />
       <RocksAndBoulders3D
+        props={props}
+        terrainRelief={terrainRelief}
+        normalStrength={normalStrength}
+        windUniforms={sharedWindUniforms}
+      />
+      <FlowerBeds3D
         props={props}
         terrainRelief={terrainRelief}
         normalStrength={normalStrength}
