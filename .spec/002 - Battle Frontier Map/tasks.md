@@ -261,7 +261,7 @@ Spec: [context.md](./context.md)
       - retorna `ElevatedObject[]` com `{ id, spriteUrl, x, y, w, h, heightTiles, windows }`.
   - **Criar** `scripts/pokeemerald/elevatedObjects.test.ts`: teste unitário (com mini-grid sintético) garantindo que o extrator gera dimensões corretas, limpa a camada `overhead` na pegada e retorna coordenadas válidas.
 
-- [ ] **6.2 Integrar extração 2.5D no importador e regenerar a Battle Frontier**
+- [x] **6.2 Integrar extração 2.5D no importador e regenerar a Battle Frontier**
   - **Alterar** `scripts/import-battle-frontier.ts`: chamar `extractElevatedObjects` antes de gravar `frontier.json` e incluir o array `elevatedObjects` no JSON final.
   - **Executar** `npm run map:import` e validar que `frontierIntegrity.test.ts` continua passando.
 

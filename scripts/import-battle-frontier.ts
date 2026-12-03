@@ -15,6 +15,7 @@ import {
   loadFrontierAnimations,
   loadTileset,
 } from './pokeemerald/buildAtlas'
+import { extractElevatedObjects } from './pokeemerald/elevatedObjects'
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
 import {
   extractFrontierSprites,
@@ -160,6 +161,17 @@ function main() {
     outMapDir,
   )
 
+  const outObjectsDir = resolve(outSpritesDir, 'objects')
+  const elevatedObjects = extractElevatedObjects(
+    stitched,
+    atlas.groundGrid,
+    atlas.overheadGrid,
+    primaryTs,
+    westTs,
+    eastTs,
+    outObjectsDir,
+  )
+
   const spriteMetas = extractFrontierSprites(
     repoDir,
     stitched.npcs.map((n) => n.graphicsId),
@@ -236,7 +248,7 @@ function main() {
       paddingPx: atlas.paddingPx,
       animations: atlas.animations,
     },
-    elevatedObjects: [],
+    elevatedObjects,
   }
 
   const outJsonPath = resolve(outMapDir, 'frontier.json')
@@ -246,6 +258,7 @@ function main() {
     `Imported Battle Frontier (${stitched.width}x${stitched.height}): ` +
       `${atlas.usedMetatileIds.length} unique metatiles, ` +
       `${atlas.animations.length} animated slots, ` +
+      `${elevatedObjects.length} 2.5D facades, ` +
       `${stitched.warps.length} warps, ${npcs.length} NPCs -> ${outJsonPath}`,
   )
 }
