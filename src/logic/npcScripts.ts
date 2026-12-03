@@ -51,6 +51,7 @@ export type GbaSfxId =
   | 'applause'
   | 'heal'
   | 'skitty-cry'
+  | 'meowth-cry'
 
 export type InteractionTarget =
   | { kind: 'npc'; npc: NpcRuntimeState }

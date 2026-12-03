@@ -60,6 +60,7 @@ export const FRONTIER_CRY_ENTRIES: Record<string, string> = {
   'zigzagoon-cry': 'zigzagoon.wav',
   'sudowoodo-cry': 'sudowoodo.wav',
   'skitty-cry': 'skitty.wav',
+  'meowth-cry': 'meowth.wav',
 }
 
 export type AudioExtractionSummary = {
