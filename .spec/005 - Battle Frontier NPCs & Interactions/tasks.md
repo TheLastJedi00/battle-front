@@ -93,7 +93,7 @@ Spec: [context.md](./context.md)
       - o jogador gira (`facing = dir`) sem mover quando `isDynamicBlocked(next)` retorna `true`;
       - em salto de ledge (`jump`), o salto é impedido se o tile de aterrissagem (`landing`) estiver dinamicamente ocupado por um NPC.
 
-- [ ] **2.2 Implementar `src/logic/npcMovement.ts` e colisão dinâmica em `src/logic/grid.ts`**
+- [x] **2.2 Implementar `src/logic/npcMovement.ts` e colisão dinâmica em `src/logic/grid.ts`**
   - **Alterar** `src/logic/grid.ts`:
     - adicionar parâmetro opcional `options?: { isDynamicBlocked?: (pos: TilePos) => boolean }` em `tryMove`;
     - checar `options?.isDynamicBlocked?.(landing)` antes de permitir pulo de ledge e `options?.isDynamicBlocked?.(next)` junto a `isBlocked(map, next)`.

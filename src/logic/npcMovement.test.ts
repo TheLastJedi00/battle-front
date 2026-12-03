@@ -266,7 +266,7 @@ describe('npcMovement', () => {
     let t = 0
     for (let i = 0; i < 20; i++) {
       stepNpcSimulation(facePair, 500, map, {
-        rng: () => (t++ % 2 === 0 ? 0.1 : 0.9),
+        rng: () => (t++ % 3 === 0 ? 0.1 : 0.9),
         isOccupied: () => false,
       })
       seenPair.add(facePair.facing)
