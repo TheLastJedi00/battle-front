@@ -301,13 +301,13 @@ Spec: [context.md](./context.md)
 
 ## Release (`release/002-battle-frontier`)
 
-- [ ] **R.1 Merge das fases e validação automatizada**
+- [x] **R.1 Merge das fases e validação automatizada**
   - **Como:**
     1. `git checkout main && git checkout -b release/002-battle-frontier` (ou a partir da base da Fase 1 se `release/001-mvp` ainda não estiver na `main`).
     2. `git merge --no-ff` das branches `feat/frontier-decoders`, `feat/frontier-importer`, `feat/frontier-grid-logic`, `feat/frontier-scene-2d`, `feat/frontier-characters`, `feat/frontier-25d` e `feat/frontier-e2e`, nessa ordem.
     3. Rodar `npm run map:import`, `npm run lint`, `npm test`, `npm run build` e `npm run e2e`.
 
-- [ ] **R.2 Teste manual no Chrome (`http://localhost:4200`)**
+- [x] **R.2 Teste manual no Chrome (`http://localhost:4200`)**
   - Subir com `npm run dev` e conferir:
     - a ilha completa da Battle Frontier (West + East) carrega sem corte;
     - água, flores e bandeiras estão animadas;
