@@ -37,6 +37,7 @@ import {
   extractAllBattlePyramidInteriors,
   extractAllBattleTowerInteriors,
   extractAllExchangeCornerInteriors,
+  extractAllLounge1Interiors,
   extractAllLounge2Interiors,
   extractAllLounge3Interiors,
   extractAllLounge7Interiors,
@@ -505,6 +506,11 @@ function main() {
     resolve('public/maps/interiors'),
     outSpritesDir,
   )
+  const lounge1Interiors = extractAllLounge1Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
   const totalInteriors =
     towerInteriors.length +
     domeInteriors.length +
@@ -522,7 +528,8 @@ function main() {
     martInteriors.length +
     lounge7Interiors.length +
     lounge3Interiors.length +
-    lounge2Interiors.length
+    lounge2Interiors.length +
+    lounge1Interiors.length
 
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1
