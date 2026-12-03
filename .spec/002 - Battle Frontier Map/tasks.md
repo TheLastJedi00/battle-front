@@ -242,7 +242,7 @@ Spec: [context.md](./context.md)
     - descartar clones de textura no unmount.
   - **Alterar** `src/scene/GameCanvas.tsx`: renderizar `<Npcs map={map} />`.
 
-- [ ] **5.4 Helpers de depuração para mapa grande (`exposeGameState.ts`)**
+- [x] **5.4 Helpers de depuração para mapa grande (`exposeGameState.ts`)**
   - **Alterar** `src/debug/exposeGameState.ts` e `src/global.d.ts`:
     - adicionar `window.__game.teleport(x: number, y: number, elevation?: number): void` (apenas em DEV), que reposiciona `usePlayerStore` e `playerVisual` diretamente (útil para validar rapidamente ledges, escadas, Battle Tower e fronteira West↔East nos testes E2E e no Chrome).
   - **Como verificar:** `npm run lint`, `npm test` e `npm run build` passam; no navegador o protagonista Brendan anda, pula ledges e os NPCs aparecem parados bloqueando seus tiles.

@@ -7,6 +7,7 @@ export interface GameDebugHandle {
   player: () => PlayerStoreState
   map: () => MapData | null
   battleSmoke: (engine?: EngineKind) => Promise<BattleEvent['type'][]>
+  teleport: (x: number, y: number, elevation?: number) => void
 }
 
 declare global {
