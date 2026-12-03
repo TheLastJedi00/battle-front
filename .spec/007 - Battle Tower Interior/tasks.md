@@ -71,7 +71,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Parser de Interiores, Sistema Multi-Mapa / Warps & Transição com Fade (`feat/interior-warp-system`)
 
-- [ ] **2.1 Testes TDD de `src/logic/interiorMap.test.ts` (parsing de interiores e resolução de warps, falhando)**
+- [x] **2.1 Testes TDD de `src/logic/interiorMap.test.ts` (parsing de interiores e resolução de warps, falhando)**
   - **Criar** `src/logic/interiorMap.test.ts`. Testar que:
     - `isInteriorMapJson(json)` e `parseInteriorMap(json)` validam e convertem `InteriorMapJson` em `MapData` com `kind: 'interior'`, `musicTrack`, `warps`, `npcs`, `signs`, `coordEvents`, `dialogues` e `behaviorConstants.MB_COUNTER`;
     - `findWarpAt(map, pos)` retorna o `WarpPoint` correspondente ou `null`;
