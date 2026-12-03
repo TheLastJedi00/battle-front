@@ -255,7 +255,7 @@ Spec: [context.md](./context.md)
     - renderizar `<InteractionPrompt map={map} />` dentro do `<Canvas>` após `<Player map={map} />`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **5.3 Criar caixa de diálogo estilo Pokémon Emerald (`src/ui/DialogueBox.tsx`) e integrar em `App.tsx`**
+- [x] **5.3 Criar caixa de diálogo estilo Pokémon Emerald (`src/ui/DialogueBox.tsx`) e integrar em `App.tsx`**
   - **Criar** `src/ui/DialogueBox.tsx`:
     - overlay HTML posicionado na parte inferior central da viewport (`pointer-events: auto` apenas quando ativo; clique/toque também avança diálogo ou seleciona opção);
     - estética fiel à Gen 3 / HD-2D:
