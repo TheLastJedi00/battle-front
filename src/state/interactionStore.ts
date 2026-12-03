@@ -4,6 +4,7 @@ import {
   buildInteractionSteps,
   findInteractionTarget,
   oppositeDirection,
+  type RentalTerminalData,
   type ResultsCardData,
   type ScriptChoiceOption,
   type ScriptStep,
@@ -16,7 +17,14 @@ import { useNpcStore } from './npcStore'
 import { usePlayerStore } from './playerStore'
 import { useWorldStore } from './worldStore'
 
-export type InteractionMode = 'idle' | 'message' | 'choice' | 'results' | 'tourney-tree' | 'busy'
+export type InteractionMode =
+  | 'idle'
+  | 'message'
+  | 'choice'
+  | 'results'
+  | 'tourney-tree'
+  | 'rental-terminal'
+  | 'busy'
 
 type ChoiceStep = Extract<ScriptStep, { type: 'choice' }>
 
@@ -38,6 +46,7 @@ export type InteractionStoreState = {
   selectedChoice: number
   resultsCard: ResultsCardData | null
   tourneyTree: TourneyTreeData | null
+  rentalTerminal: RentalTerminalData | null
   lockedNpcIds: string[]
   soundEnabled: boolean
   startInteraction: (
@@ -92,6 +101,7 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       selectedChoice: 0,
       resultsCard: null,
       tourneyTree: null,
+      rentalTerminal: null,
       lockedNpcIds: [],
     })
   }
@@ -194,6 +204,10 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
           useWorldStore.getState().setPikeSession(step.patch)
           break
         }
+        case 'setFactorySession': {
+          useWorldStore.getState().setFactorySession(step.patch)
+          break
+        }
         case 'cameraShake': {
           triggerCameraShake(step.intensity, step.durationMs)
           set({ active: true, mode: 'busy' })
@@ -262,6 +276,19 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
             mode: 'tourney-tree',
             tourneyTree: step.data,
             resultsCard: null,
+            rentalTerminal: null,
+            pages: [],
+            choices: [],
+          })
+          return
+        }
+        case 'showRentalTerminal': {
+          set({
+            active: true,
+            mode: 'rental-terminal',
+            rentalTerminal: step.data,
+            resultsCard: null,
+            tourneyTree: null,
             pages: [],
             choices: [],
           })
@@ -338,6 +365,7 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
     selectedChoice: 0,
     resultsCard: null,
     tourneyTree: null,
+    rentalTerminal: null,
     lockedNpcIds: [],
     soundEnabled: true,
 
@@ -382,9 +410,9 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       const state = get()
       if (!state.active || state.mode === 'busy') return
 
-      if (state.mode === 'results' || state.mode === 'tourney-tree') {
+      if (state.mode === 'results' || state.mode === 'tourney-tree' || state.mode === 'rental-terminal') {
         playGbaSfx('blip')
-        set({ resultsCard: null, tourneyTree: null })
+        set({ resultsCard: null, tourneyTree: null, rentalTerminal: null })
         processNextStep()
         return
       }
@@ -421,9 +449,9 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       const state = get()
       if (!state.active) return
 
-      if (state.mode === 'results' || state.mode === 'tourney-tree') {
+      if (state.mode === 'results' || state.mode === 'tourney-tree' || state.mode === 'rental-terminal') {
         playGbaSfx('cancel')
-        set({ resultsCard: null, tourneyTree: null })
+        set({ resultsCard: null, tourneyTree: null, rentalTerminal: null })
         processNextStep()
         return
       }

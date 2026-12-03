@@ -1,6 +1,7 @@
 import { Leva } from 'leva'
 import { useEffect } from 'react'
 import { buildBattleDomeOnEnterSteps } from './logic/battleDomeScripts'
+import { buildBattleFactoryOnEnterSteps } from './logic/battleFactoryScripts'
 import { buildBattlePikeOnEnterSteps } from './logic/battlePikeScripts'
 import { buildBattleTowerOnEnterSteps } from './logic/battleTowerScripts'
 import { GameCanvas } from './scene/GameCanvas'
@@ -9,6 +10,7 @@ import { useInteractionStore } from './state/interactionStore'
 import { useWorldStore } from './state/worldStore'
 import { AudioControl } from './ui/AudioControl'
 import { DialogueBox } from './ui/DialogueBox'
+import { RentalTerminalOverlay } from './ui/RentalTerminalOverlay'
 import { ResultsBoard } from './ui/ResultsBoard'
 import { TourneyTreeOverlay } from './ui/TourneyTreeOverlay'
 import { TransitionOverlay } from './ui/TransitionOverlay'
@@ -30,7 +32,14 @@ export default function App() {
         ? buildBattleDomeOnEnterSteps(mapId, enteredMap.dialogues, world.domeSession, playerName)
         : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PIKE')
           ? buildBattlePikeOnEnterSteps(mapId, enteredMap.dialogues, world.pikeSession, playerName)
-          : buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, world.towerSession, playerName)
+          : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_FACTORY')
+            ? buildBattleFactoryOnEnterSteps(
+                mapId,
+                enteredMap.dialogues,
+                world.factorySession,
+                playerName,
+              )
+            : buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, world.towerSession, playerName)
       if (steps.length > 0) {
         useInteractionStore.getState().runSteps(steps)
       }
@@ -81,6 +90,7 @@ export default function App() {
       <DialogueBox />
       <ResultsBoard />
       <TourneyTreeOverlay />
+      <RentalTerminalOverlay />
       <TransitionOverlay />
     </div>
   )

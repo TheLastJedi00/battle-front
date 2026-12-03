@@ -234,7 +234,8 @@ export function Npcs({ map }: NpcsProps) {
             ? (partnerSpriteKey ?? undefined)
             : npc.id === 'LOCALID_TOWER_MULTI_CORRIDOR_PLAYER' ||
                 npc.id === 'LOCALID_TOWER_MULTI_BATTLE_PLAYER' ||
-                npc.id === 'LOCALID_DOME_PLAYER'
+                npc.id === 'LOCALID_DOME_PLAYER' ||
+                npc.id === 'LOCALID_FACTORY_BATTLE_PLAYER'
               ? playerSpriteKey
               : undefined
         return (
