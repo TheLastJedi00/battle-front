@@ -125,7 +125,7 @@ Spec: [context.md](./context.md)
     - resetar snap inicial da câmera ao trocar de mapa (evitando câmera voando através da ilha durante um warp!) e adicionar suporte a deslocamento de `cameraShake` (lido de um `cameraFx` compartilhado leve, sem re-renders React, usado na cutscene do Elevador!).
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **3.2 Criar `src/world/interiors/BattleTowerProps3D.tsx` com volumetria 3D das 7 salas e validar visualmente no Chrome**
+- [x] **3.2 Criar `src/world/interiors/BattleTowerProps3D.tsx` com volumetria 3D das 7 salas e validar visualmente no Chrome**
   - **Criar** `src/world/interiors/BattleTowerProps3D.tsx`:
     - modelar com a mesma linguagem HD-2D (`NearestFilter` + normal map Sobel + `castShadow`/`receiveShadow`) os elementos arquitetônicos 3D da Battle Tower conforme `map.id`:
       - **`BattleTowerLobby`:** os **4 balcões volumétricos de mármore** com tampo polido e faixa azul-royal/dourada nos tiles `MB_COUNTER`, moldura metálica 3D da porta/elevador ao fundo, 2 colunas clássicas laterais e molduras 3D dos quadros de recordes e do `RulesBoard`;
