@@ -397,7 +397,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(95, 32)` dentro do pátio da Arena, o prédio deve transmitir imediatamente a estética de um dojo de lutadores — distinto do Battle Palace por ser mais compacto, robusto, com telhado *irimoya* largo de cumeeira marcante e vigas de madeira fortes.
 
-- [ ] **8.1 Implementar componente 3D `BattleArena3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **8.1 Implementar componente 3D `BattleArena3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/BattleArena3D.tsx`:
     - modelar fundação de pedra, paredes com grade de vigas de madeira em relevo, telhado *irimoya* em duas águas com cumeeira espessa, frontão triangular central sobre `(95, 29)`, porta original e placa do dojo, e janelas/lanternas emissivas.
   - **Alterar** `src/world/buildings/registry.ts`:
