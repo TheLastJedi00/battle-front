@@ -279,7 +279,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 7 — Testes E2E e documentação (`feat/frontier-e2e`)
 
-- [ ] **7.1 Testes E2E da Battle Frontier no Chrome**
+- [x] **7.1 Testes E2E da Battle Frontier no Chrome**
   - **Criar** `e2e/battle-frontier.spec.ts`:
     - **Console limpo:** abrir `/` e verificar zero `console.error` e zero `pageerror`;
     - **Carregamento e spawn:** confirmar que `window.__game.map()` carrega a Battle Frontier (`width > 80`, `npcs.length > 0`, `warps.length >= 7`) e o jogador inicia no spawn do cais;
