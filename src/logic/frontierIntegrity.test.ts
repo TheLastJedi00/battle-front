@@ -477,5 +477,28 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(scottHouse.npcs).toHaveLength(1)
     expect(Object.keys(scottHouse.dialogues.texts)).toHaveLength(17)
     expect(scottHouse.musicTrack).toBe('mus_b_tower_rs')
+
+    // Artisan Cave 1F & B1F — 21x22 + 46x54, 2 item balls, 4 hidden_item signs, mus_petalburg_woods
+    const cave1f = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_ARTISAN_CAVE_1F.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    const caveB1f = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_ARTISAN_CAVE_B1F.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(cave1f.width).toBe(21)
+    expect(cave1f.height).toBe(22)
+    expect(cave1f.npcs).toHaveLength(1)
+    expect(cave1f.musicTrack).toBe('mus_petalburg_woods')
+    expect(caveB1f.width).toBe(46)
+    expect(caveB1f.height).toBe(54)
+    expect(caveB1f.npcs).toHaveLength(1)
+    expect(caveB1f.signs).toHaveLength(4)
+    expect(caveB1f.musicTrack).toBe('mus_petalburg_woods')
   })
 })

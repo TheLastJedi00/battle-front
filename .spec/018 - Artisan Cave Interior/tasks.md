@@ -33,7 +33,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Integridade, E2E de Travessia Completa & Documentação (`feat/cave-tests-docs`)
 
-- [ ] **3.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/artisan-cave.spec.ts`**
+- [x] **3.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/artisan-cave.spec.ts`**
   - Validar ambos os JSONs + `mus_petalburg_woods` + 4 `hidden_item` em `frontierIntegrity.test.ts`.
   - Testar no Chrome: entrar por West `(39,55)` → `ArtisanCave_B1F` (`mus_petalburg_woods`) → coletar item/hidden item → subir escada `(38,5)` para `ArtisanCave_1F` → sair pela boca Leste em `(84,8)` (`mus_b_frontier`).
   - Atualizar `AGENTS.md` / `CLAUDE.md` e consolidar em `release/018-artisan-cave`.
