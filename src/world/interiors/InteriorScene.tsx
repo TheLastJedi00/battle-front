@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import type { BuildingPalette, MapData } from '../../logic/types'
 import { getBuildingSurfaceTextures } from '../buildings/buildingMaterials'
+import { BattleDomeProps3D } from './BattleDomeProps3D'
 import { BattleTowerProps3D } from './BattleTowerProps3D'
 
 const INTERIOR_WALL_PALETTE: BuildingPalette = {
@@ -50,6 +51,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const centerX = map.width / 2
   const centerZ = map.height / 2
   const isBattleTower = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_TOWER'))
+  const isBattleDome = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_DOME'))
 
   return (
     <group>
@@ -136,6 +138,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       </mesh>
 
       {isBattleTower && <BattleTowerProps3D map={map} />}
+      {isBattleDome && <BattleDomeProps3D map={map} />}
     </group>
   )
 }
