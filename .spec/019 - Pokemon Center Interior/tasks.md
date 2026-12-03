@@ -32,7 +32,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D, Integridade, E2E & Documentação (`feat/pokecenter-3d-e2e`)
 
-- [ ] **3.1 Criar `PokemonCenterProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/pokemon-center.spec.ts`**
+- [x] **3.1 Criar `PokemonCenterProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/pokemon-center.spec.ts`**
   - Modelar balcão vermelho/branco (`MB_COUNTER`), máquina de cura com Poké Balls emissivas, PC, estante de mapas e escada rolante 3D para o 2F.
   - Testar no Chrome: entrar por `(59,51)` (`mus_poke_center`), curar na Enfermeira Joy via `MB_COUNTER` (verificando `'heal'` em `sfxHistory`), interagir com Skitty (`'skitty-cry'`), subir ao 2F pela escada `(1,6)`, falar com uma atendente do Cable Club, voltar ao 1F e sair para `(59,52)` (`mus_b_frontier`).
   - Atualizar `AGENTS.md` / `CLAUDE.md` e consolidar em `release/019-pokemon-center`.

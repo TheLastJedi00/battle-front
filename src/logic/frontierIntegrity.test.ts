@@ -265,11 +265,12 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       'elevator',
       'ding-dong',
       'applause',
+      'heal',
     ]) {
       expect(manifest.sfx[sfxId]?.events.length, `missing sfx ${sfxId}`).toBeGreaterThan(0)
     }
 
-    for (const cryId of ['zigzagoon-cry', 'sudowoodo-cry']) {
+    for (const cryId of ['zigzagoon-cry', 'sudowoodo-cry', 'skitty-cry']) {
       const cry = manifest.cries[cryId]
       expect(cry, `missing cry ${cryId}`).toBeDefined()
       const diskPath = resolve('public', cry.url.replace(/^\//, ''))
@@ -500,5 +501,25 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(caveB1f.npcs).toHaveLength(1)
     expect(caveB1f.signs).toHaveLength(4)
     expect(caveB1f.musicTrack).toBe('mus_petalburg_woods')
+
+    // Pokémon Center 1F & 2F — 5 + 4 NPCs, mus_poke_center, nurse + skitty sprites
+    const pc1f = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    const pc2f = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_POKEMON_CENTER_2F.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(pc1f.npcs).toHaveLength(5)
+    expect(pc1f.musicTrack).toBe('mus_poke_center')
+    expect(pc2f.npcs).toHaveLength(4)
+    expect(pc2f.musicTrack).toBe('mus_poke_center')
+    expect(existsSync(resolve('public/sprites/pokeemerald/nurse.png'))).toBe(true)
+    expect(existsSync(resolve('public/sprites/pokeemerald/skitty.png'))).toBe(true)
   })
 })
