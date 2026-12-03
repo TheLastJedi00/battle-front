@@ -659,6 +659,56 @@ export function extractAllBattleDomeInteriors(
   )
 }
 
+export const BATTLE_PIKE_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY',
+    mapFolder: 'BattleFrontier_BattlePikeLobby',
+    slug: 'battle-pike-lobby',
+    defaultSpawn: { x: 5, y: 12 },
+    musicTrack: 'mus_b_pike',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PIKE_CORRIDOR',
+    mapFolder: 'BattleFrontier_BattlePikeCorridor',
+    slug: 'battle-pike-corridor',
+    defaultSpawn: { x: 6, y: 7 },
+    musicTrack: 'mus_b_pike',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM',
+    mapFolder: 'BattleFrontier_BattlePikeThreePathRoom',
+    slug: 'battle-pike-three-path-room',
+    defaultSpawn: { x: 6, y: 9 },
+    musicTrack: 'mus_b_pike',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL',
+    mapFolder: 'BattleFrontier_BattlePikeRoomNormal',
+    slug: 'battle-pike-room-normal',
+    defaultSpawn: { x: 4, y: 6 },
+    musicTrack: 'mus_b_pike',
+    varGraphicsOverrides: {
+      OBJ_EVENT_GFX_VAR_0: 'OBJ_EVENT_GFX_LUCY',
+      OBJ_EVENT_GFX_VAR_1: 'OBJ_EVENT_GFX_KIRLIA',
+    },
+    extraGraphics: ['OBJ_EVENT_GFX_DUSCLOPS', 'OBJ_EVENT_GFX_LUCY', 'OBJ_EVENT_GFX_KIRLIA'],
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS',
+    mapFolder: 'BattleFrontier_BattlePikeRoomWildMons',
+    slug: 'battle-pike-room-wild-mons',
+    defaultSpawn: { x: 4, y: 18 },
+    musicTrack: 'mus_b_pike',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL',
+    mapFolder: 'BattleFrontier_BattlePikeRoomFinal',
+    slug: 'battle-pike-room-final',
+    defaultSpawn: { x: 2, y: 6 },
+    musicTrack: 'mus_b_pike',
+  },
+]
+
 export function extractAllBattlePyramidInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -668,6 +718,21 @@ export function extractAllBattlePyramidInteriors(
   return extractInteriors(
     repoDir,
     BATTLE_PYRAMID_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllBattlePikeInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    BATTLE_PIKE_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,
