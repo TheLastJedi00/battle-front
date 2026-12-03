@@ -271,7 +271,7 @@ Spec: [context.md](./context.md)
     - para cada janela definida em `obj.windows`, renderizar o plano filho emissivo (`z = 0.01`, `meshBasicMaterial` com `toneMapped={false}` e cor `[2.5, 2.0, 1.2]`) para acionar o `Bloom`;
     - manter a renderização legada de `map.objects` para compatibilidade com `hub.json`.
 
-- [ ] **6.4 Calibrar iluminação, névoa, bloom e câmera para a Battle Frontier**
+- [x] **6.4 Calibrar iluminação, névoa, bloom e câmera para a Battle Frontier**
   - **Alterar** `src/scene/constants.ts`: ajustar `CAMERA_OFFSET`, `FOG_COLOR`, `FOG_DENSITY`, `BLOOM_DEFAULTS` e `DOF_DEFAULTS` para harmonizar com a paleta tropical/noturna da Battle Frontier e escala 16×16 px.
   - **Como verificar:** no Chrome (`http://localhost:4200/`), prédios e árvores projetam sombra recortada, janelas brilham com bloom, névoa e DoF mantêm nitidez no jogador e `r3f-perf` fica em ~60 fps.
 
