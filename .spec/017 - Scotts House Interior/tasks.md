@@ -16,7 +16,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`, `scripts/import-battle-frontier.ts` e `src/logic/interiorMap.ts`.
   - **Como verificar:** `npm run map:import` gera `scotts-house.json` (`6×8`, 1 NPC, 17 textos).
 
-- [ ] **1.2 Testes TDD e implementação de `src/logic/scottsHouseScripts.ts`**
+- [x] **1.2 Testes TDD e implementação de `src/logic/scottsHouseScripts.ts`**
   - Escrever `src/logic/scottsHouseScripts.test.ts` (primeira visita com boas-vindas/BP + segunda visita com menu de marcos Silver/Gold e comentários de Scott), depois implementar `scottsHouseScripts.ts` e plugar em `npcScripts.ts`.
   - **Como verificar:** `npx vitest run src/logic/scottsHouseScripts.test.ts` passa 100%.
 
