@@ -812,6 +812,35 @@ export function extractAllBattleFactoryInteriors(
   )
 }
 
+export const BATTLE_ARENA_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY',
+    mapFolder: 'BattleFrontier_BattleArenaLobby',
+    slug: 'battle-arena-lobby',
+    defaultSpawn: { x: 7, y: 12 },
+    musicTrack: 'mus_b_arena',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_ARENA_CORRIDOR',
+    mapFolder: 'BattleFrontier_BattleArenaCorridor',
+    slug: 'battle-arena-corridor',
+    defaultSpawn: { x: 9, y: 13 },
+    musicTrack: 'mus_b_arena',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM',
+    mapFolder: 'BattleFrontier_BattleArenaBattleRoom',
+    slug: 'battle-arena-battle-room',
+    defaultSpawn: { x: 6, y: 6 },
+    musicTrack: 'mus_b_arena',
+    varGraphicsOverrides: {
+      OBJ_EVENT_GFX_VAR_0: 'OBJ_EVENT_GFX_GRETA',
+      OBJ_EVENT_GFX_VAR_1: 'OBJ_EVENT_GFX_BRENDAN_NORMAL',
+    },
+    extraGraphics: ['OBJ_EVENT_GFX_GRETA'],
+  },
+]
+
 export function extractAllBattlePalaceInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -821,6 +850,21 @@ export function extractAllBattlePalaceInteriors(
   return extractInteriors(
     repoDir,
     BATTLE_PALACE_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllBattleArenaInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    BATTLE_ARENA_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,
