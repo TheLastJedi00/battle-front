@@ -20,6 +20,7 @@ import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { buildExchangeCornerInteractionSteps } from './exchangeCornerScripts'
 import { buildRankingHallInteractionSteps } from './rankingHallScripts'
 import { buildReceptionGateInteractionSteps } from './receptionGateScripts'
+import { buildScottsHouseInteractionSteps } from './scottsHouseScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
 import type { DialogueDatabase, Direction, MapData, SignPlacement, TilePos } from './types'
@@ -413,6 +414,13 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_RankingHall')) {
     const rankSteps = buildRankingHallInteractionSteps(target, dialogues, playerName)
     if (rankSteps) return rankSteps
+  }
+  if (
+    scriptIdForRoute.startsWith('BattleFrontier_ScottsHouse') ||
+    (target.kind === 'npc' && target.npc.id === 'LOCALID_SCOTTS_HOUSE_SCOTT')
+  ) {
+    const scottSteps = buildScottsHouseInteractionSteps(target, dialogues, flags, playerName)
+    if (scottSteps) return scottSteps
   }
 
   if (target.kind === 'sign') {
