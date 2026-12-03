@@ -321,8 +321,8 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(lobby.npcs).toHaveLength(9)
     expect(lobby.signs).toHaveLength(5)
     expect(lobby.warps).toHaveLength(3)
-    expect(lobby.behaviorConstants.MB_COUNTER).toBe(0x80)
-    expect(lobby.behaviors.includes(lobby.behaviorConstants.MB_COUNTER!)).toBe(true)
+    expect(lobby.behaviorConstants?.MB_COUNTER).toBe(0x80)
+    expect(lobby.behaviors.includes(lobby.behaviorConstants?.MB_COUNTER ?? 0x80)).toBe(true)
 
     for (const npc of lobby.npcs) {
       const rt = createNpcRuntimeState(npc, () => 0.5)
