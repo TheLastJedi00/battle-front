@@ -146,7 +146,7 @@ Spec: [context.md](./context.md)
       - se o tile de aterrissagem (2 tiles à frente) estiver bloqueado ou fora do mapa, não pula (`moved: false`).
     - todos os testes antigos da Spec 001 (sem `elevation`/`behaviors`) continuam passando.
 
-- [ ] **3.3 Implementar elevação e ledges em `src/logic/grid.ts`**
+- [x] **3.3 Implementar elevação e ledges em `src/logic/grid.ts`**
   - **Alterar** `src/logic/grid.ts`:
     - exportar `canTransitionElevation(fromElev: number, toElev: number): boolean`;
     - atualizar `tryMove(map, state, dir)` para retornar `{ moved: boolean; kind: MoveKind; state: PlayerGridState }`;
