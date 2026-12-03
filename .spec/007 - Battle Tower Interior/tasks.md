@@ -96,7 +96,7 @@ Spec: [context.md](./context.md)
     - overlay fullscreen `fixed inset-0` (`zIndex: 80`, `pointerEvents: 'none'`) com opacidade animada suavemente em preto (`transition: opacity 200ms ease`) sincronizada com `worldStore.transitionPhase` + `data-testid="transition-overlay"`.
   - **Como verificar:** `npx vitest run src/logic/interiorMap.test.ts` passa 100%.
 
-- [ ] **2.3 Integrar `worldStore` em `App.tsx`, detecção de warps em `Player.tsx` e debug hooks em `exposeGameState.ts`**
+- [x] **2.3 Integrar `worldStore` em `App.tsx`, detecção de warps em `Player.tsx` e debug hooks em `exposeGameState.ts`**
   - **Alterar** `src/App.tsx`:
     - carregar o mapa inicial via `useWorldStore.getState().loadInitial(...)`, renderizar `<TransitionOverlay />` e passar `map` do `worldStore` para `<GameCanvas map={map} />`.
   - **Alterar** `src/player/Player.tsx`:

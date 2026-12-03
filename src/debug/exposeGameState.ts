@@ -11,6 +11,7 @@ import { useInteractionStore } from '../state/interactionStore'
 import { useMapStore } from '../state/mapStore'
 import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
+import { useWorldStore, type WarpRequest } from '../state/worldStore'
 
 function pickChoice(req: BattleRequest): Choice {
   if (req.forceSwitch) {
@@ -71,6 +72,8 @@ export function exposeGameState() {
       ...useAudioStore.getState(),
       engine: audioEngine.getDebugState(),
     }),
+    world: () => useWorldStore.getState(),
+    warpTo: (req: WarpRequest) => useWorldStore.getState().warpTo(req),
     battleSmoke: (engine?: EngineKind) => runBattleSmoke(engine),
     teleport: (x: number, y: number, elevation?: number) => {
       const map = useMapStore.getState().map
