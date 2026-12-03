@@ -40,7 +40,7 @@ Spec: [context.md](./context.md)
     - cada uma das 7 instalações icônicas (`battle-tower`, `battle-dome`, `battle-palace`, `battle-arena`, `battle-factory`, `battle-pike`, `battle-pyramid`), mais `reception-gate`, `pokemon-center`, `poke-mart`, `ranking-hall`, `exchange-corner`, `scotts-house`, `lounge-1`..`lounge-9` e `artisan-cave-west`/`artisan-cave-east` está presente no manifesto;
     - nenhuma dupla de footprints se sobrepõe (exceto tolerância explícita se algum pátio se tocar nas bordas externas).
 
-- [ ] **1.2 Implementar manifesto central de construções e estender `MapData`**
+- [x] **1.2 Implementar manifesto central de construções e estender `MapData`**
   - **Alterar** `src/logic/types.ts`:
     - adicionar os tipos `BuildingPalette`, `BuildingTexturesMeta` (`facadeUrl?`, `doorUrl?`, `signUrl?`), `BuildingKind` (`'reception-gate' | 'pokemon-center' | 'poke-mart' | 'battle-tower' | 'battle-dome' | 'battle-palace' | 'battle-arena' | 'battle-factory' | 'battle-pike' | 'battle-pyramid' | 'ranking-hall' | 'exchange-corner' | 'scotts-house' | 'lounge' | 'artisan-cave'`) e `BuildingPlacement` (`id`, `kind`, `variant?`, `x`, `y`, `w`, `h`, `doorX`, `doorY`, `baseY`, `palette`, `textures`, `glbUrl?`);
     - adicionar `buildings?: BuildingPlacement[]` em `MapData`.

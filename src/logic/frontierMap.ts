@@ -1,5 +1,6 @@
 import type { BehaviorConstants } from './behaviors'
 import type {
+  BuildingPlacement,
   ElevatedObject,
   MapAtlasInfo,
   MapData,
@@ -29,6 +30,7 @@ export type FrontierMapJson = {
   npcs: NpcPlacement[]
   atlas: MapAtlasInfo
   elevatedObjects?: ElevatedObject[]
+  buildings?: BuildingPlacement[]
 }
 
 export function isFrontierMapJson(json: unknown): json is FrontierMapJson {
@@ -93,6 +95,11 @@ export function parseFrontierMap(json: FrontierMapJson): MapData {
     elevatedObjects: (json.elevatedObjects ?? []).map((o) => ({
       ...o,
       windows: o.windows ? o.windows.map((w) => ({ ...w })) : undefined,
+    })),
+    buildings: (json.buildings ?? []).map((b) => ({
+      ...b,
+      palette: { ...b.palette },
+      textures: { ...b.textures },
     })),
     spawn: { ...json.spawn },
     spawnElevation: json.spawnElevation ?? json.elevation[json.spawn.y * json.width + json.spawn.x] ?? 3,
