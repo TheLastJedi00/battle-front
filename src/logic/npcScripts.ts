@@ -19,6 +19,7 @@ import {
 } from './battlePyramidScripts'
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { buildExchangeCornerInteractionSteps } from './exchangeCornerScripts'
+import { buildPokemonCenterInteractionSteps } from './pokemonCenterScripts'
 import { buildRankingHallInteractionSteps } from './rankingHallScripts'
 import { buildReceptionGateInteractionSteps } from './receptionGateScripts'
 import { buildScottsHouseInteractionSteps } from './scottsHouseScripts'
@@ -426,6 +427,16 @@ export function buildInteractionSteps(
     if (scottSteps) return scottSteps
   }
 
+  if (
+    scriptIdForRoute.startsWith('BattleFrontier_PokemonCenter') ||
+    scriptIdForRoute === 'Common_EventScript_UnionRoomAttendant' ||
+    scriptIdForRoute === 'Common_EventScript_WirelessClubAttendant' ||
+    scriptIdForRoute === 'Common_EventScript_DirectCornerAttendant' ||
+    scriptIdForRoute === 'CableClub_EventScript_MysteryGiftMan'
+  ) {
+    const pcSteps = buildPokemonCenterInteractionSteps(target, dialogues, playerName)
+    if (pcSteps) return pcSteps
+  }
   if (
     scriptIdForRoute === 'Common_EventScript_FindItem' ||
     scriptIdForRoute.startsWith('Common_EventScript_HiddenItem_')
