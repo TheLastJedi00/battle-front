@@ -179,7 +179,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Cena 3D Etapa 1: Mapa da Battle Frontier em atlas, overhead, animações e sombras móveis (`feat/frontier-scene-2d`)
 
-- [ ] **4.1 Gerador de `BufferGeometry` por atlas (teste antes)**
+- [x] **4.1 Gerador de `BufferGeometry` por atlas (teste antes)**
   - **Criar** `src/world/atlasGeometry.test.ts`. Testar que `buildAtlasLayerGeometry(layer, width, height, atlas, yHeight)`:
     - ignora tiles com índice `0` (vazios);
     - gera 4 vértices e 6 índices por tile preenchido;
