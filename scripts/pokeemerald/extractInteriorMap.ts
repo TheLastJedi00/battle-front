@@ -132,6 +132,16 @@ export type InteriorExtractSpec = {
   defaultSpawn: TilePos
   musicTrack: string
   varGraphicsOverrides?: Record<string, string>
+  extraGraphics?: string[]
+  overrideNpcs?: {
+    id: string
+    x: number
+    y: number
+    graphicsId: string
+    facing: 'up' | 'down' | 'left' | 'right'
+    scriptId: string
+  }[]
+  extraWarps?: WarpPoint[]
 }
 
 export const BATTLE_TOWER_INTERIOR_SPECS: InteriorExtractSpec[] = [
@@ -346,6 +356,12 @@ export function extractInteriors(
         allGraphicsIds.add(resolvedGfx)
       }
     }
+    for (const extra of spec.extraGraphics ?? []) {
+      allGraphicsIds.add(extra)
+    }
+    for (const custom of spec.overrideNpcs ?? []) {
+      allGraphicsIds.add(custom.graphicsId)
+    }
   }
 
   // Also ensure all 8 Battle Tower partner sprites are always extracted
@@ -377,39 +393,60 @@ export function extractInteriors(
       ? parseScriptsInc(readFileSync(scriptsPath, 'utf8'))
       : { texts: {}, scripts: {} }
 
-    const warps: WarpPoint[] = (raw.warp_events ?? []).map((w) => ({
-      x: w.x,
-      y: w.y,
-      destMap: w.dest_map,
-      destWarpId:
-        typeof w.dest_warp_id === 'string'
-          ? Number.parseInt(w.dest_warp_id, 10) || 0
-          : w.dest_warp_id,
-    }))
+    const warps: WarpPoint[] = [
+      ...(raw.warp_events ?? []).map((w) => ({
+        x: w.x,
+        y: w.y,
+        destMap: w.dest_map,
+        destWarpId:
+          typeof w.dest_warp_id === 'string'
+            ? Number.parseInt(w.dest_warp_id, 10) || 0
+            : w.dest_warp_id,
+      })),
+      ...(spec.extraWarps ?? []),
+    ]
 
-    const npcs: NpcPlacement[] = (raw.object_events ?? [])
-      .map((o, idx): NpcPlacement | null => {
-        const resolvedGfx = spec.varGraphicsOverrides?.[o.graphics_id] ?? o.graphics_id
-        const meta = spriteMetas.get(resolvedGfx)
-        if (!meta) return null
-        const movementType = o.movement_type ?? 'MOVEMENT_TYPE_FACE_DOWN'
-        return {
-          id: o.local_id ?? `${spec.slug}-npc-${idx}`,
-          x: o.x,
-          y: o.y,
-          elevation: o.elevation ?? 3,
-          spriteKey: meta.spriteKey,
-          facing: movementTypeToFacing(movementType),
-          widthTiles: meta.widthTiles,
-          heightTiles: meta.heightTiles,
-          movementType,
-          movementRangeX: o.movement_range_x ?? 0,
-          movementRangeY: o.movement_range_y ?? 0,
-          scriptId: o.script ?? '0x0',
-          ...(o.flag && o.flag !== '0' ? { flag: o.flag } : {}),
-        }
-      })
-      .filter((n): n is NpcPlacement => n !== null)
+    const npcs: NpcPlacement[] = spec.overrideNpcs
+      ? spec.overrideNpcs.map((o) => {
+          const meta = spriteMetas.get(o.graphicsId)
+          return {
+            id: o.id,
+            x: o.x,
+            y: o.y,
+            elevation: 3,
+            spriteKey: meta?.spriteKey ?? 'hiker',
+            facing: o.facing,
+            widthTiles: meta?.widthTiles ?? 1,
+            heightTiles: meta?.heightTiles ?? 2,
+            movementType: `MOVEMENT_TYPE_FACE_${o.facing.toUpperCase()}`,
+            movementRangeX: 0,
+            movementRangeY: 0,
+            scriptId: o.scriptId,
+          }
+        })
+      : (raw.object_events ?? [])
+          .map((o, idx): NpcPlacement | null => {
+            const resolvedGfx = spec.varGraphicsOverrides?.[o.graphics_id] ?? o.graphics_id
+            const meta = spriteMetas.get(resolvedGfx)
+            if (!meta) return null
+            const movementType = o.movement_type ?? 'MOVEMENT_TYPE_FACE_DOWN'
+            return {
+              id: o.local_id ?? `${spec.slug}-npc-${idx}`,
+              x: o.x,
+              y: o.y,
+              elevation: o.elevation ?? 3,
+              spriteKey: meta.spriteKey,
+              facing: movementTypeToFacing(movementType),
+              widthTiles: meta.widthTiles,
+              heightTiles: meta.heightTiles,
+              movementType,
+              movementRangeX: o.movement_range_x ?? 0,
+              movementRangeY: o.movement_range_y ?? 0,
+              scriptId: o.script ?? '0x0',
+              ...(o.flag && o.flag !== '0' ? { flag: o.flag } : {}),
+            }
+          })
+          .filter((n): n is NpcPlacement => n !== null)
 
     const signs: SignPlacement[] = (raw.bg_events ?? [])
       .filter((b) => Boolean(b.script))
@@ -539,6 +576,74 @@ export function extractAllBattleTowerInteriors(
   )
 }
 
+export const BATTLE_PYRAMID_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY',
+    mapFolder: 'BattleFrontier_BattlePyramidLobby',
+    slug: 'battle-pyramid-lobby',
+    defaultSpawn: { x: 7, y: 17 },
+    musicTrack: 'mus_b_pyramid',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR',
+    mapFolder: 'BattleFrontier_BattlePyramidFloor',
+    slug: 'battle-pyramid-floor',
+    defaultSpawn: { x: 1, y: 6 },
+    musicTrack: 'mus_b_pyramid',
+    extraGraphics: ['OBJ_EVENT_GFX_ITEM_BALL', 'OBJ_EVENT_GFX_HIKER', 'OBJ_EVENT_GFX_HEX_MANIAC'],
+    overrideNpcs: [
+      {
+        id: 'LOCALID_PYRAMID_FLOOR_GUIDE_1',
+        x: 2,
+        y: 4,
+        graphicsId: 'OBJ_EVENT_GFX_HIKER',
+        facing: 'down',
+        scriptId: 'BattleFrontier_BattlePyramidFloor_EventScript_Guide1',
+      },
+      {
+        id: 'LOCALID_PYRAMID_FLOOR_GUIDE_2',
+        x: 5,
+        y: 5,
+        graphicsId: 'OBJ_EVENT_GFX_HEX_MANIAC',
+        facing: 'left',
+        scriptId: 'BattleFrontier_BattlePyramidFloor_EventScript_Guide2',
+      },
+      {
+        id: 'LOCALID_PYRAMID_FLOOR_ITEM_1',
+        x: 2,
+        y: 2,
+        graphicsId: 'OBJ_EVENT_GFX_ITEM_BALL',
+        facing: 'down',
+        scriptId: 'BattleFrontier_BattlePyramidFloor_EventScript_Item1',
+      },
+      {
+        id: 'LOCALID_PYRAMID_FLOOR_ITEM_2',
+        x: 6,
+        y: 6,
+        graphicsId: 'OBJ_EVENT_GFX_ITEM_BALL',
+        facing: 'down',
+        scriptId: 'BattleFrontier_BattlePyramidFloor_EventScript_Item2',
+      },
+    ],
+    extraWarps: [
+      {
+        x: 6,
+        y: 1,
+        destMap: 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP',
+        destWarpId: 0,
+      },
+    ],
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP',
+    mapFolder: 'BattleFrontier_BattlePyramidTop',
+    slug: 'battle-pyramid-top',
+    defaultSpawn: { x: 17, y: 13 },
+    musicTrack: 'mus_b_pyramid_top',
+    extraGraphics: ['OBJ_EVENT_GFX_BRANDON'],
+  },
+]
+
 export function extractAllBattleDomeInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -548,6 +653,21 @@ export function extractAllBattleDomeInteriors(
   return extractInteriors(
     repoDir,
     BATTLE_DOME_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllBattlePyramidInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    BATTLE_PYRAMID_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,
