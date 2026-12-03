@@ -106,7 +106,7 @@ Spec: [context.md](./context.md)
     - converte os frames GBA (`down`, `up`, `left` + espelhamento horizontal para `right`) para o layout padronizado `3 cols × 4 rows` (`48×128` px) e grava cada PNG em `public/sprites/pokeemerald/<key>.png`;
     - mapeia `movement_type` do `map.json` (ex.: `MOVEMENT_TYPE_FACE_DOWN`, `MOVEMENT_TYPE_LOOK_AROUND`, `MOVEMENT_TYPE_WANDER_AROUND`) para a direção inicial `facing: Direction`.
 
-- [ ] **2.4 CLI `import-battle-frontier.ts` e teste de integridade do mapa gerado**
+- [x] **2.4 CLI `import-battle-frontier.ts` e teste de integridade do mapa gerado**
   - **Criar** `scripts/import-battle-frontier.ts` (executado via `tsx`):
     - orquestra `ensureRepo` → leitura de `layouts.json`, `metatile_behaviors.h`, `BattleFrontier_OutsideWest` e `BattleFrontier_OutsideEast` → `stitchHorizontalMaps` → `buildAtlas` → `extractSprites`;
     - define o `spawn` no cais de chegada da Battle Frontier (posição livre logo na entrada do porto de `OutsideWest`);
