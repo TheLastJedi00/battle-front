@@ -198,7 +198,7 @@ Spec: [context.md](./context.md)
       - confirmar `Yes` salva `chosenPartner` na `towerSession` e executa a cutscene de saída para o `BattleTowerElevator`;
       - falar com a atendente permite desistir (`Yes` → volta ao `BattleTowerLobby`, `No` → continua escolhendo).
 
-- [ ] **5.2 Implementar as 6 salas restantes e gatilho `onEnter` em `battleTowerScripts.ts` e `worldStore.ts`**
+- [x] **5.2 Implementar as 6 salas restantes e gatilho `onEnter` em `battleTowerScripts.ts` e `worldStore.ts`**
   - **Alterar** `src/logic/battleTowerScripts.ts`:
     - implementar `buildBattleTowerOnEnterSteps` para `Elevator`, `Corridor`, `BattleRoom`, `MultiPartnerRoom`, `MultiCorridor` e `MultiBattleRoom`;
     - implementar interações de `Partner1..Partner8` (usando os textos reais extraídos de `BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc` + `BATTLE_TOWER_PARTNER_ROSTER`), `MultiPartnerRoom_EventScript_Attendant` e atendentes de retorno nas Battle Rooms.

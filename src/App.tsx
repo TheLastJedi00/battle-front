@@ -1,7 +1,9 @@
 import { Leva } from 'leva'
 import { useEffect } from 'react'
+import { buildBattleTowerOnEnterSteps } from './logic/battleTowerScripts'
 import { GameCanvas } from './scene/GameCanvas'
 import { useAudioStore } from './state/audioStore'
+import { useInteractionStore } from './state/interactionStore'
 import { useWorldStore } from './state/worldStore'
 import { AudioControl } from './ui/AudioControl'
 import { DialogueBox } from './ui/DialogueBox'
@@ -16,6 +18,17 @@ export default function App() {
   const error = useWorldStore((s) => s.error)
 
   useEffect(() => {
+    const spriteName = import.meta.env.VITE_PLAYER_SPRITE || 'brendan'
+    const playerName = spriteName.toLowerCase() === 'may' ? 'MAY' : 'BRENDAN'
+
+    useWorldStore.getState().registerOnEnterHandler((mapId, enteredMap) => {
+      const session = useWorldStore.getState().towerSession
+      const steps = buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, session, playerName)
+      if (steps.length > 0) {
+        useInteractionStore.getState().runSteps(steps)
+      }
+    })
+
     const mapUrl = import.meta.env.VITE_MAP_URL || DEFAULT_MAP_URL
     void useWorldStore.getState().loadInitial(mapUrl)
     void useAudioStore.getState().bootstrap()
@@ -26,6 +39,7 @@ export default function App() {
     window.addEventListener('keydown', handleFirstGesture, { once: true })
     window.addEventListener('pointerdown', handleFirstGesture, { once: true })
     return () => {
+      useWorldStore.getState().registerOnEnterHandler(null)
       window.removeEventListener('keydown', handleFirstGesture)
       window.removeEventListener('pointerdown', handleFirstGesture)
     }

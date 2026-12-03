@@ -9,6 +9,7 @@ import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { Direction, MapData, NpcPlacement } from '../logic/types'
 import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
+import { useWorldStore } from '../state/worldStore'
 import { createExternalSpriteSheetTexture } from './assets'
 import { SpriteObject } from './SpriteObject'
 
@@ -31,19 +32,22 @@ const SUDOWOODO_SHAKE_DIRS: Direction[] = [
 
 function AnimatedNpc({
   npc,
+  spriteKeyOverride,
   initialY,
   handlesRef,
 }: {
   npc: NpcPlacement
+  spriteKeyOverride?: string
   initialY: number
   handlesRef: MutableRefObject<Map<string, NpcRenderHandle>>
 }) {
   const groupRef = useRef<THREE.Group | null>(null)
   const splashRef = useRef<THREE.Group | null>(null)
+  const resolvedSpriteKey = spriteKeyOverride || npc.spriteKey
 
   const texture = useMemo(() => {
     const tex = createExternalSpriteSheetTexture(
-      `/sprites/pokeemerald/${npc.spriteKey}.png`,
+      `/sprites/pokeemerald/${resolvedSpriteKey}.png`,
       3,
       4,
       'player',
@@ -51,7 +55,7 @@ function AnimatedNpc({
     const { col, row } = frameFor(npc.facing, false, 0)
     tex.offset.set(col / 3, 1 - (row + 1) / 4)
     return tex
-  }, [npc.spriteKey, npc.facing])
+  }, [resolvedSpriteKey, npc.facing])
 
   useEffect(() => {
     const handles = handlesRef.current
@@ -104,6 +108,8 @@ type NpcsProps = {
 
 export function Npcs({ map }: NpcsProps) {
   const { terrainRelief, buildingRelief, npcMovement } = useVisualControls()
+  const partnerSpriteKey = useWorldStore((s) => s.towerSession.partnerSpriteKey)
+  const playerSpriteKey = import.meta.env.VITE_PLAYER_SPRITE || 'brendan'
   const controlsRef = useRef({ terrainRelief, buildingRelief, npcMovement })
   const handlesRef = useRef<Map<string, NpcRenderHandle>>(new Map())
 
@@ -222,10 +228,19 @@ export function Npcs({ map }: NpcsProps) {
           terrainRelief,
           buildingRelief,
         )
+        const spriteKeyOverride =
+          npc.id === 'LOCALID_TOWER_MULTI_CORRIDOR_PARTNER' ||
+          npc.id === 'LOCALID_TOWER_MULTI_BATTLE_PARTNER'
+            ? (partnerSpriteKey ?? undefined)
+            : npc.id === 'LOCALID_TOWER_MULTI_CORRIDOR_PLAYER' ||
+                npc.id === 'LOCALID_TOWER_MULTI_BATTLE_PLAYER'
+              ? playerSpriteKey
+              : undefined
         return (
           <AnimatedNpc
-            key={npc.id}
+            key={`${npc.id}:${spriteKeyOverride ?? npc.spriteKey}`}
             npc={npc}
+            spriteKeyOverride={spriteKeyOverride}
             initialY={yHeight}
             handlesRef={handlesRef}
           />
