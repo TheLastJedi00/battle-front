@@ -43,6 +43,50 @@ describe('mapStore', () => {
     expect(state.error).toBeUndefined()
   })
 
+  it('detecta e carrega mapa Battle Frontier version 2', async () => {
+    const frontierJson = {
+      version: 2,
+      name: 'BattleFrontier_Outside',
+      tileSize: 16,
+      width: 2,
+      height: 2,
+      spawn: { x: 0, y: 0 },
+      spawnElevation: 3,
+      ground: [1, 1, 1, 1],
+      overhead: [0, 0, 0, 0],
+      blocked: [false, false, false, false],
+      elevation: [3, 3, 3, 3],
+      behaviors: [0, 0, 0, 0],
+      warps: [],
+      npcs: [],
+      atlas: {
+        groundUrl: '/maps/battle-frontier/ground-atlas.png',
+        overheadUrl: '/maps/battle-frontier/overhead-atlas.png',
+        cols: 32,
+        rows: 1,
+        tilePx: 16,
+        paddingPx: 1,
+        animations: [],
+      },
+      elevatedObjects: [],
+    }
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => frontierJson,
+      }),
+    )
+
+    await useMapStore.getState().load('/maps/battle-frontier/frontier.json')
+
+    const state = useMapStore.getState()
+    expect(state.status).toBe('ready')
+    expect(state.map?.tileSize).toBe(16)
+    expect(state.map?.atlas?.groundUrl).toBe('/maps/battle-frontier/ground-atlas.png')
+  })
+
   it('marca status error quando fetch falha', async () => {
     vi.stubGlobal(
       'fetch',

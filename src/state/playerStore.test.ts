@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { MB_JUMP_SOUTH } from '../logic/behaviors'
 import type { MapData } from '../logic/types'
 import { usePlayerStore } from './playerStore'
 
@@ -16,11 +17,12 @@ describe('playerStore', () => {
     usePlayerStore.getState().init(map.spawn)
   })
 
-  it('init define pos, facing down e moving false', () => {
+  it('init define pos, facing down, moving false e moveKind walk', () => {
     const state = usePlayerStore.getState()
     expect(state.grid).toEqual({ pos: { x: 1, y: 1 }, facing: 'down' })
     expect(state.from).toEqual({ x: 1, y: 1 })
     expect(state.moving).toBe(false)
+    expect(state.moveKind).toBe('walk')
   })
 
   it('step com caminho livre atualiza from, grid.pos, moving e retorna true', () => {
@@ -31,6 +33,7 @@ describe('playerStore', () => {
     expect(state.from).toEqual({ x: 1, y: 1 })
     expect(state.grid).toEqual({ pos: { x: 2, y: 1 }, facing: 'right' })
     expect(state.moving).toBe(true)
+    expect(state.moveKind).toBe('walk')
   })
 
   it('step com destino bloqueado só altera facing e retorna false', () => {
@@ -49,5 +52,27 @@ describe('playerStore', () => {
 
     usePlayerStore.getState().finishStep()
     expect(usePlayerStore.getState().moving).toBe(false)
+  })
+
+  it('step sobre ledge define moveKind jump e pula 2 tiles preservando elevation', () => {
+    const ledgeMap: MapData = {
+      width: 1,
+      height: 3,
+      ground: [1, 1, 1],
+      blocked: [false, true, false],
+      elevation: [3, 3, 3],
+      behaviors: [0, MB_JUMP_SOUTH, 0],
+      objects: [],
+      spawn: { x: 0, y: 0 },
+    }
+
+    usePlayerStore.getState().init({ x: 0, y: 0 }, 3)
+    const moved = usePlayerStore.getState().step(ledgeMap, 'down')
+    const state = usePlayerStore.getState()
+
+    expect(moved).toBe(true)
+    expect(state.moveKind).toBe('jump')
+    expect(state.from).toEqual({ x: 0, y: 0 })
+    expect(state.grid).toEqual({ pos: { x: 0, y: 2 }, facing: 'down', elevation: 3 })
   })
 })

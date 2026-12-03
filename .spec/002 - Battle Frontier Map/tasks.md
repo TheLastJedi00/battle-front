@@ -124,7 +124,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Lógica de grid: elevação, ledges e parser da Battle Frontier com TDD (`feat/frontier-grid-logic`)
 
-- [ ] **3.1 Estender tipos do domínio e constantes de behavior**
+- [x] **3.1 Estender tipos do domínio e constantes de behavior**
   - **Criar** `src/logic/behaviors.ts`: exportar constantes usadas em runtime (`MB_JUMP_EAST`, `MB_JUMP_WEST`, `MB_JUMP_NORTH`, `MB_JUMP_SOUTH` e helper `ledgeDirectionFor(behavior): Direction | null`).
   - **Alterar** `src/logic/types.ts` (de forma retrocompatível, todos os novos campos opcionais em `MapData`):
     - `type MoveKind = 'none' | 'walk' | 'jump'`
@@ -136,7 +136,7 @@ Spec: [context.md](./context.md)
     - ampliar `MapData` com `tileSize?: number`, `overhead?: number[]`, `elevation?: number[]`, `behaviors?: number[]`, `warps?: WarpPoint[]`, `npcs?: NpcPlacement[]`, `atlas?: MapAtlasInfo`, `elevatedObjects?: ElevatedObject[]`, `spawnElevation?: number`;
     - ampliar `PlayerGridState` com `elevation?: number`.
 
-- [ ] **3.2 Testes de elevação e ledges unidirecionais (falhando)**
+- [x] **3.2 Testes de elevação e ledges unidirecionais (falhando)**
   - **Alterar** `src/logic/grid.test.ts`: adicionar suítes testando:
     - `canTransitionElevation(fromElev, toElev)`: permite mesma elevação, permite transição entrando/saindo de `0` (escada/rampa) e permite passagem por elevação `15` (ponte/multi-nível); bloqueia salto direto entre `3` e `4`;
     - `tryMove` com `elevation`: impede andar para tile livre de elevação incompatível e atualiza `state.elevation` ao cruzar tile com `elevation !== 0` (mantendo a elevação atual quando pisa em `0` ou `15`, conforme GBA);
@@ -146,7 +146,7 @@ Spec: [context.md](./context.md)
       - se o tile de aterrissagem (2 tiles à frente) estiver bloqueado ou fora do mapa, não pula (`moved: false`).
     - todos os testes antigos da Spec 001 (sem `elevation`/`behaviors`) continuam passando.
 
-- [ ] **3.3 Implementar elevação e ledges em `src/logic/grid.ts`**
+- [x] **3.3 Implementar elevação e ledges em `src/logic/grid.ts`**
   - **Alterar** `src/logic/grid.ts`:
     - exportar `canTransitionElevation(fromElev: number, toElev: number): boolean`;
     - atualizar `tryMove(map, state, dir)` para retornar `{ moved: boolean; kind: MoveKind; state: PlayerGridState }`;
@@ -154,7 +154,7 @@ Spec: [context.md](./context.md)
     - caso contrário, validar `isBlocked` e `canTransitionElevation` (quando `map.elevation` estiver presente).
   - **Como verificar:** todos os testes em `src/logic/grid.test.ts` passam.
 
-- [ ] **3.4 Testes do parser `parseFrontierMap` e atualização do `mapStore` (falhando)**
+- [x] **3.4 Testes do parser `parseFrontierMap` e atualização do `mapStore` (falhando)**
   - **Criar** `src/logic/frontierMap.test.ts`: com fixture sintética de `FrontierMapJson`, testar que `parseFrontierMap`:
     - valida `version === 2` e tamanho dos arrays (`width * height`);
     - popula `ground`, `overhead`, `blocked`, `elevation`, `behaviors`, `warps`, `npcs`, `atlas` e `elevatedObjects`;
@@ -162,12 +162,12 @@ Spec: [context.md](./context.md)
     - lança erro para JSON malformado.
   - **Alterar** `src/state/mapStore.test.ts`: adicionar teste validando que `useMapStore.getState().load('/maps/battle-frontier/frontier.json')` detecta `version === 2` e usa `parseFrontierMap`, mantendo suporte a mapas Tiled da Spec 001.
 
-- [ ] **3.5 Implementar `parseFrontierMap` e evoluir `mapStore`**
+- [x] **3.5 Implementar `parseFrontierMap` e evoluir `mapStore`**
   - **Criar** `src/logic/frontierMap.ts`: exportar `FrontierMapJson`, `isFrontierMapJson(json)` e `parseFrontierMap(json)`.
   - **Alterar** `src/state/mapStore.ts`: em `load(url)`, usar `isFrontierMapJson(json) ? parseFrontierMap(json) : parseTiledMap(json)`.
   - **Como verificar:** `frontierMap.test.ts` e `mapStore.test.ts` passam.
 
-- [ ] **3.6 Evoluir `playerStore` com `moveKind` e `elevation` (TDD)**
+- [x] **3.6 Evoluir `playerStore` com `moveKind` e `elevation` (TDD)**
   - **Alterar** `src/state/playerStore.test.ts`: adicionar testes cobrindo:
     - `init(spawn, elevation?)` inicializa `grid.elevation` e `moveKind = 'walk'`;
     - `step` sobre um ledge define `moveKind = 'jump'`, `from` na posição anterior e `grid.pos` dois tiles à frente;
