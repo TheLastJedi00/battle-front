@@ -32,7 +32,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D do Dojo (`feat/arena-3d-props`)
 
-- [ ] **3.1 Criar `src/world/interiors/BattleArenaProps3D.tsx` e plugar em `InteriorScene.tsx`**
+- [x] **3.1 Criar `src/world/interiors/BattleArenaProps3D.tsx` e plugar em `InteriorScene.tsx`**
   - Modelar o tatame elevado, estandartes vermelhos/brancos, colunas de madeira escura e balcão do dojo.
   - **Como verificar:** `npm run lint`, `npm run build` e conferência visual no Chrome nas 3 salas.
 
