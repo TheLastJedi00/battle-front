@@ -570,5 +570,17 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(lounge2.height).toBe(8)
     expect(lounge2.npcs).toHaveLength(5)
     expect(lounge2.musicTrack).toBe('mus_b_tower_rs')
+
+    // Lounge 1 (IV Judge) — 9x10, 3 NPCs, mus_b_tower_rs
+    const lounge1 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE1.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(lounge1.width).toBe(9)
+    expect(lounge1.height).toBe(10)
+    expect(lounge1.npcs).toHaveLength(3)
+    expect(lounge1.musicTrack).toBe('mus_b_tower_rs')
   })
 })
