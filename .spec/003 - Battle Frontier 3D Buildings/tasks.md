@@ -190,7 +190,7 @@ Spec: [context.md](./context.md)
     - registrar `'pokemon-center': PokemonCenter3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **3.2 Verificar visualmente o Pokémon Center no Chrome**
+- [x] **3.2 Verificar visualmente o Pokémon Center no Chrome**
   - Teleportar via `window.__game.teleport(59, 53)` e `(59, 47)`, confirmar alinhamento da porta `(59, 51)`, curvatura do telhado vermelho, legibilidade da Pokébola e ausência de obstrução da calçada ao norte.
 
 ---
