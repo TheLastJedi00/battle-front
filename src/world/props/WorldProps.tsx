@@ -7,6 +7,7 @@ import { FlowerBeds3D } from './FlowerBeds3D'
 import { sharedWindUniforms } from './propMaterials'
 import { RocksAndBoulders3D } from './RocksAndBoulders3D'
 import { TreesAndPalms3D } from './TreesAndPalms3D'
+import { UrbanFurniture3D } from './UrbanFurniture3D'
 import { WavingFlags3D } from './WavingFlags3D'
 
 type WorldPropsProps = {
@@ -68,6 +69,12 @@ export function WorldProps({
         windUniforms={sharedWindUniforms}
       />
       <EntranceArches3D
+        props={props}
+        terrainRelief={terrainRelief}
+        normalStrength={normalStrength}
+        windUniforms={sharedWindUniforms}
+      />
+      <UrbanFurniture3D
         props={props}
         terrainRelief={terrainRelief}
         normalStrength={normalStrength}
