@@ -42,12 +42,12 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Integridade, E2E no Chrome & Documentação (`feat/factory-tests-docs`)
 
-- [ ] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-factory.spec.ts`**
+- [x] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-factory.spec.ts`**
   - Validar os 3 JSONs + PNGs e todos os NPCs/signs do Lobby em `frontierIntegrity.test.ts`.
   - Criar `e2e/battle-factory.spec.ts` testando no Chrome: entrada/saída `(11, 38)` ↔ `(11, 39)` (`mus_b_factory`), `RulesBoard`, `ResultsBoard`, fluxo `Lobby → PreBattleRoom → seleção de 3 Rental Pokémon em [data-testid="rental-terminal"] → BattleRoom → Lobby`.
   - **Como verificar:** `npm test` e `npm run e2e` passam 100%.
 
-- [ ] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/011-battle-factory-interior`**
+- [x] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/011-battle-factory-interior`**
 
 ---
 

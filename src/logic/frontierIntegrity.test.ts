@@ -404,5 +404,15 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       pikeCoords += raw.coordEvents.length
     }
     expect(pikeCoords).toBe(23)
+
+    // BattleFactory 3 rooms + noland.png
+    const factoryLobbyPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY.replace(/^\//, ''),
+    )
+    const factoryLobby = JSON.parse(readFileSync(factoryLobbyPath, 'utf8')) as InteriorMapJson
+    expect(factoryLobby.npcs).toHaveLength(6)
+    expect(factoryLobby.signs).toHaveLength(3)
+    expect(existsSync(resolve('public/sprites/pokeemerald/noland.png'))).toBe(true)
   })
 })
