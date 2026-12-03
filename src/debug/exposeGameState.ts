@@ -6,6 +6,7 @@ import { createWorkerEngine } from '../battle/worker/createWorkerEngine'
 import { tileToWorld } from '../logic/coords'
 import { playerVisual } from '../player/playerVisual'
 import { useMapStore } from '../state/mapStore'
+import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
 
 function pickChoice(req: BattleRequest): Choice {
@@ -60,6 +61,7 @@ export function exposeGameState() {
   window.__game = {
     player: () => usePlayerStore.getState(),
     map: () => useMapStore.getState().map,
+    npcs: () => useNpcStore.getState().getSnapshot(),
     battleSmoke: (engine?: EngineKind) => runBattleSmoke(engine),
     teleport: (x: number, y: number, elevation?: number) => {
       const map = useMapStore.getState().map

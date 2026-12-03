@@ -148,6 +148,7 @@ function convertGbaSpriteTo3x4Sheet(
   src: IndexedImage,
   frameW: number,
   frameH: number,
+  gfxId?: string,
 ): { width: number; height: number; rgba: Uint8ClampedArray } {
   const palette: Palette16 =
     src.embeddedPalette ?? Array.from({ length: 16 }, () => [255, 0, 255] as [number, number, number])
@@ -164,16 +165,26 @@ function convertGbaSpriteTo3x4Sheet(
   const hasFullWalk = totalFrames >= 9
   const has3Dirs = totalFrames >= 3
 
-  const rows: { frames: [number, number, number]; flipH: boolean }[] = [
-    // row 0: down
-    { frames: hasFullWalk ? [0, 3, 4] : [0, 0, 0], flipH: false },
-    // row 1: left
-    { frames: hasFullWalk ? [2, 7, 8] : has3Dirs ? [2, 2, 2] : [0, 0, 0], flipH: false },
-    // row 2: right (mirrored left)
-    { frames: hasFullWalk ? [2, 7, 8] : has3Dirs ? [2, 2, 2] : [0, 0, 0], flipH: true },
-    // row 3: up
-    { frames: hasFullWalk ? [1, 5, 6] : has3Dirs ? [1, 1, 1] : [0, 0, 0], flipH: false },
-  ]
+  // Special case: Sudowoodo tree pic table maps down=0, up=0, left=1, right=1(mirrored)
+  const isSudowoodoTree = gfxId === 'OBJ_EVENT_GFX_SUDOWOODO' && totalFrames >= 2
+
+  const rows: { frames: [number, number, number]; flipH: boolean }[] = isSudowoodoTree
+    ? [
+        { frames: [0, 0, 0], flipH: false },
+        { frames: [1, 1, 1], flipH: false },
+        { frames: [1, 1, 1], flipH: true },
+        { frames: [0, 0, 0], flipH: false },
+      ]
+    : [
+        // row 0: down
+        { frames: hasFullWalk ? [0, 3, 4] : [0, 0, 0], flipH: false },
+        // row 1: left
+        { frames: hasFullWalk ? [2, 7, 8] : has3Dirs ? [2, 2, 2] : [0, 0, 0], flipH: false },
+        // row 2: right (mirrored left)
+        { frames: hasFullWalk ? [2, 7, 8] : has3Dirs ? [2, 2, 2] : [0, 0, 0], flipH: true },
+        // row 3: up
+        { frames: hasFullWalk ? [1, 5, 6] : has3Dirs ? [1, 1, 1] : [0, 0, 0], flipH: false },
+      ]
 
   for (let row = 0; row < 4; row++) {
     const spec = rows[row]
@@ -230,7 +241,7 @@ export function extractFrontierSprites(
 
     const spriteKey = graphicsIdToSpriteKey(gfxId)
     const src = decodeIndexedPng(readFileSync(res.pngPath))
-    const sheet = convertGbaSpriteTo3x4Sheet(src, res.frameWidth, res.frameHeight)
+    const sheet = convertGbaSpriteTo3x4Sheet(src, res.frameWidth, res.frameHeight, gfxId)
     writeFileSync(
       resolve(outDir, `${spriteKey}.png`),
       encode({ width: sheet.width, height: sheet.height, data: sheet.rgba, depth: 8, channels: 4 }),

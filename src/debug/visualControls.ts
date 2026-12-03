@@ -6,6 +6,7 @@ import {
   FOG_COLOR,
   FOG_DENSITY,
   LIGHT_DEFAULTS,
+  NPC_AUDIO_DEFAULTS,
   RELIEF_DEFAULTS,
 } from '../scene/constants'
 import type { TextureMode } from '../world/terrainTextures'
@@ -50,6 +51,10 @@ export function useVisualControls() {
     Partículas: folder({
       count: { value: DUST_DEFAULTS.count, min: 0, max: 500, step: 10 },
       speed: { value: DUST_DEFAULTS.speed, min: 0, max: 2, step: 0.05 },
+    }),
+    'NPCs & Áudio': folder({
+      npcMovement: { value: NPC_AUDIO_DEFAULTS.npcMovement },
+      soundEnabled: { value: NPC_AUDIO_DEFAULTS.soundEnabled },
     }),
   })
 }

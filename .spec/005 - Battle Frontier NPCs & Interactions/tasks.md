@@ -123,7 +123,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Renderização Animada de NPCs 3D & Velocidades/Sprites Especiais (`feat/npc-3d-animation`)
 
-- [ ] **3.1 Verificar extração de sprites especiais (`Sudowoodo`, `CyclingTriathleteF`, `Zigzagoon`) e adicionar controles no Leva**
+- [x] **3.1 Verificar extração de sprites especiais (`Sudowoodo`, `CyclingTriathleteF`, `Zigzagoon`) e adicionar controles no Leva**
   - **Inspecionar e alterar (se necessário)** `scripts/pokeemerald/extractSprites.ts`:
     - verificar os PNGs gerados para `sudowoodo.png`, `cycling_triathlete_f.png`, `running_triathlete_m.png` e `zigzagoon_2.png`:
       - garantir que `sudowoodo` tenha frames válidos para o chacoalhar (`face_right`, `face_down`, `face_left` — no decomp `sPicTable_SudowoodoTree` tem 2 frames ou 3 frames, então mapear corretamente para que o shake seja visivelmente nítido na 3×4 ou com oscilação lateral 3D suave no sprite);
@@ -133,7 +133,7 @@ Spec: [context.md](./context.md)
     - adicionar `npcMovement: true` e `soundEnabled: true` (em uma pasta `NPCs & Áudio` ou dentro de `Relevo 3D` no Leva) e sincronizar `soundEnabled` com o módulo de áudio.
   - **Como verificar:** se `extractSprites.ts` foi ajustado, rodar `npm run map:import`; `npm run lint` e `npm run build` passam.
 
-- [ ] **3.2 Refatorar `src/world/Npcs.tsx` para simulação em `useFrame`, interpolação 3D e animações de script**
+- [x] **3.2 Refatorar `src/world/Npcs.tsx` para simulação em `useFrame`, interpolação 3D e animações de script**
   - **Alterar** `src/world/Npcs.tsx`:
     - inicializar `useNpcStore.getState().init(map.npcs ?? [])` no `useEffect([map])`;
     - manter uma `Map<string, { group: THREE.Group; texture: THREE.Texture }>` (ou ref por `AnimatedNpc`) atualizada por **um único `useFrame`** orquestrador em `Npcs`:
@@ -147,7 +147,7 @@ Spec: [context.md](./context.md)
       - oculta imediatamente o `group.visible = false` quando `npc.hidden === true` (ex.: após derrotar/espantar o Sudowoodo).
   - **Como verificar:** `npm run lint`, `npm test` e `npm run build` passam.
 
-- [ ] **3.3 Expor `window.__game.npcs()` e validar visualmente movimentação dos NPCs no Chrome**
+- [x] **3.3 Expor `window.__game.npcs()` e validar visualmente movimentação dos NPCs no Chrome**
   - **Alterar** `src/debug/exposeGameState.ts`:
     - adicionar `npcs: () => useNpcStore.getState().getSnapshot()` em `window.__game` (e atualizar declaração de tipo global `Window.__game` onde estiver definida).
   - **Validar no Chrome (`http://localhost:4200`):**
@@ -305,4 +305,4 @@ Spec: [context.md](./context.md)
 
 ## Registro de alterações
 
-_Nenhuma alteração registrada até o momento._
+- **Fase 3 (Task 3.3):** Ajustado `e2e/battle-frontier.spec.ts` para selecionar um NPC estático (`MOVEMENT_TYPE_FACE_*`) via `window.__game.npcs()` no teste de colisão (já que `npcs[0]` agora caminha livremente conforme `MOVEMENT_TYPE_WANDER_AROUND`) e usar `waitForFunction` ao caminhar sob o arco da Battle Arena.
