@@ -147,7 +147,7 @@ Spec: [context.md](./context.md)
       - oculta imediatamente o `group.visible = false` quando `npc.hidden === true` (ex.: após derrotar/espantar o Sudowoodo).
   - **Como verificar:** `npm run lint`, `npm test` e `npm run build` passam.
 
-- [ ] **3.3 Expor `window.__game.npcs()` e validar visualmente movimentação dos NPCs no Chrome**
+- [x] **3.3 Expor `window.__game.npcs()` e validar visualmente movimentação dos NPCs no Chrome**
   - **Alterar** `src/debug/exposeGameState.ts`:
     - adicionar `npcs: () => useNpcStore.getState().getSnapshot()` em `window.__game` (e atualizar declaração de tipo global `Window.__game` onde estiver definida).
   - **Validar no Chrome (`http://localhost:4200`):**
@@ -305,4 +305,4 @@ Spec: [context.md](./context.md)
 
 ## Registro de alterações
 
-_Nenhuma alteração registrada até o momento._
+- **Fase 3 (Task 3.3):** Ajustado `e2e/battle-frontier.spec.ts` para selecionar um NPC estático (`MOVEMENT_TYPE_FACE_*`) via `window.__game.npcs()` no teste de colisão (já que `npcs[0]` agora caminha livremente conforme `MOVEMENT_TYPE_WANDER_AROUND`) e usar `waitForFunction` ao caminhar sob o arco da Battle Arena.

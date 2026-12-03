@@ -96,7 +96,9 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     // 2. Test collision against a static NPC tile
     const npcSpot = await page.evaluate(() => {
       const m = window.__game!.map()!
-      for (const npc of m.npcs ?? []) {
+      const liveNpcs = window.__game!.npcs()
+      for (const npc of liveNpcs) {
+        if (npc.hidden || !npc.movementType.startsWith('MOVEMENT_TYPE_FACE_')) continue
         const leftX = npc.x - 1
         if (leftX >= 0 && !m.blocked[npc.y * m.width + leftX]) {
           return { startX: leftX, startY: npc.y, npcX: npc.x, npcY: npc.y }
@@ -206,7 +208,7 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     // Walk underneath Battle Arena dojo gate arch from (95, 39) northward
     await page.evaluate(() => window.__game!.teleport(95, 39))
     await page.keyboard.down('ArrowUp')
-    await page.waitForTimeout(420)
+    await page.waitForFunction(() => window.__game!.player().grid.pos.y <= 37, { timeout: 4000 })
     await page.keyboard.up('ArrowUp')
     await page.waitForFunction(() => !window.__game!.player().moving)
     const underArenaArch = await page.evaluate(() => window.__game!.player().grid.pos)
