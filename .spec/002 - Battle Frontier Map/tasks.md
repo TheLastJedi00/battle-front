@@ -167,7 +167,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `src/state/mapStore.ts`: em `load(url)`, usar `isFrontierMapJson(json) ? parseFrontierMap(json) : parseTiledMap(json)`.
   - **Como verificar:** `frontierMap.test.ts` e `mapStore.test.ts` passam.
 
-- [ ] **3.6 Evoluir `playerStore` com `moveKind` e `elevation` (TDD)**
+- [x] **3.6 Evoluir `playerStore` com `moveKind` e `elevation` (TDD)**
   - **Alterar** `src/state/playerStore.test.ts`: adicionar testes cobrindo:
     - `init(spawn, elevation?)` inicializa `grid.elevation` e `moveKind = 'walk'`;
     - `step` sobre um ledge define `moveKind = 'jump'`, `from` na posição anterior e `grid.pos` dois tiles à frente;
