@@ -40,6 +40,7 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY: '/maps/interiors/battle-arena-lobby.json',
   MAP_BATTLE_FRONTIER_BATTLE_ARENA_CORRIDOR: '/maps/interiors/battle-arena-corridor.json',
   MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM: '/maps/interiors/battle-arena-battle-room.json',
+  MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER: '/maps/interiors/exchange-service-corner.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {

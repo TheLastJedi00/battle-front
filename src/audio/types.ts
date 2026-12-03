@@ -9,6 +9,7 @@ export type MusicTrackId =
   | 'mus_b_pike'
   | 'mus_b_pyramid'
   | 'mus_b_pyramid_top'
+  | 'mus_b_tower_rs'
 
 export type MusicTrackMeta = {
   id: MusicTrackId

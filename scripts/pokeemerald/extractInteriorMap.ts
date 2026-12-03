@@ -856,6 +856,16 @@ export function extractAllBattlePalaceInteriors(
   )
 }
 
+export const EXCHANGE_CORNER_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER',
+    mapFolder: 'BattleFrontier_ExchangeServiceCorner',
+    slug: 'exchange-service-corner',
+    defaultSpawn: { x: 7, y: 10 },
+    musicTrack: 'mus_b_tower_rs',
+  },
+]
+
 export function extractAllBattleArenaInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -865,6 +875,21 @@ export function extractAllBattleArenaInteriors(
   return extractInteriors(
     repoDir,
     BATTLE_ARENA_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllExchangeCornerInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    EXCHANGE_CORNER_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,
