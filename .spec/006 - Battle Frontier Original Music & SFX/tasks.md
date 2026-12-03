@@ -171,7 +171,7 @@ Spec: [context.md](./context.md)
     - validar que o manifesto carregou (`window.__game.audio().ready === true`), que o áudio desbloqueia no primeiro gesto (`unlocked === true`), que colidir com parede dispara `wall-hit`, pular ledge dispara `ledge`, e zero erros 404 em `/audio/pokeemerald/` e zero erros de console.
   - **Como verificar:** `npm test` e `npm run e2e` passam 100%.
 
-- [ ] **5.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
+- [x] **5.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
   - **Alterar** `AGENTS.md` e `CLAUDE.md`:
     - documentar o pipeline de extração de áudio GBA (`scripts/pokeemerald/extractAudio.ts`), parser M4A (`src/logic/pokeemerald/m4aParser.ts`), motor Web Audio (`src/audio/m4aSynth.ts`, `m4aSequencer.ts`, `audioEngine.ts`), store (`src/state/audioStore.ts`) e widget jukebox (`src/ui/AudioControl.tsx`).
   - **Rodar validação final:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e`, além de abrir `http://localhost:4200` no Chrome para conferir auditiva e visualmente a música da Battle Frontier, troca de faixa na jukebox, pulo de ledge, batida em parede, diálogos, Zigzagoon e Sudowoodo!
