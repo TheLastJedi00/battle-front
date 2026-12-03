@@ -34,7 +34,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D Temática Seviper & Cortinas (`feat/pike-3d-props`)
 
-- [ ] **3.1 Criar `src/world/interiors/BattlePikeProps3D.tsx` e plugar em `InteriorScene.tsx`**
+- [x] **3.1 Criar `src/world/interiors/BattlePikeProps3D.tsx` e plugar em `InteriorScene.tsx`**
   - Modelar os 3 pórticos com cortinas roxo/carmim 3D na `ThreePathRoom`, colunas serpentinas com anéis dourados, balcão do Lobby e iluminação dramática por caminho.
   - **Como verificar:** `npm run lint`, `npm run build` e conferência visual no Chrome nas 6 salas.
 
