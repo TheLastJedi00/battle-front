@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import type { PropPlacement } from '../../logic/types'
 import { BushesAndHedges3D } from './BushesAndHedges3D'
 import { sharedWindUniforms } from './propMaterials'
+import { RocksAndBoulders3D } from './RocksAndBoulders3D'
 import { TreesAndPalms3D } from './TreesAndPalms3D'
 
 type WorldPropsProps = {
@@ -40,6 +41,12 @@ export function WorldProps({
         windUniforms={sharedWindUniforms}
       />
       <BushesAndHedges3D
+        props={props}
+        terrainRelief={terrainRelief}
+        normalStrength={normalStrength}
+        windUniforms={sharedWindUniforms}
+      />
+      <RocksAndBoulders3D
         props={props}
         terrainRelief={terrainRelief}
         normalStrength={normalStrength}
