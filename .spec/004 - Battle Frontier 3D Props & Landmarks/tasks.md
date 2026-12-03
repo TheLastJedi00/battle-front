@@ -68,7 +68,7 @@ Spec: [context.md](./context.md)
     - executar `extractAllFrontierProps` logo após `extractAllBuildingAssets`, gravar `props` no `frontier.json` e logar o total por categoria no console.
   - **Como verificar:** `npx vitest run scripts/pokeemerald/extractProps.test.ts` passa e `npm run map:import` gera `props` no `frontier.json` + PNGs em `public/sprites/pokeemerald/props/`.
 
-- [ ] **1.5 Criar sistema de materiais pixel-art, vento (`propMaterials.ts`), `WorldProps.tsx` e controles no Leva**
+- [x] **1.5 Criar sistema de materiais pixel-art, vento (`propMaterials.ts`), `WorldProps.tsx` e controles no Leva**
   - **Criar** `src/world/props/types.ts`:
     - exportar `PropGroupProps = { props: PropPlacement[]; terrainRelief: number; normalStrength: number; windStrength: number }`.
   - **Criar** `src/world/props/propMaterials.ts`:

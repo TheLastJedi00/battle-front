@@ -34,4 +34,6 @@ export const RELIEF_DEFAULTS = {
   grassTufts: true,
   buildings3D: true,
   buildingScaleY: 1.0,
+  props3D: true,
+  windStrength: 1.0,
 }
