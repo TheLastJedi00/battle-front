@@ -228,7 +228,7 @@ Spec: [context.md](./context.md)
     5. **Zero 404s em `/maps/interiors/` / `/sprites/pokeemerald/` / `/audio/pokeemerald/` e zero erros de console.**
   - **Como verificar:** `npm run e2e` passa 100%.
 
-- [ ] **6.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
+- [x] **6.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
   - **Alterar** `AGENTS.md` e `CLAUDE.md`:
     - documentar o pipeline genérico de interiores (`extractInteriorMap.ts`, `interiorMap.ts`, `worldStore.ts`, `TransitionOverlay.tsx`, `InteriorScene.tsx`), regra `MB_COUNTER`, cutscenes no `interactionStore.ts`, `ResultsBoard.tsx` e as 7 salas da Battle Tower (`battleTowerScripts.ts`, `BattleTowerProps3D.tsx`).
   - **Rodar validação final:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e`, além de conferência visual e auditiva no Chrome em `http://localhost:4200`.
