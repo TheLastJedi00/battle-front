@@ -2,6 +2,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { DIRECTION_VECTORS } from './grid'
+import { createNpcRuntimeState } from './npcMovement'
+import { buildInteractionSteps } from './npcScripts'
+import type { DialogueDatabase, NpcPlacement, SignPlacement } from './types'
 
 const FRONTIER_JSON_PATH = resolve('public/maps/battle-frontier/frontier.json')
 const HAS_IMPORTED_MAP = existsSync(FRONTIER_JSON_PATH)
@@ -23,7 +26,9 @@ type RawFrontierJson = {
     MB_JUMP_SOUTH: number
   }
   warps: { x: number; y: number; destMap: string; destWarpId: number }[]
-  npcs: { id: string; x: number; y: number; spriteKey: string }[]
+  npcs: NpcPlacement[]
+  signs?: SignPlacement[]
+  dialogues?: DialogueDatabase
   buildings?: {
     id: string
     kind: string
@@ -185,5 +190,47 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
 
     expect(existsSync(resolve('public/sprites/pokeemerald/props/frontier-flag.png'))).toBe(true)
     expect(existsSync(resolve('public/sprites/pokeemerald/props/frontier-sign.png'))).toBe(true)
+  })
+
+  it('exporta os 50 NPCs com movementType/range/script, as 13 placas e todos os diálogos resolvidos', () => {
+    expect(data.npcs).toHaveLength(50)
+    expect(data.signs).toHaveLength(13)
+    expect(data.dialogues).toBeDefined()
+
+    const moverCount = data.npcs.filter(
+      (n) =>
+        n.movementType?.startsWith('MOVEMENT_TYPE_WANDER_') ||
+        n.movementType?.startsWith('MOVEMENT_TYPE_WALK_'),
+    ).length
+    const turnerCount = data.npcs.filter(
+      (n) =>
+        n.movementType === 'MOVEMENT_TYPE_LOOK_AROUND' ||
+        n.movementType?.startsWith('MOVEMENT_TYPE_ROTATE_') ||
+        n.movementType?.includes('_AND_'),
+    ).length
+
+    expect(moverCount).toBe(18)
+    expect(turnerCount).toBeGreaterThanOrEqual(12)
+
+    // All 49 interactable NPCs (50 minus SS Tidal 0x0) must resolve non-empty interaction steps
+    const interactableNpcs = data.npcs.filter((n) => n.scriptId && n.scriptId !== '0x0')
+    expect(interactableNpcs).toHaveLength(49)
+    for (const npc of interactableNpcs) {
+      expect(typeof npc.movementRangeX).toBe('number')
+      expect(typeof npc.movementRangeY).toBe('number')
+      const runtime = createNpcRuntimeState(npc, () => 0.5)
+      const steps = buildInteractionSteps({ kind: 'npc', npc: runtime }, data.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `NPC ${npc.id} (${npc.scriptId}) must produce interaction steps`).toBeGreaterThan(0)
+    }
+
+    // All 13 signs must be within bounds and resolve non-empty dialogue messages
+    for (const sign of data.signs ?? []) {
+      expect(sign.x).toBeGreaterThanOrEqual(0)
+      expect(sign.x).toBeLessThan(data.width)
+      expect(sign.y).toBeGreaterThanOrEqual(0)
+      expect(sign.y).toBeLessThan(data.height)
+      const steps = buildInteractionSteps({ kind: 'sign', sign }, data.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `Sign ${sign.id} (${sign.scriptId}) must resolve text`).toBeGreaterThan(0)
+    }
   })
 })
