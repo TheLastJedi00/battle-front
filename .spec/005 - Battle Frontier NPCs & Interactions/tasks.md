@@ -77,7 +77,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Motor Puro de Movimentação de NPCs & Colisão Dinâmica (`feat/npc-movement-engine`)
 
-- [ ] **2.1 Testes unitários TDD de `npcMovement.ts` e colisão dinâmica em `grid.ts` (falhando)**
+- [x] **2.1 Testes unitários TDD de `npcMovement.ts` e colisão dinâmica em `grid.ts` (falhando)**
   - **Criar** `src/logic/npcMovement.test.ts`. Usando mapas sintéticos e `rng` determinístico injetado, testar:
     - inicialização de `NpcRuntimeState` a partir de `NpcPlacement` (posição de origem `originX/Y`, `facing`, velocidade diferenciada para `cycling_triathlete_f` e `running_triathlete_m`, `hidden: false`);
     - **`MOVEMENT_TYPE_WANDER_AROUND`**, **`WANDER_UP_AND_DOWN`** e **`WANDER_LEFT_AND_RIGHT`**: escolhe direções permitidas, nunca ultrapassa `[originX - rx, originX + rx]` × `[originY - ry, originY + ry]`, pausa entre passos e respeita obstáculos/terreno bloqueado/elevação/ledges;

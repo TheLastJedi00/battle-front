@@ -157,5 +157,29 @@ describe('elevation & ledge logic', () => {
       kind: 'jump',
       state: { pos: { x: 3, y: 0 }, facing: 'right', elevation: 3 },
     })
+
+    // Dynamic obstacle on ledge landing (3,0) blocks the jump
+    const blockedJumpEast = tryMove(
+      ledgeMap,
+      { pos: { x: 1, y: 0 }, facing: 'right', elevation: 3 },
+      'right',
+      { isDynamicBlocked: (pos) => pos.x === 3 && pos.y === 0 },
+    )
+    expect(blockedJumpEast.moved).toBe(false)
+    expect(blockedJumpEast.kind).toBe('none')
+  })
+
+  it('tryMove respeita isDynamicBlocked em caminhada normal e apenas gira o personagem', () => {
+    const blocked = tryMove(
+      map,
+      { pos: { x: 1, y: 1 }, facing: 'down' },
+      'right',
+      { isDynamicBlocked: (pos) => pos.x === 2 && pos.y === 1 },
+    )
+    expect(blocked).toEqual({
+      moved: false,
+      kind: 'none',
+      state: { pos: { x: 1, y: 1 }, facing: 'right' },
+    })
   })
 })
