@@ -40,6 +40,13 @@ export type DomeSessionState = {
   round: number
 }
 
+export type PyramidSessionState = {
+  levelMode: TowerLevelMode
+  floor: number
+  lightRadius: number
+  itemsCollected: number
+}
+
 export type WarpRequest = {
   mapId: string
   warpId?: number
@@ -62,6 +69,7 @@ export type WorldStoreState = {
   pendingSpawn: ResolvedWarpSpawn | null
   towerSession: TowerSessionState
   domeSession: DomeSessionState
+  pyramidSession: PyramidSessionState
   loadInitial: (url?: string) => Promise<void>
   canWarpTo: (destMapId: string) => boolean
   warpTo: (req: WarpRequest) => Promise<boolean>
@@ -69,6 +77,14 @@ export type WorldStoreState = {
   setTowerSession: (patch: Partial<TowerSessionState>) => void
   resetTowerSession: () => void
   setDomeSession: (patch: Partial<DomeSessionState>) => void
+  setPyramidSession: (patch: {
+    levelMode?: TowerLevelMode
+    floor?: number
+    lightRadius?: number
+    lightRadiusDelta?: number
+    itemsCollected?: number
+    itemsCollectedDelta?: number
+  }) => void
   registerOnEnterHandler: (handler: ((mapId: string, map: MapData) => void) | null) => void
 }
 
@@ -116,6 +132,7 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
   pendingSpawn: null,
   towerSession: { ...INITIAL_TOWER_SESSION },
   domeSession: { mode: 'singles', levelMode: 'lv50', round: 1 },
+  pyramidSession: { levelMode: 'lv50', floor: 1, lightRadius: 4.5, itemsCollected: 0 },
 
   async loadInitial(url = DEFAULT_OUTSIDE_URL) {
     outsideUrl = url
@@ -244,6 +261,27 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
     set((s) => ({
       domeSession: { ...s.domeSession, ...patch },
     }))
+  },
+
+  setPyramidSession(patch) {
+    set((s) => {
+      const nextRadius =
+        patch.lightRadius !== undefined
+          ? patch.lightRadius
+          : Math.min(18, s.pyramidSession.lightRadius + (patch.lightRadiusDelta ?? 0))
+      const nextItems =
+        patch.itemsCollected !== undefined
+          ? patch.itemsCollected
+          : s.pyramidSession.itemsCollected + (patch.itemsCollectedDelta ?? 0)
+      return {
+        pyramidSession: {
+          levelMode: patch.levelMode ?? s.pyramidSession.levelMode,
+          floor: patch.floor ?? s.pyramidSession.floor,
+          lightRadius: nextRadius,
+          itemsCollected: nextItems,
+        },
+      }
+    })
   },
 
   registerOnEnterHandler(handler) {

@@ -186,6 +186,10 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
           useWorldStore.getState().setDomeSession(step.patch)
           break
         }
+        case 'setPyramidSession': {
+          useWorldStore.getState().setPyramidSession(step.patch)
+          break
+        }
         case 'cameraShake': {
           triggerCameraShake(step.intensity, step.durationMs)
           set({ active: true, mode: 'busy' })

@@ -22,11 +22,11 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Gerador de Andar Escuro & Scripts TDD (`feat/pyramid-logic-scripts`)
 
-- [ ] **2.1 Testes TDD em `src/logic/battlePyramidScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/battlePyramidScripts.test.ts` (falhando)**
   - Testar `generatePyramidFloorLayout(floorNumber)` (caminho garantido por BFS do spawn até o portal azul, posicionamento de itens e guias, cálculo de direção cardeal para a escada);
   - Testar `buildBattlePyramidInteractionSteps` para Lobby (`Attendant`, `HintGiver`, `Woman`, `FatMan`, `RulesBoard`, `ShowResults`), guias/itens no `Floor` (aumentam `lightRadius`) e `BattlePyramidTop` (`Attendant` + `coord_event` `BattleBrandon`).
 
-- [ ] **2.2 Implementar `battlePyramidFloor.ts`, `battlePyramidScripts.ts` e gatilho de `coord_events` em `Player.tsx`**
+- [x] **2.2 Implementar `battlePyramidFloor.ts`, `battlePyramidScripts.ts` e gatilho de `coord_events` em `Player.tsx`**
   - **Alterar** `src/player/Player.tsx`: ao concluir passo (`finishStep`), verificar `map.coordEvents` e disparar o script correspondente (reutilizável pela Spec 010 Battle Pike!).
   - **Criar** `src/logic/battlePyramidFloor.ts` e `src/logic/battlePyramidScripts.ts`; adicionar `pyramidSession` (`floor`, `lightRadius`, `itemsCollected`, `totalFloors`) em `src/state/worldStore.ts`.
   - **Como verificar:** `npx vitest run src/logic/battlePyramidScripts.test.ts`, `npm run lint` e `npm run build` passam.
