@@ -21,7 +21,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Lógica das 3 Cortinas & Scripts TDD (`feat/pike-scripts`)
 
-- [ ] **2.1 Testes TDD em `src/logic/battlePikeScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/battlePikeScripts.test.ts` (falhando)**
   - Testar `rollPikeThreePaths(seed)` e `getHintTextForRoomType(roomType)` (garantindo correspondência entre a dica do `HintGiver` e a cortina anunciada);
   - Testar Lobby (`Attendant`, `Hiker`, `Twin`, `Beauty`, `RulesBoard`, `ShowResults`), `Corridor` `onEnter`, `ThreePathRoom` (`HintGiver`, `Left/Center/RightRoomWarp`, `NoTurningBack`), `RoomNormal` (eventos de cura, StatusMon, NPC e saída), `RoomWildMons` (`NoTurningBack` + saída) e `RoomFinal` (parabéns + retorno ao Lobby).
 
