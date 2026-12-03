@@ -301,14 +301,14 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > As placas na entrada de cada instalação (Battle Tower `(69, 17)`, Battle Pike `(45, 30)`, Battle Arena `(92, 34)`) e os bancos junto ao Lounge 1 `(58, 43..44)` devem ter presença 3D nítida e proporcional ao sprite de Brendan/May.
 
-- [ ] **8.1 Implementar `UrbanFurniture3D.tsx` (placas informativas e bancos de praça)**
+- [x] **8.1 Implementar `UrbanFurniture3D.tsx` (placas informativas e bancos de praça)**
   - **Criar** `src/world/props/UrbanFurniture3D.tsx`:
     - implementar `InstancedMesh` de placas informativas (`signpost` com recorte `frontier-sign.png`) e bancos de praça (`bench`), ancorados no relevo 3D real.
   - **Alterar** `src/world/props/WorldProps.tsx`:
     - conectar `UrbanFurniture3D` para `signpost` e `bench`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **8.2 Verificar visualmente placas informativas e bancos no Chrome**
+- [x] **8.2 Verificar visualmente placas informativas e bancos no Chrome**
   - Teleportar para Battle Tower `(70, 18)`, Battle Arena `(93, 34)` e Lounge 1 `(59, 45)`, validar legibilidade das placas, proporção dos bancos e zero sobreposição com o chão antigo.
 
 ---
