@@ -190,7 +190,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Na praça da Battle Factory `(11, 41)`, nos jardins do Battle Palace `(101, 59)` e nas laterais da entrada `(26, 57)`, os canteiros devem saltar em 3D com bordas nítidas e flores volumosas coloridas balançando suavemente ao vento.
 
-- [ ] **5.1 Implementar `FlowerBeds3D.tsx` (canteiros elevados + tufos florais 3D)**
+- [x] **5.1 Implementar `FlowerBeds3D.tsx` (canteiros elevados + tufos florais 3D)**
   - **Criar** `src/world/props/FlowerBeds3D.tsx`:
     - renderizar os canteiros elevados retangulares (`flower-planter`) com moldura pêssego/carmesim + preenchimento floral 3D, e os tufos florais (`flower-patch`) via `InstancedMesh` com brisa sutil.
   - **Alterar** `src/world/props/WorldProps.tsx`:
