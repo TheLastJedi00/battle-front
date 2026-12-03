@@ -220,7 +220,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Protagonista de Emerald, pulo em ledges e NPCs estáticos (`feat/frontier-characters`)
 
-- [ ] **5.1 Carregamento dinâmico de sprites importados em `assets.ts`**
+- [x] **5.1 Carregamento dinâmico de sprites importados em `assets.ts`**
   - **Alterar** `src/world/assets.ts`:
     - adicionar `loadExternalSpriteTexture(url: string, fallbackKey?: SpriteKey): THREE.Texture`, com cache por URL, `NearestFilter`, `generateMipmaps = false`, `SRGBColorSpace` e fallback para placeholder se falhar;
     - manter `loadSpriteTexture` e `SPRITES` intactos para compatibilidade.
