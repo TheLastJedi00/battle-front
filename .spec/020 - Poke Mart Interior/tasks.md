@@ -24,7 +24,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Prateleiras 3D, Integridade, E2E & Documentação (`feat/mart-3d-e2e`)
 
-- [ ] **2.1 Criar `PokeMartProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/poke-mart.spec.ts`**
+- [x] **2.1 Criar `PokeMartProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/poke-mart.spec.ts`**
   - Modelar prateleiras 3D e balcão azul (`MB_COUNTER`); testar no Chrome entrada/saída `(51,51)` ↔ `(51,52)` (`mus_poke_mart`), abertura do `[data-testid="shop-catalog"]` via `MB_COUNTER` e diálogos dos clientes.
   - Atualizar `AGENTS.md` / `CLAUDE.md` e consolidar em `release/020-poke-mart`.
   - **Como verificar:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e` passam 100%.

@@ -521,5 +521,18 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(pc2f.musicTrack).toBe('mus_poke_center')
     expect(existsSync(resolve('public/sprites/pokeemerald/nurse.png'))).toBe(true)
     expect(existsSync(resolve('public/sprites/pokeemerald/skitty.png'))).toBe(true)
+
+    // Poké Mart — 11x8, 4 NPCs, mus_poke_mart, mart_employee sprite
+    const mart = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_MART.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(mart.width).toBe(11)
+    expect(mart.height).toBe(8)
+    expect(mart.npcs).toHaveLength(4)
+    expect(mart.musicTrack).toBe('mus_poke_mart')
+    expect(existsSync(resolve('public/sprites/pokeemerald/mart_employee.png'))).toBe(true)
   })
 })
