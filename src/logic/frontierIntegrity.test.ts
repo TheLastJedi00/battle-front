@@ -444,5 +444,15 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     const ex = JSON.parse(readFileSync(exPath, 'utf8')) as InteriorMapJson
     expect(ex.npcs).toHaveLength(9)
     expect(ex.musicTrack).toBe('mus_b_tower_rs')
+
+    // Reception Gate — 5 NPCs, 2 warps, scott.png
+    const gatePath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_RECEPTION_GATE.replace(/^\//, ''),
+    )
+    const gate = JSON.parse(readFileSync(gatePath, 'utf8')) as InteriorMapJson
+    expect(gate.npcs).toHaveLength(5)
+    expect(gate.warps).toHaveLength(2)
+    expect(existsSync(resolve('public/sprites/pokeemerald/scott.png'))).toBe(true)
   })
 })

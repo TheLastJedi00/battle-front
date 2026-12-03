@@ -195,7 +195,10 @@ export function findInteractionTarget(
     for (const npc of npcList) {
       if (npc.hidden) continue
       if (npc.x === tx && npc.y === ty) {
-        if (!npc.scriptId || npc.scriptId === '0x0') {
+        const isInteractiveInteriorNpc =
+          map.kind === 'interior' &&
+          (npc.id.startsWith('LOCALID_') || npc.id.startsWith('lounge9-'))
+        if ((!npc.scriptId || npc.scriptId === '0x0') && !isInteractiveInteriorNpc) {
           return null
         }
         return { kind: 'npc', npc }
