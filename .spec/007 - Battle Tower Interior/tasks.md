@@ -112,7 +112,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D HD-2D de Interiores & Mobiliário 3D da Battle Tower (`feat/interior-3d-scene`)
 
-- [ ] **3.1 Criar `src/world/interiors/InteriorScene.tsx` e adaptar `GameCanvas.tsx`, `Ground.tsx` e `CameraRig.tsx`**
+- [x] **3.1 Criar `src/world/interiors/InteriorScene.tsx` e adaptar `GameCanvas.tsx`, `Ground.tsx` e `CameraRig.tsx`**
   - **Criar** `src/world/interiors/InteriorScene.tsx`:
     - renderiza a ambientação 3D dedicada para mapas com `map.kind === 'interior'`:
       - fundo escuro elegante (`<color attach="background" args={['#0d1420']} />`, sem névoa externa);

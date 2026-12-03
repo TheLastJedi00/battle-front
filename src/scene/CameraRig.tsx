@@ -1,17 +1,27 @@
-import { useEffect, useRef } from 'react'
-import { useFrame, useThree } from '@react-three/fiber'
 import { PerspectiveCamera } from '@react-three/drei'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { playerVisual } from '../player/playerVisual'
+import { sampleCameraShake } from './cameraFx'
 import { nextCameraZoom } from './cameraZoom'
 import { CAMERA_DAMPING, CAMERA_FOV, CAMERA_OFFSET } from './constants'
 
-export function CameraRig() {
+type CameraRigProps = {
+  mapId?: string
+  isInterior?: boolean
+}
+
+export function CameraRig({ mapId, isInterior = false }: CameraRigProps) {
   const camRef = useRef<THREE.PerspectiveCamera | null>(null)
   const initializedRef = useRef(false)
-  // Mouse-wheel zoom scales the fixed 3/4 offset (same angle, closer/farther), clamped.
   const zoomRef = useRef(1)
   const domElement = useThree((s) => s.gl.domElement)
+
+  // Snap camera immediately on map transitions so it never flies across coordinates
+  useEffect(() => {
+    initializedRef.current = false
+  }, [mapId])
 
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
@@ -22,13 +32,16 @@ export function CameraRig() {
     return () => domElement.removeEventListener('wheel', onWheel)
   }, [domElement])
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     const cam = camRef.current
     if (!cam) return
 
-    const zoom = zoomRef.current
-    const targetX = playerVisual.x + CAMERA_OFFSET[0] * zoom
-    const targetY = playerVisual.y + CAMERA_OFFSET[1] * zoom
+    const baseScale = isInterior ? 0.82 : 1.0
+    const zoom = zoomRef.current * baseScale
+    const [shakeX, shakeY] = sampleCameraShake(performance.now(), state.clock.elapsedTime)
+
+    const targetX = playerVisual.x + CAMERA_OFFSET[0] * zoom + shakeX
+    const targetY = playerVisual.y + CAMERA_OFFSET[1] * zoom + shakeY
     const targetZ = playerVisual.z + CAMERA_OFFSET[2] * zoom
 
     if (!initializedRef.current) {
@@ -40,7 +53,7 @@ export function CameraRig() {
       cam.position.z = THREE.MathUtils.damp(cam.position.z, targetZ, CAMERA_DAMPING, delta)
     }
 
-    cam.lookAt(playerVisual)
+    cam.lookAt(playerVisual.x + shakeX * 0.5, playerVisual.y + shakeY * 0.5, playerVisual.z)
   })
 
   return <PerspectiveCamera ref={camRef} makeDefault fov={CAMERA_FOV} near={0.1} far={200} />
