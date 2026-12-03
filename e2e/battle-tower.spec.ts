@@ -24,7 +24,9 @@ async function waitForMap(page: Page, mapId: string, timeout = 30000) {
       },
       player: window.__game?.player().grid,
     }))
-    throw new Error(`waitForMap(${mapId}) failed: ${JSON.stringify(diag)} — ${String(err)}`)
+    throw new Error(`waitForMap(${mapId}) failed: ${JSON.stringify(diag)} — ${String(err)}`, {
+      cause: err,
+    })
   }
 }
 
