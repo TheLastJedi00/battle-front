@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import type { BuildingPalette, MapData } from '../../logic/types'
 import { getBuildingSurfaceTextures } from '../buildings/buildingMaterials'
 import { BattleDomeProps3D } from './BattleDomeProps3D'
+import { BattlePyramidProps3D } from './BattlePyramidProps3D'
 import { BattleTowerProps3D } from './BattleTowerProps3D'
 
 const INTERIOR_WALL_PALETTE: BuildingPalette = {
@@ -52,19 +53,24 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const centerZ = map.height / 2
   const isBattleTower = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_TOWER'))
   const isBattleDome = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_DOME'))
+  const isBattlePyramid = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PYRAMID'))
+  const isPyramidDarkFloor = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR'
+  const isPyramidTop = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP'
+
+  const bgColor = isPyramidDarkFloor ? '#04060a' : isPyramidTop ? '#1d2742' : '#0d1420'
+  const ambientIntensity = isPyramidDarkFloor ? 0.12 : isPyramidTop ? 0.95 : 0.85
+  const dirIntensity = isPyramidDarkFloor ? 0.08 : isPyramidTop ? 1.55 : 1.35
 
   return (
     <group>
-      {/* Clean deep-navy backdrop for interior framing */}
-      <color attach="background" args={['#0d1420']} />
+      <color attach="background" args={[bgColor]} />
 
-      {/* Warm indoor lighting */}
-      <ambientLight intensity={0.85} color="#f6f8ff" />
+      <ambientLight intensity={ambientIntensity} color={isPyramidTop ? '#ffe9c9' : '#f6f8ff'} />
       <directionalLight
         position={[centerX - 4, 14, centerZ + 8]}
-        intensity={1.35}
-        color="#fff8ee"
-        castShadow
+        intensity={dirIntensity}
+        color={isPyramidTop ? '#ffd8a8' : '#fff8ee'}
+        castShadow={!isPyramidDarkFloor}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-18}
         shadow-camera-right={18}
@@ -72,13 +78,15 @@ export function InteriorScene({ map }: InteriorSceneProps) {
         shadow-camera-bottom={-18}
         shadow-bias={-0.0005}
       />
-      <pointLight
-        position={[centerX, 4.2, centerZ]}
-        intensity={6}
-        distance={26}
-        decay={1.4}
-        color="#eef5ff"
-      />
+      {!isPyramidDarkFloor && (
+        <pointLight
+          position={[centerX, 4.2, centerZ]}
+          intensity={6}
+          distance={26}
+          decay={1.4}
+          color="#eef5ff"
+        />
+      )}
 
       {/* Perimeter 3D walls (North, West, East; South open for unobstructed 3/4 camera) */}
       <mesh
@@ -139,6 +147,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
 
       {isBattleTower && <BattleTowerProps3D map={map} />}
       {isBattleDome && <BattleDomeProps3D map={map} />}
+      {isBattlePyramid && <BattlePyramidProps3D map={map} />}
     </group>
   )
 }

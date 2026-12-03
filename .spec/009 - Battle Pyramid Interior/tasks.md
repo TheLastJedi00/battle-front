@@ -35,7 +35,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D da Pirâmide, Lanterna Dinâmica & Cume (`feat/pyramid-3d-scene`)
 
-- [ ] **3.1 Criar `src/world/interiors/BattlePyramidProps3D.tsx` e iluminação radial de escuridão**
+- [x] **3.1 Criar `src/world/interiors/BattlePyramidProps3D.tsx` e iluminação radial de escuridão**
   - **Criar** `src/world/interiors/BattlePyramidProps3D.tsx`:
     - `BattlePyramidLobby`: pilares de arenito, tochas laterais com glow e estátua/pórtico da escada;
     - `BattlePyramidFloor`: `PointLight` quente seguindo `playerVisual` com distância proporcional a `pyramidSession.lightRadius` + ambiente escuro profundo (`#04060a`), portal azul emissivo pulsando no tile de saída e itens brilhantes;
