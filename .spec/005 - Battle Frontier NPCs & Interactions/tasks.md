@@ -275,7 +275,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 6 — Integridade, E2E no Chrome & Documentação (`feat/npc-tests-docs`)
 
-- [ ] **6.1 Expandir `src/logic/frontierIntegrity.test.ts` para validar NPCs, movimentos, placas e diálogos no `frontier.json`**
+- [x] **6.1 Expandir `src/logic/frontierIntegrity.test.ts` para validar NPCs, movimentos, placas e diálogos no `frontier.json`**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`:
     - validar que `frontier.json` contém:
       - todos os **50 NPCs** com `movementType`, `movementRangeX`, `movementRangeY` e `scriptId` válidos;
