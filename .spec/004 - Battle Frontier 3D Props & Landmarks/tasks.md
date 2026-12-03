@@ -32,7 +32,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 1 — Base 3D de Props, Detector por Metatile & Sistema de Vento (`feat/prop-foundation`)
 
-- [ ] **1.1 Testes unitários do catálogo e detector de props por `metatileId` (falhando)**
+- [x] **1.1 Testes unitários do catálogo e detector de props por `metatileId` (falhando)**
   - **Criar** `src/logic/propCatalog.test.ts`. Usando grids sintéticos de `metatileId` + `collision`, testar que:
     - `detectMapProps(cells, width, height, buildingRects)` detecta corretamente:
       - **palmeira** (`0x016` base com `0x0c6` / `0x00e` acima) sem gerar duplicata de sebe no `0x0c6` pertencente ao tronco da palmeira;
