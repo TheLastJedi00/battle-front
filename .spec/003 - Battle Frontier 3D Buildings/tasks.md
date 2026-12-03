@@ -588,7 +588,7 @@ Spec: [context.md](./context.md)
 > **Texturas & Emissivos:**
 > - Recorte direto para porta/placa + `'plaster'`/`'shingles'` na paleta real extraída do decomp; vitrines frontais amplas em luz quente convidativa (`[2.4, 2.0, 1.3]`, `toneMapped={false}`).
 
-- [ ] **12.1 Implementar `CivicBuildings3D.tsx` (`RankingHall3D` e `ExchangeCorner3D`)**
+- [x] **12.1 Implementar `CivicBuildings3D.tsx` (`RankingHall3D` e `ExchangeCorner3D`)**
   - **Criar** `src/world/buildings/CivicBuildings3D.tsx`:
     - exportar `RankingHall3D` (pilastras, telhado quatro águas com frontão/medalhão, porta original em `(91, 12)` e 4 janelas emissivas) e `ExchangeCorner3D` (telhado duas águas, toldo listrado saliente, placa comercial, porta original em `(66, 28)` e vitrines emissivas).
   - **Alterar** `src/world/buildings/registry.ts`:
