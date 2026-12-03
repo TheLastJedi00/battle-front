@@ -203,7 +203,7 @@ Spec: [context.md](./context.md)
     - constrói a geometria de `map.overhead` via `buildAtlasLayerGeometry` em `y = 1.65` (acima da cabeça do jogador de 1×2 tiles, ajustado para projeção 3/4) — ou `y = 0.04` com `renderOrder` adequado para peças que passam sobre o personagem;
     - carrega `map.atlas.overheadUrl` com `NearestFilter` e `SRGBColorSpace`, usando `<meshStandardMaterial map={texture} alphaTest={0.5} transparent={false} />` com `castShadow` e `receiveShadow`.
 
-- [ ] **4.4 Câmera de sombra dinâmica acompanhando o jogador em `Lights.tsx`**
+- [x] **4.4 Câmera de sombra dinâmica acompanhando o jogador em `Lights.tsx`**
   - **Alterar** `src/scene/Lights.tsx`:
     - manter ref para a `directionalLight` e seu `target`;
     - no `useFrame`, calcular o centro de sombra ancorado em `playerVisual`, arredondado ao tamanho de um texel do shadow map (`texelSize = (2 * 25) / 2048`) para eliminar cintilação (*shadow swimming*);
