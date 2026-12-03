@@ -8,5 +8,6 @@ playwright-report/
 *.tsbuildinfo
 vendor/
 public/maps/battle-frontier/
+public/maps/interiors/
 public/sprites/pokeemerald/
 public/audio/pokeemerald/
