@@ -33,7 +33,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 1 — Infraestrutura 3D & extrator de texturas originais (`feat/bldg-foundation`)
 
-- [ ] **1.1 Testes unitários do manifesto de construções e tipos (falhando)**
+- [x] **1.1 Testes unitários do manifesto de construções e tipos (falhando)**
   - **Criar** `src/logic/buildingManifest.test.ts`. Testar que:
     - todos os 24 itens do manifesto (`BATTLE_FRONTIER_BUILDINGS`) possuem `id` único, `w >= 2`, `h >= 2` e coordenadas dentro dos limites `128×72`;
     - cada `door` (ou lista `doors` no Reception Gate) está contida na borda sul ou interior do respectivo `footprint`;
