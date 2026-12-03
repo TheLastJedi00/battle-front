@@ -546,5 +546,17 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(lounge7.height).toBe(10)
     expect(lounge7.npcs).toHaveLength(4)
     expect(lounge7.musicTrack).toBe('mus_b_tower_rs')
+
+    // Lounge 3 (Gambler BP) — 9x10, 5 NPCs, mus_b_tower_rs
+    const lounge3 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE3.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(lounge3.width).toBe(9)
+    expect(lounge3.height).toBe(10)
+    expect(lounge3.npcs).toHaveLength(5)
+    expect(lounge3.musicTrack).toBe('mus_b_tower_rs')
   })
 })
