@@ -85,13 +85,13 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — CLI de importação da Battle Frontier (`feat/frontier-importer`)
 
-- [ ] **2.1 Helper para garantir o clone do `pokeemerald-expansion`**
+- [x] **2.1 Helper para garantir o clone do `pokeemerald-expansion`**
   - **Criar** `scripts/pokeemerald/ensureRepo.ts`:
     - se `process.env.POKEEMERALD_DIR` estiver definido e existir, retorna esse caminho;
     - caso contrário, verifica `vendor/pokeemerald-expansion/`; se não existir, executa `git clone --depth 1 https://github.com/rh-hideout/pokeemerald-expansion.git vendor/pokeemerald-expansion` com log claro de progresso;
     - valida a presença de `data/layouts/layouts.json` e `data/maps/BattleFrontier_OutsideWest/map.json`, lançando erro descritivo se o caminho for inválido.
 
-- [ ] **2.2 Compositor de atlases PNG e extrator de animações de tiles**
+- [x] **2.2 Compositor de atlases PNG e extrator de animações de tiles**
   - **Criar** `scripts/pokeemerald/buildAtlas.ts`:
     - recebe o grid costurado + os 3 tilesets (`general`, `battle_frontier_outside_west`, `battle_frontier_outside_east`), cada um com `tiles.png`, `metatiles.bin`, `metatile_attributes.bin` e paletas `00.pal`–`12.pal`;
     - deduplica os `metatileId` efetivamente presentes no mapa costurado em um índice compacto `1..N`;
@@ -99,14 +99,14 @@ Spec: [context.md](./context.md)
     - grava `ground-atlas.png` e `overhead-atlas.png` com células de 16×16 + 1 px de padding (extrusão de borda de 1 px para zerar *texture bleeding*), codificados via `encode` do `fast-png`;
     - lê os frames de animação em `data/tilesets/primary/general/anim/` e `secondary/battle_frontier_outside_{west,east}/anim/` (água, flores, bandeiras), identifica quais metatiles do `ground-atlas` contêm sub-tiles animados, compõe os frames alternativos desses metatiles em `anim-atlas.png` e devolve os metadados `animations: AtlasAnimation[]` (`{ atlasIndex, frames: { x, y }[], intervalMs }`).
 
-- [ ] **2.3 Extrator de sprites do protagonista e NPCs**
+- [x] **2.3 Extrator de sprites do protagonista e NPCs**
   - **Criar** `scripts/pokeemerald/extractSprites.ts`:
     - localiza os spritesheets e paletas do protagonista (`brendan` e `may`) em `graphics/object_events/pics/people/` e de cada `graphics_id` (`OBJ_EVENT_GFX_*`) presente nos `object_events` de `BattleFrontier_OutsideWest` e `BattleFrontier_OutsideEast` (lendo o mapeamento de tabela em `src/data/object_events/object_event_graphics_info_pointers.h` / `object_event_graphics_info.h` / `object_event_pic_tables.h` ou mapa explícito de fallback);
     - aplica a paleta `.pal` com índice `0` transparente;
     - converte os frames GBA (`down`, `up`, `left` + espelhamento horizontal para `right`) para o layout padronizado `3 cols × 4 rows` (`48×128` px) e grava cada PNG em `public/sprites/pokeemerald/<key>.png`;
     - mapeia `movement_type` do `map.json` (ex.: `MOVEMENT_TYPE_FACE_DOWN`, `MOVEMENT_TYPE_LOOK_AROUND`, `MOVEMENT_TYPE_WANDER_AROUND`) para a direção inicial `facing: Direction`.
 
-- [ ] **2.4 CLI `import-battle-frontier.ts` e teste de integridade do mapa gerado**
+- [x] **2.4 CLI `import-battle-frontier.ts` e teste de integridade do mapa gerado**
   - **Criar** `scripts/import-battle-frontier.ts` (executado via `tsx`):
     - orquestra `ensureRepo` → leitura de `layouts.json`, `metatile_behaviors.h`, `BattleFrontier_OutsideWest` e `BattleFrontier_OutsideEast` → `stitchHorizontalMaps` → `buildAtlas` → `extractSprites`;
     - define o `spawn` no cais de chegada da Battle Frontier (posição livre logo na entrada do porto de `OutsideWest`);
