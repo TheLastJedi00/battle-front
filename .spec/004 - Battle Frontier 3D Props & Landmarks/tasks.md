@@ -308,7 +308,7 @@ Spec: [context.md](./context.md)
     - conectar `UrbanFurniture3D` para `signpost` e `bench`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **8.2 Verificar visualmente placas informativas e bancos no Chrome**
+- [x] **8.2 Verificar visualmente placas informativas e bancos no Chrome**
   - Teleportar para Battle Tower `(70, 18)`, Battle Arena `(93, 34)` e Lounge 1 `(59, 45)`, validar legibilidade das placas, proporção dos bancos e zero sobreposição com o chão antigo.
 
 ---
