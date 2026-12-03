@@ -79,7 +79,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Sintetizador M4A, Sequenciador Lookahead & Motor de Áudio (`feat/audio-m4a-engine`)
 
-- [ ] **3.1 Testes unitários TDD do sequenciador e utilitários M4A (`src/audio/m4aSequencer.test.ts`, falhando)**
+- [x] **3.1 Testes unitários TDD do sequenciador e utilitários M4A (`src/audio/m4aSequencer.test.ts`, falhando)**
   - **Criar** `src/audio/m4aSequencer.test.ts`. Testar que:
     - `midiNoteToFreq(69)` retorna `440` e `computePlaybackRate(note, baseKey, bendSemitones, sampleRate, nativeSampleRate)` calcula corretamente razão de pitch para DirectSound;
     - `gbaEnvelopeToSeconds(attack, decay, sustain, release)` converte parâmetros `0..255` do GBA M4A para tempos seguros de envelope Web Audio (sem zeros negativos ou divisão por zero);
