@@ -1,5 +1,6 @@
 import { Leva } from 'leva'
 import { useEffect } from 'react'
+import { buildBattleArenaOnEnterSteps } from './logic/battleArenaScripts'
 import { buildBattleDomeOnEnterSteps } from './logic/battleDomeScripts'
 import { buildBattleFactoryOnEnterSteps } from './logic/battleFactoryScripts'
 import { buildBattlePalaceOnEnterSteps } from './logic/battlePalaceScripts'
@@ -42,12 +43,14 @@ export default function App() {
               )
             : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE')
               ? buildBattlePalaceOnEnterSteps(mapId, enteredMap.dialogues, playerName)
-              : buildBattleTowerOnEnterSteps(
-                  mapId,
-                  enteredMap.dialogues,
-                  world.towerSession,
-                  playerName,
-                )
+              : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_ARENA')
+                ? buildBattleArenaOnEnterSteps(mapId, enteredMap.dialogues, playerName)
+                : buildBattleTowerOnEnterSteps(
+                    mapId,
+                    enteredMap.dialogues,
+                    world.towerSession,
+                    playerName,
+                  )
       if (steps.length > 0) {
         useInteractionStore.getState().runSteps(steps)
       }

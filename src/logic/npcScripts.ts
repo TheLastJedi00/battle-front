@@ -1,4 +1,5 @@
 import { MB_COUNTER } from './behaviors'
+import { buildBattleArenaInteractionSteps } from './battleArenaScripts'
 import { buildBattleDomeInteractionSteps } from './battleDomeScripts'
 import {
   buildBattleFactoryInteractionSteps,
@@ -371,6 +372,11 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_BattlePalace') || isPalaceLocalNpc) {
     const palaceSteps = buildBattlePalaceInteractionSteps(target, dialogues, playerName)
     if (palaceSteps) return palaceSteps
+  }
+  const isArenaLocalNpc = target.kind === 'npc' && target.npc.id.startsWith('LOCALID_ARENA_')
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattleArena') || isArenaLocalNpc) {
+    const arenaSteps = buildBattleArenaInteractionSteps(target, dialogues, playerName)
+    if (arenaSteps) return arenaSteps
   }
 
   if (target.kind === 'sign') {

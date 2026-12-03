@@ -24,7 +24,7 @@ Spec: [context.md](./context.md)
 - [x] **2.1 Testes TDD em `src/logic/battleArenaScripts.test.ts` (falhando)**
   - Testar Lobby (`Attendant` `CHALLENGE`/`INFO`/`CANCEL`, `ShowResults`, `RulesBoard` com regras Mind/Skill/Body, 4 visitantes), `Corridor` `onEnter` e `BattleRoom` `onEnter` (entrada simultânea do jogador pela esquerda e oponente pela direita, anúncio do juiz e retorno ao Lobby).
 
-- [ ] **2.2 Implementar `src/logic/battleArenaScripts.ts` e integrar em `npcScripts.ts`/`App.tsx`/`Npcs.tsx`**
+- [x] **2.2 Implementar `src/logic/battleArenaScripts.ts` e integrar em `npcScripts.ts`/`App.tsx`/`Npcs.tsx`**
   - Adicionar `arenaSession` em `worldStore.ts` e overrides de `LOCALID_ARENA_BATTLE_PLAYER`/`OPPONENT` em `Npcs.tsx`.
   - **Como verificar:** `npx vitest run src/logic/battleArenaScripts.test.ts`, `npm run lint` e `npm run build` passam.
 
