@@ -61,7 +61,7 @@ Spec: [context.md](./context.md)
     - `clearPropTiles(ground, overhead, terrainHeights, terrainKinds, blocked, gridW, gridH, clearTiles, fallbackBaseY)` substitui `ground` de cada tile do prop pelo tile caminhável vizinho mais próximo (do mesmo terraço), zera `overhead` e nivela eventuais buracos `-1.10`, **sem jamais alterar `blocked[]`**;
     - para arcos passáveis (`entrance-arch`, `arena-arch`), zera `overhead` sobre todo o vão caminhável e substitui os tiles de pilares no `ground` pelo pavimento adjacente, preservando os tiles do corredor 100% livres (`blocked === false`) e os pilares bloqueados (`blocked === true`).
 
-- [ ] **1.4 Implementar `scripts/pokeemerald/extractProps.ts` e integrar em `scripts/import-battle-frontier.ts`**
+- [x] **1.4 Implementar `scripts/pokeemerald/extractProps.ts` e integrar em `scripts/import-battle-frontier.ts`**
   - **Criar** `scripts/pokeemerald/extractProps.ts`:
     - chamar `detectMapProps`, calcular `baseY` de cada prop a partir de `terrainHeights` (usando vizinho caminhável quando o tile do prop tiver `<= -1.0`), recortar e salvar `public/sprites/pokeemerald/props/frontier-flag.png` e `frontier-sign.png` diretamente dos metatiles reais do `pokeemerald-expansion`, executar `clearPropTiles` para remover os sprites 2D achatados e devolver `props: PropPlacement[]`.
   - **Alterar** `scripts/import-battle-frontier.ts`:

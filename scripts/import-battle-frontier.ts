@@ -25,6 +25,7 @@ import {
 } from './pokeemerald/buildAtlas'
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
 import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
+import { extractAllFrontierProps } from './pokeemerald/extractProps'
 import {
   extractFrontierSprites,
   movementTypeToFacing,
@@ -262,6 +263,36 @@ function main() {
     publicModelsBaseUrl: '/models/buildings',
   })
 
+  const props = extractAllFrontierProps({
+    cells: stitched.cells,
+    buildingRects: BATTLE_FRONTIER_BUILDINGS.map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h })),
+    groundAtlas: {
+      data: groundAtlasPng.data as Uint8Array,
+      width: groundAtlasPng.width,
+      height: groundAtlasPng.height,
+      cols: atlas.cols,
+      tilePx: atlas.tilePx,
+      paddingPx: atlas.paddingPx,
+    },
+    overheadAtlas: {
+      data: overheadAtlasPng.data as Uint8Array,
+      width: overheadAtlasPng.width,
+      height: overheadAtlasPng.height,
+      cols: atlas.cols,
+      tilePx: atlas.tilePx,
+      paddingPx: atlas.paddingPx,
+    },
+    groundGrid: atlas.groundGrid,
+    overheadGrid: atlas.overheadGrid,
+    terrainHeights,
+    terrainKinds,
+    blocked: blockedFlags,
+    gridWidth: stitched.width,
+    gridHeight: stitched.height,
+    outTexturesDir: resolve(outSpritesDir, 'props'),
+    publicTexturesBaseUrl: '/sprites/pokeemerald/props',
+  })
+
   const spriteMetas = extractFrontierSprites(
     repoDir,
     stitched.npcs.map((n) => n.graphicsId),
@@ -321,6 +352,7 @@ function main() {
     },
     elevatedObjects: [],
     buildings,
+    props,
   }
 
   const outJsonPath = resolve(outMapDir, 'frontier.json')
@@ -330,13 +362,17 @@ function main() {
     acc[k] = (acc[k] ?? 0) + 1
     return acc
   }, {})
+  const propCounts = props.reduce<Record<string, number>>((acc, p) => {
+    acc[p.kind] = (acc[p.kind] ?? 0) + 1
+    return acc
+  }, {})
 
   console.log(
     `Imported Battle Frontier (${stitched.width}x${stitched.height}): ` +
       `${atlas.usedMetatileIds.length} unique metatiles, ` +
       `${atlas.animations.length} animated slots, ` +
       `${stitched.warps.length} warps, ${npcs.length} NPCs, ` +
-      `${buildings.length} 3D buildings, ` +
+      `${buildings.length} 3D buildings, ${props.length} 3D props (${JSON.stringify(propCounts)}), ` +
       `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
 }
