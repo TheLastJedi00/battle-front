@@ -41,6 +41,7 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_BATTLE_ARENA_CORRIDOR: '/maps/interiors/battle-arena-corridor.json',
   MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM: '/maps/interiors/battle-arena-battle-room.json',
   MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER: '/maps/interiors/exchange-service-corner.json',
+  MAP_BATTLE_FRONTIER_RECEPTION_GATE: '/maps/interiors/reception-gate.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
@@ -164,6 +165,24 @@ export function resolveWarpSpawn(
   }
 
   if (isOutsideMapId(destMapId)) {
+    // Special bidirectional portals (Reception Gate: #8 = south exit (26,66) down, #9 = north exit (26,60) up)
+    if (fromMapId === 'MAP_BATTLE_FRONTIER_RECEPTION_GATE') {
+      const gateWarps = (destMap.warps ?? []).filter((w) => w.destMap === fromMapId)
+      const isNorthExit = destWarpId === 9
+      const chosen =
+        gateWarps.find((w) => w.destWarpId === (isNorthExit ? 1 : 0)) ?? gateWarps[0]
+      if (chosen) {
+        const pos = isNorthExit
+          ? { x: chosen.x, y: Math.max(0, chosen.y - 1) }
+          : { x: chosen.x, y: Math.min(destMap.height - 1, chosen.y + 1) }
+        return {
+          pos,
+          facing: explicit?.facing ?? (isNorthExit ? 'up' : 'down'),
+          elevation: elevAt(pos),
+        }
+      }
+    }
+
     // Find the exterior door warp that points back to `fromMapId` and spawn 1 tile south
     const matchingDoor = (destMap.warps ?? []).find((w) => w.destMap === fromMapId)
     if (matchingDoor) {
@@ -192,9 +211,11 @@ export function resolveWarpSpawn(
       ? warps[destWarpId]
       : null
   const pos = targetWarp ? { x: targetWarp.x, y: targetWarp.y } : { ...destMap.spawn }
+  const defaultFacing: Direction =
+    targetWarp && targetWarp.y <= 1 && destMap.height > 4 ? 'down' : 'up'
   return {
     pos,
-    facing: explicit?.facing ?? 'up',
+    facing: explicit?.facing ?? defaultFacing,
     elevation: elevAt(pos),
   }
 }
