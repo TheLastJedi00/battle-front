@@ -251,7 +251,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 6 — Etapa 2: Elevação 2.5D de prédios e árvores + bloom nas janelas (`feat/frontier-25d`)
 
-- [ ] **6.1 Manifesto e extrator de fachadas 2.5D e janelas emissivas**
+- [x] **6.1 Manifesto e extrator de fachadas 2.5D e janelas emissivas**
   - **Criar** `scripts/pokeemerald/elevatedObjects.ts`:
     - definir o manifesto declarativo das construções principais da Battle Frontier (Battle Tower, Battle Dome, Battle Palace, Battle Arena, Battle Factory, Battle Pike, Battle Pyramid, Pokémon Center, Poké Mart, Battle Lounge / Exchange Service) e dos clusters/modelos de árvores (palmeiras/pinheiros/árvores da ilha) com suas regiões de metatiles e janelas emissivas;
     - implementar `extractElevatedObjects(stitchedMap, tilesets, outSpritesDir)`:
