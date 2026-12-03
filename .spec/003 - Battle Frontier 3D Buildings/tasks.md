@@ -50,7 +50,7 @@ Spec: [context.md](./context.md)
     - preservar e validar o campo opcional `buildings` ao carregar `frontier.json`.
   - **Como verificar:** `npx vitest run src/logic/buildingManifest.test.ts` passa.
 
-- [ ] **1.3 Testes unitários do extrator de texturas/paletas e limpeza de pegada (falhando)**
+- [x] **1.3 Testes unitários do extrator de texturas/paletas e limpeza de pegada (falhando)**
   - **Criar** `scripts/pokeemerald/extractBuildingTextures.test.ts`. Usando um grid/atlas sintético em memória (`RGBA`), testar que:
     - `extractDominantPalette(rgba, w, h)` classifica corretamente cores de telhado, parede, acabamento, destaque e sombra (ignorando pixels transparentes);
     - `cropRegionRgba(atlas, tileIds, gridW, rect)` recorta exatamente a região `(rx, ry, rw, rh)` em pixels `rw*16 × rh*16`;
