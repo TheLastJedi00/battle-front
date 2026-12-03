@@ -77,7 +77,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Motor Puro de Movimentação de NPCs & Colisão Dinâmica (`feat/npc-movement-engine`)
 
-- [ ] **2.1 Testes unitários TDD de `npcMovement.ts` e colisão dinâmica em `grid.ts` (falhando)**
+- [x] **2.1 Testes unitários TDD de `npcMovement.ts` e colisão dinâmica em `grid.ts` (falhando)**
   - **Criar** `src/logic/npcMovement.test.ts`. Usando mapas sintéticos e `rng` determinístico injetado, testar:
     - inicialização de `NpcRuntimeState` a partir de `NpcPlacement` (posição de origem `originX/Y`, `facing`, velocidade diferenciada para `cycling_triathlete_f` e `running_triathlete_m`, `hidden: false`);
     - **`MOVEMENT_TYPE_WANDER_AROUND`**, **`WANDER_UP_AND_DOWN`** e **`WANDER_LEFT_AND_RIGHT`**: escolhe direções permitidas, nunca ultrapassa `[originX - rx, originX + rx]` × `[originY - ry, originY + ry]`, pausa entre passos e respeita obstáculos/terreno bloqueado/elevação/ledges;
@@ -93,7 +93,7 @@ Spec: [context.md](./context.md)
       - o jogador gira (`facing = dir`) sem mover quando `isDynamicBlocked(next)` retorna `true`;
       - em salto de ledge (`jump`), o salto é impedido se o tile de aterrissagem (`landing`) estiver dinamicamente ocupado por um NPC.
 
-- [ ] **2.2 Implementar `src/logic/npcMovement.ts` e colisão dinâmica em `src/logic/grid.ts`**
+- [x] **2.2 Implementar `src/logic/npcMovement.ts` e colisão dinâmica em `src/logic/grid.ts`**
   - **Alterar** `src/logic/grid.ts`:
     - adicionar parâmetro opcional `options?: { isDynamicBlocked?: (pos: TilePos) => boolean }` em `tryMove`;
     - checar `options?.isDynamicBlocked?.(landing)` antes de permitir pulo de ledge e `options?.isDynamicBlocked?.(next)` junto a `isBlocked(map, next)`.
@@ -105,7 +105,7 @@ Spec: [context.md](./context.md)
     - implementar helper `isTileOccupiedByNpcs(npcs, pos, ignoreId?)` considerando tanto `(x, y)` quanto `(fromX, fromY)` quando `moving === true` e ignorando `hidden === true`.
   - **Como verificar:** `npx vitest run src/logic/npcMovement.test.ts src/logic/grid.test.ts` passam 100%.
 
-- [ ] **2.3 Criar `src/state/npcStore.ts` e conectar colisão dinâmica em `playerStore.ts` e `Player.tsx`**
+- [x] **2.3 Criar `src/state/npcStore.ts` e conectar colisão dinâmica em `playerStore.ts` e `Player.tsx`**
   - **Criar** `src/state/npcStore.ts`:
     - store Zustand contendo:
       - `runtime: Map<string, NpcRuntimeState>` (mutado in-place no `useFrame` para 60+ fps);

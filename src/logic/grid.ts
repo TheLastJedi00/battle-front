@@ -27,10 +27,15 @@ export function canTransitionElevation(fromElev: number, toElev: number): boolea
   )
 }
 
+export type TryMoveOptions = {
+  isDynamicBlocked?: (pos: TilePos) => boolean
+}
+
 export function tryMove(
   map: MapData,
   state: PlayerGridState,
   dir: Direction,
+  options?: TryMoveOptions,
 ): { moved: boolean; kind: MoveKind; state: PlayerGridState } {
   const delta = DIRECTION_VECTORS[dir]
   const next: TilePos = { x: state.pos.x + delta.x, y: state.pos.y + delta.y }
@@ -58,7 +63,7 @@ export function tryMove(
         return stay()
       }
       const landing: TilePos = { x: state.pos.x + delta.x * 2, y: state.pos.y + delta.y * 2 }
-      if (isBlocked(map, landing)) {
+      if (isBlocked(map, landing) || options?.isDynamicBlocked?.(landing)) {
         return stay()
       }
       const landIdx = landing.y * map.width + landing.x
@@ -73,7 +78,7 @@ export function tryMove(
     }
   }
 
-  if (isBlocked(map, next)) {
+  if (isBlocked(map, next) || options?.isDynamicBlocked?.(next)) {
     return stay()
   }
 
