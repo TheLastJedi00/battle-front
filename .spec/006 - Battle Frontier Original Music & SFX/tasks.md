@@ -159,7 +159,7 @@ Spec: [context.md](./context.md)
     - expor `audio: () => ({ ...useAudioStore.getState(), engine: audioEngine.getDebugState() })` em `window.__game`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **5.2 Expandir `frontierIntegrity.test.ts` e adicionar suíte E2E de áudio/jukebox/SFX no Chrome**
+- [x] **5.2 Expandir `frontierIntegrity.test.ts` e adicionar suíte E2E de áudio/jukebox/SFX no Chrome**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`:
     - validar `public/audio/pokeemerald/audio-manifest.json`:
       - contém todas as **8 faixas** de música (cada uma com eventos MIDI e `loopEndSec > loopStartSec`);

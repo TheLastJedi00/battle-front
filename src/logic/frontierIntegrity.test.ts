@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import type { AudioManifest } from '../audio/types'
 import { DIRECTION_VECTORS } from './grid'
 import { createNpcRuntimeState } from './npcMovement'
 import { buildInteractionSteps } from './npcScripts'
@@ -231,6 +232,39 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       expect(sign.y).toBeLessThan(data.height)
       const steps = buildInteractionSteps({ kind: 'sign', sign }, data.dialogues, {}, 'BRENDAN')
       expect(steps.length, `Sign ${sign.id} (${sign.scriptId}) must resolve text`).toBeGreaterThan(0)
+    }
+  })
+
+  it('exporta audio-manifest.json com 8 músicas, 7 SFX, 2 cries e todos os .wav em disco', () => {
+    const manifestPath = resolve('public/audio/pokeemerald/audio-manifest.json')
+    expect(existsSync(manifestPath)).toBe(true)
+
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as AudioManifest
+    expect(manifest.version).toBe(1)
+    expect(manifest.tracks).toHaveLength(8)
+
+    for (const track of manifest.tracks) {
+      const song = manifest.music[track.id]
+      expect(song, `missing music ${track.id}`).toBeDefined()
+      expect(song.events.length).toBeGreaterThan(100)
+      expect(song.loopEndSec).toBeGreaterThan(song.loopStartSec)
+    }
+
+    for (const sfxId of ['blip', 'select', 'cancel', 'wall-hit', 'ledge', 'sudowoodo-shake', 'water']) {
+      expect(manifest.sfx[sfxId]?.events.length, `missing sfx ${sfxId}`).toBeGreaterThan(0)
+    }
+
+    for (const cryId of ['zigzagoon-cry', 'sudowoodo-cry']) {
+      const cry = manifest.cries[cryId]
+      expect(cry, `missing cry ${cryId}`).toBeDefined()
+      const diskPath = resolve('public', cry.url.replace(/^\//, ''))
+      expect(existsSync(diskPath), `missing cry file ${diskPath}`).toBe(true)
+    }
+
+    expect(Object.keys(manifest.samples).length).toBeGreaterThan(20)
+    for (const sample of Object.values(manifest.samples)) {
+      const diskPath = resolve('public', sample.url.replace(/^\//, ''))
+      expect(existsSync(diskPath), `missing sample file ${diskPath}`).toBe(true)
     }
   })
 })

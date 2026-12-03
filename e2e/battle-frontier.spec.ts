@@ -18,7 +18,8 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
       if (
         res.status() >= 400 &&
         (res.url().includes('/sprites/pokeemerald/buildings/') ||
-          res.url().includes('/sprites/pokeemerald/props/'))
+          res.url().includes('/sprites/pokeemerald/props/') ||
+          res.url().includes('/audio/pokeemerald/'))
       ) {
         failedAssets.push(`${res.status()} ${res.url()}`)
       }
@@ -215,7 +216,11 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     expect(underArenaArch.x).toBe(95)
     expect(underArenaArch.y).toBeLessThanOrEqual(37)
 
-    // 6. Battle worker regression check
+    // 6. Verify wall-hit and ledge SFX fired during exploration + Battle worker regression check
+    const audioHistory = await page.evaluate(() => window.__game!.audio().engine.sfxHistory)
+    expect(audioHistory).toContain('wall-hit')
+    expect(audioHistory).toContain('ledge')
+
     const pkmnEvents = await page.evaluate(() => window.__game!.battleSmoke('pkmn'))
     expect(pkmnEvents[0]).toBe('start')
     expect(pkmnEvents[pkmnEvents.length - 1]).toBe('end')
@@ -444,11 +449,34 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     const oldAfter = await advanceDialogue(false)
     expect(oldAfter.join(' ')).toContain('once was an odd tree')
 
-    // Sound toggle works cleanly
+    // Sound toggle & jukebox (8 Battle Frontier tracks) + real audio manifest & cries
+    const audioBeforeToggle = await page.evaluate(() => {
+      const a = window.__game!.audio()
+      return {
+        ready: a.ready,
+        unlocked: a.unlocked,
+        currentTrack: a.currentTrack,
+        trackCount: a.tracks.length,
+        sfxHistory: a.engine.sfxHistory,
+      }
+    })
+    expect(audioBeforeToggle.ready).toBe(true)
+    expect(audioBeforeToggle.unlocked).toBe(true)
+    expect(audioBeforeToggle.currentTrack).toBe('mus_b_frontier')
+    expect(audioBeforeToggle.trackCount).toBe(8)
+    expect(audioBeforeToggle.sfxHistory).toContain('sudowoodo-cry')
+
+    const musicSelect = page.getByTestId('music-select')
+    await expect(musicSelect).toBeVisible()
+    await musicSelect.selectOption('mus_b_tower')
+    expect(await page.evaluate(() => window.__game!.audio().currentTrack)).toBe('mus_b_tower')
+    await musicSelect.selectOption('mus_b_pyramid')
+    expect(await page.evaluate(() => window.__game!.audio().currentTrack)).toBe('mus_b_pyramid')
+
     const soundBtn = page.getByTestId('sound-toggle')
-    await expect(soundBtn).toContainText('SFX ON')
+    await expect(soundBtn).toContainText('AUDIO ON')
     await soundBtn.click()
-    await expect(soundBtn).toContainText('SFX OFF')
+    await expect(soundBtn).toContainText('AUDIO OFF')
 
     expect(consoleErrors).toEqual([])
   })
