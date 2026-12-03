@@ -34,6 +34,9 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
     '/maps/interiors/battle-factory-pre-battle-room.json',
   MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM:
     '/maps/interiors/battle-factory-battle-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY: '/maps/interiors/battle-palace-lobby.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PALACE_CORRIDOR: '/maps/interiors/battle-palace-corridor.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM: '/maps/interiors/battle-palace-battle-room.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
