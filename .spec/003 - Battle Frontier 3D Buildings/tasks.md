@@ -137,7 +137,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Ao spawnar em `(26, 63)` ou observar de `(26, 67)` olhando para o norte, o prédio deve ser imediatamente reconhecível como o portão de entrada portuário da Battle Frontier: simétrico, largo, telhado azul-ardósia nítido, pórtico acolhedor sobre `(26, 65)` e passagem visual coerente até `(26, 61)`.
 
-- [ ] **2.1 Implementar componente 3D `ReceptionGate3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **2.1 Implementar componente 3D `ReceptionGate3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/ReceptionGate3D.tsx`:
     - construir a geometria low-poly em `useMemo` (rodapé, corpo principal, 4 pilastras, telhado trapezoidal com beirais e frontão central, pórticos sul e norte com colunas, recorte original das portas e brasão, janelas emissivas e arandelas);
     - aplicar texturas híbridas de `buildingMaterials.ts` (`'plaster'`, `'shingles'`, `loadBuildingCutoutTexture`) com `castShadow` e `receiveShadow`.
