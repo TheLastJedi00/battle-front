@@ -15,7 +15,7 @@ Spec: [context.md](./context.md)
 - [x] **1.1 Adicionar `BattleFrontier_Lounge1` ao extrator e registrar warp `(60, 44)` ↔ `(60, 45)`**
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`, `scripts/import-battle-frontier.ts` e `src/logic/interiorMap.ts`.
 
-- [ ] **1.2 Testes TDD e implementação de `src/logic/lounge1Scripts.ts`**
+- [x] **1.2 Testes TDD e implementação de `src/logic/lounge1Scripts.ts`**
   - Testar a fórmula fiel do IV Judge (`sum <= 90` / `<= 120` / `<= 150` / `> 150` e `bestIv <= 15` / `<= 25` / `<= 30` / `=== 31`), menu interativo de escolha de Pokémon para avaliação pelo `Breeder`, e diálogos de `Boy1` e `Boy2`.
 
 - [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge1.spec.ts` e atualizar docs**
