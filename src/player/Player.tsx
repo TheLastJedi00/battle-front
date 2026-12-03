@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { useVisualControls } from '../debug/visualControls'
 import { playGbaSfx } from '../audio/gbaSfx'
 import { tileToWorld } from '../logic/coords'
+import { DIRECTION_VECTORS } from '../logic/grid'
 import { findWarpAt, isOutsideMapId } from '../logic/interiorMap'
 import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
@@ -97,20 +98,26 @@ export function Player({ map }: PlayerProps) {
   }, [texture])
 
   useEffect(() => {
-    useInteractionStore.getState().reset()
-    useNpcStore.getState().init(map.npcs ?? [])
     const pending = useWorldStore.getState().consumePendingSpawn()
-    const spawnPos = pending?.pos ?? map.spawn
-    const spawnElev = pending?.elevation ?? map.spawnElevation
-    const spawnFacing = pending?.facing ?? (map.kind === 'interior' ? 'up' : 'down')
-    usePlayerStore.getState().init(spawnPos, spawnElev, spawnFacing)
-    const [wx, , wz] = tileToWorld(spawnPos)
+    let currentPos: { x: number; y: number }
+    if (pending) {
+      // warpTo() already initialized npcStore & playerStore synchronously before mounting the destination map
+      currentPos = pending.pos
+    } else {
+      // Initial map mount: initialize NPCs & player once Canvas/Player is live and ready for input
+      useInteractionStore.getState().reset()
+      useNpcStore.getState().init(map.npcs ?? [])
+      const spawnFacing = map.kind === 'interior' ? 'up' : 'down'
+      usePlayerStore.getState().init(map.spawn, map.spawnElevation, spawnFacing)
+      currentPos = map.spawn
+    }
+    const [wx, , wz] = tileToWorld(currentPos)
     const wy = getEffectiveTileHeight(
       map.terrainHeights,
       map.terrainKinds,
       map.width,
-      spawnPos.x,
-      spawnPos.y,
+      currentPos.x,
+      currentPos.y,
       reliefRef.current.terrainRelief,
       reliefRef.current.buildingRelief,
     )
@@ -219,9 +226,14 @@ export function Player({ map }: PlayerProps) {
             if (usePlayerStore.getState().moveKind === 'jump') {
               playGbaSfx('ledge')
             }
-          } else if (nowMs - lastWallHitRef.current >= 240) {
-            lastWallHitRef.current = nowMs
-            playGbaSfx('wall-hit')
+          } else {
+            // Solid building doors (e.g. MB_ANIMATED_DOOR) have blocked=true + a warp on the door tile
+            const delta = DIRECTION_VECTORS[dir]
+            const nextPos = { x: store.grid.pos.x + delta.x, y: store.grid.pos.y + delta.y }
+            if (!tryTriggerWarpAt(nextPos) && nowMs - lastWallHitRef.current >= 240) {
+              lastWallHitRef.current = nowMs
+              playGbaSfx('wall-hit')
+            }
           }
         }
       }

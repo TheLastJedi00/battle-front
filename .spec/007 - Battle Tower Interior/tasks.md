@@ -219,7 +219,7 @@ Spec: [context.md](./context.md)
     - validar que todos os scripts de NPCs/placas do `BattleTowerLobby` e `MultiPartnerRoom` produzem passos válidos.
   - **Como verificar:** `npx vitest run src/logic/frontierIntegrity.test.ts` passa 100%.
 
-- [ ] **6.2 Criar suíte E2E dedicada `e2e/battle-tower.spec.ts` testando todas as 7 salas no Chrome**
+- [x] **6.2 Criar suíte E2E dedicada `e2e/battle-tower.spec.ts` testando todas as 7 salas no Chrome**
   - **Criar** `e2e/battle-tower.spec.ts`. Testar no Chrome (`http://localhost:4200`):
     1. **Entrada e saída pela porta da ilha:** teleportar em frente à Battle Tower `(72, 15)`, andar `ArrowUp` na porta `(72, 14)`, validar transição para `MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY` (`25×10`), troca automática de música para `mus_b_tower`, e depois validar saída pelo tapete sul voltando a `(72, 15)` na ilha com `mus_b_frontier`;
     2. **Balcões (`MB_COUNTER`), `RulesBoard` e `ResultsBoard`:** interagir atrás do balcão de Singles (`(6, 7)` olhando `up`), abrir `INFO`, ler o `RulesBoard` (`(2, 2)` olhando `up`) navegando um tópico e saindo, e abrir o `ShowSinglesResults` (`(4, 6)` olhando `up`) validando `[data-testid="results-board"]`;
@@ -237,4 +237,7 @@ Spec: [context.md](./context.md)
 
 ## Registro de alterações
 
-_Nenhuma alteração registrada até o momento._
+- **Fase 6 (Task 6.2 — E2E no Chrome):**
+  - Portas externas sólidas no `pokeemerald-expansion` (`MB_ANIMATED_DOOR` / `0x69`) possuem `blocked: true` + warp no tile da porta (`(72, 14)` na Battle Tower). Adicionado fallback em `src/player/Player.tsx` para acionar `warpTo` ao caminhar contra um tile de porta com warp suportado, sem tocar `wall-hit`.
+  - No `BattleTowerLobby`, as 4 atendentes ficam nas aberturas entre os tiles `MB_COUNTER` (`(6,5)`, `(10,5)`, `(14,5)`, `(18,5)`), portanto a interação ocorre diretamente de `(6,6)`/`(14,6)` olhando `up` (enquanto `MB_COUNTER` permanece ativo para balcões fechados em interiores futuros).
+  - Inicialização síncrona de `npcStore`/`playerStore` dentro de `worldStore.warpTo` (mantendo o init inicial no mount de `Player.tsx`) e rastreamento `visitedMaps` para eliminar race condition entre `useEffect([map])` e `onEnterHandler` em renderizações mais lentas.
