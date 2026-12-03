@@ -190,6 +190,10 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
           useWorldStore.getState().setPyramidSession(step.patch)
           break
         }
+        case 'setPikeSession': {
+          useWorldStore.getState().setPikeSession(step.patch)
+          break
+        }
         case 'cameraShake': {
           triggerCameraShake(step.intensity, step.durationMs)
           set({ active: true, mode: 'busy' })
@@ -343,7 +347,14 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       const target = findInteractionTarget(map, playerPos, playerFacing, npcStore.runtime.values())
       if (!target) return false
 
-      const steps = buildInteractionSteps(target, map.dialogues, npcStore.flags, playerName)
+      const steps = buildInteractionSteps(
+        target,
+        map.dialogues,
+        npcStore.flags,
+        playerName,
+        Math.random,
+        useWorldStore.getState().pikeSession,
+      )
       if (steps.length === 0) return false
 
       activePlayerFacing = playerFacing

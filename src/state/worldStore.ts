@@ -13,6 +13,7 @@ import {
   type ResolvedWarpSpawn,
 } from '../logic/interiorMap'
 import type { GbaSfxId } from '../logic/npcScripts'
+import type { PikeSessionView } from '../logic/battlePikeScripts'
 import { parseTiledMap, type TiledMapJson } from '../logic/tiledMap'
 import type { Direction, MapData } from '../logic/types'
 import { useAudioStore } from './audioStore'
@@ -70,6 +71,7 @@ export type WorldStoreState = {
   towerSession: TowerSessionState
   domeSession: DomeSessionState
   pyramidSession: PyramidSessionState
+  pikeSession: PikeSessionView
   loadInitial: (url?: string) => Promise<void>
   canWarpTo: (destMapId: string) => boolean
   warpTo: (req: WarpRequest) => Promise<boolean>
@@ -85,6 +87,7 @@ export type WorldStoreState = {
     itemsCollected?: number
     itemsCollectedDelta?: number
   }) => void
+  setPikeSession: (patch: Partial<PikeSessionView>) => void
   registerOnEnterHandler: (handler: ((mapId: string, map: MapData) => void) | null) => void
 }
 
@@ -133,6 +136,14 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
   towerSession: { ...INITIAL_TOWER_SESSION },
   domeSession: { mode: 'singles', levelMode: 'lv50', round: 1 },
   pyramidSession: { levelMode: 'lv50', floor: 1, lightRadius: 4.5, itemsCollected: 0 },
+  pikeSession: {
+    levelMode: 'lv50',
+    roomIndex: 1,
+    totalRooms: 2,
+    paths: { left: 'HEAL_FULL', center: 'WILD_MONS', right: 'PIKE_QUEEN_LUCY' },
+    hintedPath: 'left',
+    activeRoomType: 'HEAL_FULL',
+  },
 
   async loadInitial(url = DEFAULT_OUTSIDE_URL) {
     outsideUrl = url
@@ -282,6 +293,12 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
         },
       }
     })
+  },
+
+  setPikeSession(patch) {
+    set((s) => ({
+      pikeSession: { ...s.pikeSession, ...patch },
+    }))
   },
 
   registerOnEnterHandler(handler) {

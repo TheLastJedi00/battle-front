@@ -1,6 +1,11 @@
 import { MB_COUNTER } from './behaviors'
 import { buildBattleDomeInteractionSteps } from './battleDomeScripts'
 import {
+  buildBattlePikeCoordEventSteps,
+  buildBattlePikeInteractionSteps,
+  type PikeSessionView,
+} from './battlePikeScripts'
+import {
   buildBattlePyramidCoordEventSteps,
   buildBattlePyramidInteractionSteps,
 } from './battlePyramidScripts'
@@ -82,6 +87,8 @@ export type PyramidSessionPatch = {
   itemsCollectedDelta?: number
 }
 
+export type PikeSessionPatch = Partial<PikeSessionView>
+
 export type ScriptStep =
   | { type: 'lockNpcs'; npcIds: string[] }
   | { type: 'facePlayer'; npcId: string }
@@ -113,6 +120,7 @@ export type ScriptStep =
   | { type: 'setTowerSession'; patch: TowerSessionPatch }
   | { type: 'setDomeSession'; patch: DomeSessionPatch }
   | { type: 'setPyramidSession'; patch: PyramidSessionPatch }
+  | { type: 'setPikeSession'; patch: PikeSessionPatch }
   | { type: 'showResults'; card: ResultsCardData }
   | { type: 'showTourneyTree'; data: TourneyTreeData }
   | { type: 'sfx'; sound: GbaSfxId }
@@ -287,9 +295,13 @@ export function buildCoordEventSteps(
   scriptId: string,
   dialogues: DialogueDatabase | undefined,
   playerName: string,
+  pikeSession?: PikeSessionView,
 ): ScriptStep[] {
   if (scriptId.startsWith('BattleFrontier_BattlePyramid')) {
     return buildBattlePyramidCoordEventSteps(scriptId, dialogues, playerName)
+  }
+  if (scriptId.startsWith('BattleFrontier_BattlePike') && pikeSession) {
+    return buildBattlePikeCoordEventSteps(scriptId, dialogues, pikeSession, playerName)
   }
   return []
 }
@@ -300,6 +312,7 @@ export function buildInteractionSteps(
   flags: Record<string, boolean>,
   playerName: string,
   rng: () => number = Math.random,
+  pikeSession?: PikeSessionView,
 ): ScriptStep[] {
   if (!dialogues) return []
 
@@ -320,6 +333,18 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_BattlePyramid') || isPyramidLocalNpc) {
     const pyramidSteps = buildBattlePyramidInteractionSteps(target, dialogues, playerName)
     if (pyramidSteps) return pyramidSteps
+  }
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattlePike')) {
+    const defaultPike: PikeSessionView = pikeSession ?? {
+      levelMode: 'lv50',
+      roomIndex: 1,
+      totalRooms: 2,
+      paths: { left: 'HEAL_FULL', center: 'WILD_MONS', right: 'PIKE_QUEEN_LUCY' },
+      hintedPath: 'left',
+      activeRoomType: 'HEAL_FULL',
+    }
+    const pikeSteps = buildBattlePikeInteractionSteps(target, dialogues, defaultPike, playerName)
+    if (pikeSteps) return pikeSteps
   }
 
   if (target.kind === 'sign') {
