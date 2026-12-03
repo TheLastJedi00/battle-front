@@ -256,7 +256,8 @@ export function buildInteractionSteps(
   if (!dialogues) return []
 
   const scriptIdForRoute = target.kind === 'npc' ? target.npc.scriptId : target.sign.scriptId
-  if (scriptIdForRoute.startsWith('BattleFrontier_BattleTower')) {
+  const isTowerLocalNpc = target.kind === 'npc' && target.npc.id.startsWith('LOCALID_TOWER_')
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattleTower') || isTowerLocalNpc) {
     const towerSteps = buildBattleTowerInteractionSteps(target, dialogues, playerName)
     if (towerSteps) return towerSteps
   }

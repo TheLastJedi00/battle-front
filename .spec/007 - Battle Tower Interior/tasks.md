@@ -184,7 +184,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Elevador, Corredores, Multi Partner Salon (8 Parceiros) & Battle Rooms (`feat/tower-rooms-cutscenes`)
 
-- [ ] **5.1 Testes TDD dos fluxos das 6 salas restantes da Battle Tower (falhando)**
+- [x] **5.1 Testes TDD dos fluxos das 6 salas restantes da Battle Tower (falhando)**
   - **Alterar** `src/logic/battleTowerScripts.test.ts`:
     - testar `buildBattleTowerOnEnterSteps(mapId, dialogues, session)` para:
       - **`BattleTowerElevator`:** entra no elevador (`moveNpc` + `movePlayer`), toca `elevator` + `cameraShake` + `ding-dong`, sai e redireciona para `BattleTowerCorridor` (Singles/Doubles), `BattleTowerMultiPartnerRoom` (Multis sem parceiro) ou `BattleTowerMultiCorridor` (Multis com parceiro / Link Multis);
@@ -198,7 +198,7 @@ Spec: [context.md](./context.md)
       - confirmar `Yes` salva `chosenPartner` na `towerSession` e executa a cutscene de saída para o `BattleTowerElevator`;
       - falar com a atendente permite desistir (`Yes` → volta ao `BattleTowerLobby`, `No` → continua escolhendo).
 
-- [ ] **5.2 Implementar as 6 salas restantes e gatilho `onEnter` em `battleTowerScripts.ts` e `worldStore.ts`**
+- [x] **5.2 Implementar as 6 salas restantes e gatilho `onEnter` em `battleTowerScripts.ts` e `worldStore.ts`**
   - **Alterar** `src/logic/battleTowerScripts.ts`:
     - implementar `buildBattleTowerOnEnterSteps` para `Elevator`, `Corridor`, `BattleRoom`, `MultiPartnerRoom`, `MultiCorridor` e `MultiBattleRoom`;
     - implementar interações de `Partner1..Partner8` (usando os textos reais extraídos de `BattleFrontier_BattleTowerMultiPartnerRoom/scripts.inc` + `BATTLE_TOWER_PARTNER_ROSTER`), `MultiPartnerRoom_EventScript_Attendant` e atendentes de retorno nas Battle Rooms.
