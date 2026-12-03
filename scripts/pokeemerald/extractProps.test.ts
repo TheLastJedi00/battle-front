@@ -40,7 +40,7 @@ describe('extractProps.clearPropTiles', () => {
     const ground = new Array(W * H).fill(20) // plaza floor
     const overhead = new Array(W * H).fill(0)
     const terrainHeights = new Array(W * H).fill(0.04)
-    const terrainKinds = new Array(W * H).fill(5)
+    const terrainKinds = new Array(W * H).fill(2) // 2 = plaza
     const blocked = new Array(W * H).fill(false)
 
     // Arch corridor at (3, 3) is walkable with overhead arch lintel (slot 77)

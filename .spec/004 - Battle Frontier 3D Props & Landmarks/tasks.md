@@ -315,7 +315,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 9 — Testes de integridade, E2E no Chrome e documentação (`feat/prop-e2e-docs`)
 
-- [ ] **9.1 Estender testes de integridade do mapa importado com os props 3D**
+- [x] **9.1 Estender testes de integridade do mapa importado com os props 3D**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`:
     - validar que `frontier.json` contém `props` populado com todas as categorias (`palm-tree`, `round-tree`, `hedge`, `potted-shrub`, `small-rock`, `rock-mound`, `flower-patch`, `flower-planter`, `flag`, `entrance-arch` = 3, `arena-arch` = 1, `signpost`, `bench`);
     - validar que os corredores sob os 3 arcos da entrada norte (`x=25..27, y=48..60`) e sob o arco da Battle Arena (`x=93..97, y=36..38`) permanecem caminháveis (`blocked === false`) e com `overhead === 0` (sem sprite 2D sobrando);
