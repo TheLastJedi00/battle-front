@@ -242,16 +242,19 @@ function drawSideWallStrip(ctx: CanvasRenderingContext2D): void {
   ctx.fillRect(32 + 15, 3, 1, 11)
   ctx.fillRect(32, 8, 16, 1)
 
-  // Slot 3: Stair riser (x: 48..63)
-  ctx.fillStyle = '#9aa1ad'
+  // Slot 3: Stair riser (x: 48..63) — stretched over each short riser: bright stone nosing
+  // on top, then a dark shadowed face, so steps contrast with the light treads.
+  ctx.fillStyle = '#5f6674'
   ctx.fillRect(48, 0, 16, 16)
-  ctx.fillStyle = '#cfd4dc'
-  ctx.fillRect(48, 0, 16, 2)
-  ctx.fillStyle = '#707785'
-  ctx.fillRect(48, 13, 16, 3)
-  ctx.fillStyle = '#828896'
-  ctx.fillRect(48 + 5, 2, 1, 11)
-  ctx.fillRect(48 + 12, 2, 1, 11)
+  ctx.fillStyle = '#e6eaf0'
+  ctx.fillRect(48, 0, 16, 3)
+  ctx.fillStyle = '#9aa1ad'
+  ctx.fillRect(48, 3, 16, 2)
+  ctx.fillStyle = '#464c58'
+  ctx.fillRect(48, 12, 16, 4)
+  ctx.fillStyle = '#545b68'
+  ctx.fillRect(48 + 5, 5, 1, 7)
+  ctx.fillRect(48 + 12, 5, 1, 7)
 
   // Slot 4: Hoenn cliff vertical rock wall (x: 64..79)
   ctx.fillStyle = '#845b60'

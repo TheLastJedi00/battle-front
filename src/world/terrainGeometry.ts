@@ -328,7 +328,9 @@ export function buildTerrainReliefGeometries(
           )
 
           if (treadY - nextY > 0.002) {
-            const ruv = wallUv(riserSlot, treadY - nextY)
+            // Risers are only a few cm tall: map the whole riser profile (light nosing on top,
+            // dark shadowed face below) onto each one so every step edge reads in the 3/4 view.
+            const ruv = { ...wallUv(riserSlot, 0.65), vTop: 1, vBot: 0 }
             pushQuad(
               walls,
               [x, treadY, z1],

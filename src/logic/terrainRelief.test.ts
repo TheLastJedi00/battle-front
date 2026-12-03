@@ -72,4 +72,28 @@ describe('terrainRelief', () => {
     // Effective height scales cleanly
     expect(getEffectiveTileHeight(heights, kinds, 1, 0, 2, 1.0, 0.0)).toBe(0)
   })
+
+  it('paredes do píer (secundário 0x21c/0x224) ficam rentes à plataforma e caem verticalmente no mar', () => {
+    const pierStats = { r: 150, g: 96, b: 88, rowContrast: 10, colContrast: 6 }
+    expect(classifyTerrainTile(pierStats, true, 0, 0, 0x21c)).toBe('building')
+    expect(classifyTerrainTile(pierStats, true, 0, 0, 0x224)).toBe('building')
+
+    // 1x4 slice: y=0 pier deck (spawn) | y=1, y=2 pier wall tiles | y=3 ocean
+    const kinds = [
+      TERRAIN_KIND_ID.plaza,
+      TERRAIN_KIND_ID.building,
+      TERRAIN_KIND_ID.building,
+      TERRAIN_KIND_ID.water,
+    ]
+    const heights = computeTerrainHeights(kinds, [0, 0, 0, 0x15], 1, 4, { x: 0, y: 0 }, [
+      false,
+      true,
+      true,
+      false,
+    ])
+    // No sloped ramp: both wall rows sit at the deck tier, the drop to the sea is a vertical wall
+    expect(heights[1]).toBeCloseTo(0)
+    expect(heights[2]).toBeCloseTo(0)
+    expect(heights[3]).toBe(WATER_LEVEL)
+  })
 })

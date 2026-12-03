@@ -143,11 +143,13 @@ export function classifyTerrainTile(
     if (isPrimaryGrassOrTreeMetatile(globalMetatileId)) return 'grass'
   }
 
-  // 4. Secondary tileset pier retaining walls descending into ocean (0x21c, 0x224 in OutsideWest)
+  // 4. Secondary tileset pier retaining walls (0x21c, 0x224 in OutsideWest): they are the vertical
+  //    face of a man-made pier, not a natural slope. As 'building' they inherit the deck's tier and
+  //    the drop to the ocean is rendered as a vertical side wall instead of a harmonic cliff ramp.
   if (globalMetatileId !== undefined && globalMetatileId >= 512) {
     const localSec = (globalMetatileId - 512) % 512
     if (localSec === 0x1c || localSec === 0x24) {
-      return 'cliff'
+      return 'building'
     }
   }
 
