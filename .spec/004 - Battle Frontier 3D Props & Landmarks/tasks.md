@@ -270,7 +270,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Ao caminhar de `(26, 61)` até `(26, 47)` (passando sob os **3 arcos** da entrada norte) e de `(95, 40)` até `(95, 32)` (passando sob o **arco da Battle Arena**), o jogador deve desaparecer brevemente sob a travessa alta e reaparecer do outro lado sem colisão indevida, com sombra real projetada no chão e zero resto de sprite 2D no `overhead`.
 
-- [ ] **7.1 Implementar `EntranceArches3D.tsx` (3 arcos da entrada norte + arco da Battle Arena)**
+- [x] **7.1 Implementar `EntranceArches3D.tsx` (3 arcos da entrada norte + arco da Battle Arena)**
   - **Criar** `src/world/props/EntranceArches3D.tsx`:
     - implementar `FrontierStoneArch3D` (pedestais escalonados, arco segmentado em aduelas de pedra clara com normal map Sobel, emblema triplo azul-e-branco da Frontier na pedra-chave, vão livre `≥ 2.35`);
     - implementar `BattleArenaGateArch3D` (pilares de madeira dourada sobre bases de pedra, vigas altas, telhado *irimoya* ardósia com remates dourados e brasão do dojo suspenso acima do corredor livre `≥ 2.3`);
@@ -279,7 +279,7 @@ Spec: [context.md](./context.md)
     - conectar `EntranceArches3D` para `entrance-arch` e `arena-arch`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **7.2 Verificar visualmente os 3 arcos da entrada e o arco da Battle Arena no Chrome (passando por baixo)**
+- [x] **7.2 Verificar visualmente os 3 arcos da entrada e o arco da Battle Arena no Chrome (passando por baixo)**
   - Teleportar para `(26, 60)` e caminhar com `ArrowUp` passando fisicamente **por baixo dos 3 arcos** até `(26, 48)`;
   - Teleportar para `(95, 39)` e caminhar com `ArrowUp` passando fisicamente **por baixo do arco da Battle Arena** até `(95, 33)`;
   - validar altura do vão, sombras sobre o piso/personagem, colisão preservada nos pilares laterais e zero artefatos do `overhead` antigo.
