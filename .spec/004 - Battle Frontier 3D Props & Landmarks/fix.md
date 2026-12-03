@@ -4,6 +4,17 @@ Origem: teste manual no Chrome (`http://localhost:4200`) da branch `release/004-
 
 > Fora do escopo deste fix (ficam para uma spec própria): jogador invisível dentro do volume do `reception-gate` no spawn e oclusão do jogador por prédios/arcos (fade/dither ou silhueta).
 
+## Decisões e correções em relação ao planejado
+
+- **Item 3 — causa do "branco estourado":** não eram as paredes (já `#eff2f7`), e sim as janelas laterais chanfradas do Pokémon Center/Mart com `meshBasicMaterial` HDR (`toneMapped={false}`). Em vez de ajustar cor a cor, o teto diurno foi centralizado em `src/world/buildings/glow.ts` (`dayGlow`, canal máximo 0.96 < `luminanceThreshold` 1.05) e aplicado a vidros, portas, letreiros e emblemas de todos os prédios e arcos. Lanternas, faróis e olhos (Palace, Pyramid, Pike, topo do Tower) seguem HDR de propósito.
+- **Item 2 — helper de chanfro:** `createChamferedBoxGeometry` já existia em `buildingGeometries.ts`; foi reaproveitado nas torres de tijolo do Tower (com `repeat` ajustado às UVs em unidades de mundo da extrusão). Não foi criado helper novo.
+- **Item 4 — variação:** tom do telhado dos lounges escolhido por hash do `id` em `buildingVariation.ts` (`pickRoofTint`), para escalar a novos prédios sem tabela manual.
+- **Item 7 — ambiente:** `<Environment>` montado com `Lightformer`s locais (`SceneEnvironment.tsx`), sem `preset` do drei, para não baixar HDR de CDN externa.
+- **Item 8 — píer:** a causa era a classificação: `classifyTerrainTile` marcava as paredes do píer (secundário `0x21c`/`0x224`) como `cliff`, interpolado como rampa. Passam a `building` (herdam a altura do deck; queda vertical até o mar). **É preciso rodar `npm run map:import`** para regenerar `frontier.json` (gitignored).
+- **Item 8 — escadas:** os degraus já existiam; o ganho de leitura (espelho com perfil inteiro + quina clara/face escura) é limitado pela altura de cada espelho (poucos px na câmera 3/4). Se ainda não bastar, o próximo passo é reduzir para 2 degraus por tile, ajustando também a textura da pisada.
+- **Item 9 — câmera:** das duas opções, foi escolhido o zoom pela roda do mouse (0.7×–2.0× do `CAMERA_OFFSET`, ângulo fixo), por ser previsível e não depender de saber onde ficam os prédios grandes.
+- **Custo de render:** as cercas vivas com tufos subiram de ~274k para ~375k triângulos; FPS estável em ~165 no teste.
+
 ## Problemas identificados
 
 ### 1. Jogador renderizado em dobro (bug)
@@ -50,6 +61,18 @@ Origem: teste manual no Chrome (`http://localhost:4200`) da branch `release/004-
 - Com `CAMERA_FOV = 30` (`src/scene/constants.ts:1`), prédios grandes (Battle Tower, Dome, Pyramid) nunca aparecem inteiros perto da entrada.
 
 ## Correções esperadas
+
+Status (branch `release/004-3d-props`):
+
+- [x] 1 — `46822dd` fix(assets)
+- [x] 2 — `8605c4d` fix(battle-tower)
+- [x] 3 — `987ded8` fix(buildings) dayGlow
+- [x] 4 — `b47a8c5` fix(buildings) variação
+- [x] 5 — `1a0713a` fix(battle-pike)
+- [x] 6 — `6cf8b5f` fix(props)
+- [x] 7 — `2f5efda` feat(scene) ambiente
+- [x] 8 — `49db632` fix(terrain)
+- [x] 9 — `ef5eee2` feat(camera)
 
 1. **Sprite duplicado — `src/world/assets.ts`:** em `createExternalSpriteSheetTexture`, chamar `tex.dispose()` antes de `tex.image = img` no `.then` (força a realocação com o tamanho novo), mantendo `tex.needsUpdate = true`. Adicionar teste unitário garantindo que a textura é descartada/realocada quando a imagem carregada tem dimensões diferentes do placeholder.
 2. **Profundidade de fachada — `BattleTower3D.tsx`, `buildingGeometries.ts`:** janelas recuadas `0.05–0.1` com esquadrias, cornija/platibanda no topo; helper de caixa chanfrada reutilizável em `buildingGeometries.ts` aplicado aos volumes principais dos prédios.
