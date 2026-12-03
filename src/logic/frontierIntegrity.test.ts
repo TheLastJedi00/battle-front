@@ -264,6 +264,7 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       'sliding-door',
       'elevator',
       'ding-dong',
+      'applause',
     ]) {
       expect(manifest.sfx[sfxId]?.events.length, `missing sfx ${sfxId}`).toBeGreaterThan(0)
     }
@@ -345,6 +346,26 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       const rt = createNpcRuntimeState(npc, () => 0.5)
       const steps = buildInteractionSteps({ kind: 'npc', npc: rt }, salon.dialogues, {}, 'BRENDAN')
       expect(steps.length, `Salon NPC ${npc.id} (${npc.scriptId}) must resolve steps`).toBeGreaterThan(0)
+    }
+
+    // BattleDomeLobby — 6 NPCs + 4 signs must all resolve steps
+    const domeLobbyPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY.replace(/^\//, ''),
+    )
+    const domeLobby = JSON.parse(readFileSync(domeLobbyPath, 'utf8')) as InteriorMapJson
+    expect(domeLobby.width).toBe(23)
+    expect(domeLobby.height).toBe(17)
+    expect(domeLobby.npcs).toHaveLength(6)
+    expect(domeLobby.signs).toHaveLength(4)
+    for (const npc of domeLobby.npcs) {
+      const rt = createNpcRuntimeState(npc, () => 0.5)
+      const steps = buildInteractionSteps({ kind: 'npc', npc: rt }, domeLobby.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `Dome NPC ${npc.id} (${npc.scriptId}) must resolve steps`).toBeGreaterThan(0)
+    }
+    for (const sign of domeLobby.signs) {
+      const steps = buildInteractionSteps({ kind: 'sign', sign }, domeLobby.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `Dome sign ${sign.id} (${sign.scriptId}) must resolve steps`).toBeGreaterThan(0)
     }
   })
 })
