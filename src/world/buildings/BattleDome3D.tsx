@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { createChamferedBoxGeometry } from './buildingGeometries'
 import { getBuildingSurfaceTextures, normalScaleVec } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Battle Dome — iconic tournament stadium on the northwest terrace (+0.85) at (19, 17):
@@ -50,7 +51,7 @@ export function BattleDome3D({ building, normalStrength }: BuildingModelProps) {
       {[-4.4, -2.9, 2.9, 4.4].map((wx) => (
         <mesh key={`t1w-${wx}`} position={[wx, 0.84, 4.08]}>
           <boxGeometry args={[1.18, 0.92, 0.08]} />
-          <meshBasicMaterial color={[0.42, 0.95, 1.55]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([0.42, 0.95, 1.55])} toneMapped={false} />
         </mesh>
       ))}
       {/* Tier 1 coral-red roof deck */}
@@ -66,7 +67,7 @@ export function BattleDome3D({ building, normalStrength }: BuildingModelProps) {
       {[-3.45, -2.15, -0.85, 0.85, 2.15, 3.45].map((wx) => (
         <mesh key={`t2w-${wx}`} position={[wx, 2.16, 3.04]}>
           <boxGeometry args={[1.05, 0.86, 0.08]} />
-          <meshBasicMaterial color={[0.45, 1.0, 1.62]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([0.45, 1.0, 1.62])} toneMapped={false} />
         </mesh>
       ))}
       {/* Tier 2 coral-red upper rim */}
@@ -84,15 +85,15 @@ export function BattleDome3D({ building, normalStrength }: BuildingModelProps) {
         {/* Glowing glass vestibule front panels + twin sliding entrance */}
         <mesh position={[-0.95, 0.78, 0.79]}>
           <planeGeometry args={[0.82, 1.15]} />
-          <meshBasicMaterial color={[0.42, 0.96, 1.58]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([0.42, 0.96, 1.58])} toneMapped={false} />
         </mesh>
         <mesh position={[0.95, 0.78, 0.79]}>
           <planeGeometry args={[0.82, 1.15]} />
-          <meshBasicMaterial color={[0.42, 0.96, 1.58]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([0.42, 0.96, 1.58])} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0.78, 0.8]}>
           <planeGeometry args={[0.92, 1.24]} />
-          <meshBasicMaterial color={[0.6, 1.2, 1.85]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([0.6, 1.2, 1.85])} toneMapped={false} />
         </mesh>
         {/* Coral-red vestibule roof cap */}
         <mesh position={[0, 1.66, 0.04]} castShadow receiveShadow>
@@ -151,7 +152,7 @@ export function BattleDome3D({ building, normalStrength }: BuildingModelProps) {
       {/* Illuminated apex skylight ring */}
       <mesh position={[0, 6.24, -0.95]}>
         <cylinderGeometry args={[1.15, 1.35, 0.18, 16]} />
-        <meshBasicMaterial color={[1.1, 1.55, 2.1]} toneMapped={false} />
+        <meshBasicMaterial color={dayGlow([1.1, 1.55, 2.1])} toneMapped={false} />
       </mesh>
     </group>
   )

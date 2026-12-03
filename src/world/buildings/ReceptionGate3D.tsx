@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { createChamferedBoxGeometry, createHippedRoofGeometry } from './buildingGeometries'
 import { getBuildingSurfaceTextures, normalScaleVec } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Reception Gate — authentic Pokemon Emerald Battle Frontier harbor entrance:
@@ -94,15 +95,15 @@ export function ReceptionGate3D({ building, normalStrength }: BuildingModelProps
           {/* Glowing sky-blue glass front & angled sides */}
           <mesh position={[0, 0, 0.18]}>
             <boxGeometry args={[1.38, 0.96, 0.08]} />
-            <meshBasicMaterial color={[0.45, 1.05, 1.65]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.45, 1.05, 1.65])} toneMapped={false} />
           </mesh>
           <mesh position={[-0.78, 0, 0.06]} rotation={[0, -0.45, 0]}>
             <boxGeometry args={[0.36, 0.96, 0.08]} />
-            <meshBasicMaterial color={[0.35, 0.9, 1.5]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.35, 0.9, 1.5])} toneMapped={false} />
           </mesh>
           <mesh position={[0.78, 0, 0.06]} rotation={[0, 0.45, 0]}>
             <boxGeometry args={[0.36, 0.96, 0.08]} />
-            <meshBasicMaterial color={[0.35, 0.9, 1.5]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.35, 0.9, 1.5])} toneMapped={false} />
           </mesh>
           {/* Vertical dark mullions */}
           {[-0.68, 0.68].map((mx) => (
@@ -180,7 +181,7 @@ export function ReceptionGate3D({ building, normalStrength }: BuildingModelProps
             </mesh>
             <mesh position={[0, 0.055, 0]} rotation={[Math.PI / 2, 0, 0]}>
               <torusGeometry args={[er * 0.72, 0.065, 6, 16]} />
-              <meshBasicMaterial color={[1.3, 1.55, 1.85]} toneMapped={false} />
+              <meshBasicMaterial color={dayGlow([1.3, 1.55, 1.85])} toneMapped={false} />
             </mesh>
             <mesh position={[0, 0.06, 0]}>
               <cylinderGeometry args={[er * 0.24, er * 0.24, 0.04, 12]} />
@@ -190,7 +191,7 @@ export function ReceptionGate3D({ building, normalStrength }: BuildingModelProps
         ))}
         <mesh position={[0, 0.04, 0.02]}>
           <cylinderGeometry args={[0.36, 0.36, 0.12, 16]} />
-          <meshBasicMaterial color={[1.35, 1.5, 1.7]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.35, 1.5, 1.7])} toneMapped={false} />
         </mesh>
       </group>
     </group>

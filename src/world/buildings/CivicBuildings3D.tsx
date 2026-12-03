@@ -6,6 +6,7 @@ import {
   normalScaleVec,
 } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 function FrontierTripleRingEmblem({ y, z }: { y: number; z: number }) {
   return (
@@ -22,13 +23,13 @@ function FrontierTripleRingEmblem({ y, z }: { y: number; z: number }) {
           </mesh>
           <mesh position={[0, 0.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[er * 0.72, 0.06, 6, 14]} />
-            <meshBasicMaterial color={[1.3, 1.55, 1.85]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.3, 1.55, 1.85])} toneMapped={false} />
           </mesh>
         </group>
       ))}
       <mesh position={[0, 0.035, 0.02]}>
         <cylinderGeometry args={[0.31, 0.31, 0.1, 14]} />
-        <meshBasicMaterial color={[1.35, 1.5, 1.7]} toneMapped={false} />
+        <meshBasicMaterial color={dayGlow([1.35, 1.5, 1.7])} toneMapped={false} />
       </mesh>
     </group>
   )
@@ -95,11 +96,11 @@ export function RankingHall3D({ building, normalStrength }: BuildingModelProps) 
         <group key={`rh-w-${wx}`} position={[wx, 1.0, frontZ + 0.03]}>
           <mesh position={[-0.14, 0, 0]}>
             <planeGeometry args={[0.16, 0.56]} />
-            <meshBasicMaterial color={[1.65, 1.48, 0.95]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.65, 1.48, 0.95])} toneMapped={false} />
           </mesh>
           <mesh position={[0.14, 0, 0]}>
             <planeGeometry args={[0.16, 0.56]} />
-            <meshBasicMaterial color={[1.65, 1.48, 0.95]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.65, 1.48, 0.95])} toneMapped={false} />
           </mesh>
         </group>
       ))}
@@ -227,15 +228,15 @@ export function ExchangeCorner3D({ building, normalStrength }: BuildingModelProp
           </mesh>
           <mesh position={[0, 0, 0.18]}>
             <boxGeometry args={[1.68, 0.9, 0.08]} />
-            <meshBasicMaterial color={[0.45, 1.05, 1.65]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.45, 1.05, 1.65])} toneMapped={false} />
           </mesh>
           <mesh position={[-0.92, 0, 0.05]} rotation={[0, -0.45, 0]}>
             <boxGeometry args={[0.32, 0.9, 0.08]} />
-            <meshBasicMaterial color={[0.35, 0.92, 1.52]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.35, 0.92, 1.52])} toneMapped={false} />
           </mesh>
           <mesh position={[0.92, 0, 0.05]} rotation={[0, 0.45, 0]}>
             <boxGeometry args={[0.32, 0.9, 0.08]} />
-            <meshBasicMaterial color={[0.35, 0.92, 1.52]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.35, 0.92, 1.52])} toneMapped={false} />
           </mesh>
         </group>
       ))}

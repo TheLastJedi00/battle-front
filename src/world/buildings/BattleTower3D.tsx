@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { createHippedRoofGeometry } from './buildingGeometries'
 import { getBuildingSurfaceTextures, normalScaleVec } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Battle Tower — iconic towering landmark on the north terrace (+0.85) at (72, 14):
@@ -75,7 +76,7 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
       {[-4.4, -2.55, 2.55, 4.4].map((wx) => (
         <mesh key={`lob-${wx}`} position={[wx, 1.05, 5.12]}>
           <planeGeometry args={[1.35, 1.4]} />
-          <meshBasicMaterial color={[0.42, 0.92, 1.55]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([0.42, 0.92, 1.55])} toneMapped={false} />
         </mesh>
       ))}
 
@@ -95,15 +96,15 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
         </mesh>
         <mesh position={[0, 0, 0.08]}>
           <planeGeometry args={[1.42, 1.55]} />
-          <meshBasicMaterial color={[0.45, 0.95, 1.58]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([0.45, 0.95, 1.58])} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0.05, 0.1]}>
           <torusGeometry args={[0.36, 0.06, 6, 16]} />
-          <meshBasicMaterial color={[1.5, 1.55, 1.65]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.5, 1.55, 1.65])} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0.05, 0.1]}>
           <boxGeometry args={[0.74, 0.06, 0.02]} />
-          <meshBasicMaterial color={[1.5, 1.55, 1.65]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.5, 1.55, 1.65])} toneMapped={false} />
         </mesh>
       </group>
 
@@ -173,16 +174,16 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
           {/* Center wide panoramic glass bay */}
           <mesh position={[0, 0, 0.16]}>
             <boxGeometry args={[4.6, 0.64, 0.12]} />
-            <meshBasicMaterial color={[0.38, 0.84, 1.48]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.38, 0.84, 1.48])} toneMapped={false} />
           </mesh>
           {/* Outer left & right angled glass bays */}
           <mesh position={[-4.5, 0, 0.1]} rotation={[0, 0.14, 0]}>
             <boxGeometry args={[1.65, 0.64, 0.12]} />
-            <meshBasicMaterial color={[0.32, 0.76, 1.38]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.32, 0.76, 1.38])} toneMapped={false} />
           </mesh>
           <mesh position={[4.5, 0, 0.1]} rotation={[0, -0.14, 0]}>
             <boxGeometry args={[1.65, 0.64, 0.12]} />
-            <meshBasicMaterial color={[0.32, 0.76, 1.38]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.32, 0.76, 1.38])} toneMapped={false} />
           </mesh>
           {/* Horizontal steel spandrel band */}
           <mesh position={[0, 0.42, 0.18]}>

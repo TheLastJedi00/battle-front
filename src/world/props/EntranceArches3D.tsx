@@ -4,6 +4,7 @@ import { createGableRoofGeometry, createHippedRoofGeometry } from '../buildings/
 import { getBuildingSurfaceTextures, normalScaleVec } from '../buildings/buildingMaterials'
 import { getPropSurfaceTextures } from './propMaterials'
 import type { PropGroupProps } from './types'
+import { dayGlow } from '../buildings/glow'
 
 function ArchFrontierCrest({ z, rotY = 0 }: { z: number; rotY?: number }) {
   return (
@@ -20,13 +21,13 @@ function ArchFrontierCrest({ z, rotY = 0 }: { z: number; rotY?: number }) {
           </mesh>
           <mesh position={[0, 0, 0.045]}>
             <torusGeometry args={[er * 0.72, 0.05, 6, 14]} />
-            <meshBasicMaterial color={[1.35, 1.55, 1.85]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.35, 1.55, 1.85])} toneMapped={false} />
           </mesh>
         </group>
       ))}
       <mesh position={[0, 0, 0.03]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.23, 0.23, 0.08, 14]} />
-        <meshBasicMaterial color={[1.4, 1.52, 1.7]} toneMapped={false} />
+        <meshBasicMaterial color={dayGlow([1.4, 1.52, 1.7])} toneMapped={false} />
       </mesh>
     </group>
   )

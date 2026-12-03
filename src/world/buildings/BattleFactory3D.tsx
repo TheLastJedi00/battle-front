@@ -6,6 +6,7 @@ import {
   normalScaleVec,
 } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Battle Factory — futuristic zig-zag industrial laboratory at (11, 38):
@@ -71,7 +72,7 @@ export function BattleFactory3D({ building, normalStrength }: BuildingModelProps
           {/* Glowing yellow laboratory band */}
           <mesh position={[0, 0, 2.28]}>
             <boxGeometry args={[14.3, 0.56, 0.08]} />
-            <meshBasicMaterial color={[1.65, 1.5, 0.32]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.65, 1.5, 0.32])} toneMapped={false} />
           </mesh>
           {/* Rust-red stripe above */}
           <mesh position={[0, 0.4, 2.3]}>
@@ -127,7 +128,7 @@ export function BattleFactory3D({ building, normalStrength }: BuildingModelProps
         <group key={`ct-${idx}`} position={[0, ty, frontZ + 0.12]}>
           <mesh>
             <boxGeometry args={[2.85, 0.58, 0.1]} />
-            <meshBasicMaterial color={[1.7, 1.55, 0.35]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.7, 1.55, 0.35])} toneMapped={false} />
           </mesh>
           <mesh position={[0, 0.4, 0.02]}>
             <boxGeometry args={[2.95, 0.16, 0.12]} />
@@ -146,7 +147,7 @@ export function BattleFactory3D({ building, normalStrength }: BuildingModelProps
       </mesh>
       <mesh position={[0, 4.56, 0.05]}>
         <boxGeometry args={[2.2, 0.1, 2.8]} />
-        <meshBasicMaterial color={[0.6, 1.85, 1.7]} toneMapped={false} />
+        <meshBasicMaterial color={dayGlow([0.6, 1.85, 1.7])} toneMapped={false} />
       </mesh>
 
       {/* Industrial rooftop exhaust stacks + overhead steel conduits */}
@@ -159,7 +160,7 @@ export function BattleFactory3D({ building, normalStrength }: BuildingModelProps
           {/* Glowing cyan/emerald status collar on stack */}
           <mesh position={[0, 1.15, 0]}>
             <cylinderGeometry args={[0.42, 0.42, 0.14, 10]} />
-            <meshBasicMaterial color={[0.45, 2.0, 1.7]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.45, 2.0, 1.7])} toneMapped={false} />
           </mesh>
           {/* Horizontal overhead pipe connecting to central tower */}
           <mesh
@@ -192,7 +193,7 @@ export function BattleFactory3D({ building, normalStrength }: BuildingModelProps
         ) : (
           <mesh position={[0, -0.04, 0.08]}>
             <planeGeometry args={[1.15, 1.28]} />
-            <meshBasicMaterial color={[1.6, 1.5, 0.5]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.6, 1.5, 0.5])} toneMapped={false} />
           </mesh>
         )}
       </group>

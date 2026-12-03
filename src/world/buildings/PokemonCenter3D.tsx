@@ -10,6 +10,7 @@ import {
   normalScaleVec,
 } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Pokemon Center — iconic Hoenn healing hub at (59, 51):
@@ -130,7 +131,7 @@ export function PokemonCenter3D({ building, normalStrength }: BuildingModelProps
         {/* White Poke Ball circle */}
         <mesh position={[0, 0, 0.035]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.42, 0.42, 0.06, 18]} />
-          <meshBasicMaterial color={[1.35, 1.4, 1.45]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.35, 1.4, 1.45])} toneMapped={false} />
         </mesh>
         {/* Horizontal crimson equator stripe */}
         <mesh position={[0, 0, 0.07]}>
@@ -144,7 +145,7 @@ export function PokemonCenter3D({ building, normalStrength }: BuildingModelProps
         </mesh>
         <mesh position={[0, 0, 0.095]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.11, 0.11, 0.03, 14]} />
-          <meshBasicMaterial color={[1.4, 1.48, 1.6]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.4, 1.48, 1.6])} toneMapped={false} />
         </mesh>
       </group>
 
@@ -167,7 +168,7 @@ export function PokemonCenter3D({ building, normalStrength }: BuildingModelProps
         ) : (
           <mesh position={[0, 0, 0.03]}>
             <planeGeometry args={[0.92, 1.12]} />
-            <meshBasicMaterial color={[0.55, 1.15, 1.7]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.55, 1.15, 1.7])} toneMapped={false} />
           </mesh>
         )}
       </group>
@@ -191,7 +192,7 @@ export function PokemonCenter3D({ building, normalStrength }: BuildingModelProps
         ) : (
           <mesh position={[0, 0, 0.02]}>
             <planeGeometry args={[0.92, 0.84]} />
-            <meshBasicMaterial color={[1.4, 1.3, 1.2]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.4, 1.3, 1.2])} toneMapped={false} />
           </mesh>
         )}
       </group>
@@ -204,7 +205,7 @@ export function PokemonCenter3D({ building, normalStrength }: BuildingModelProps
           rotation={[0, side * (Math.PI / 4), 0]}
         >
           <planeGeometry args={[0.42, 0.82]} />
-          <meshBasicMaterial color={[1.55, 1.48, 1.3]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.55, 1.48, 1.3])} toneMapped={false} />
         </mesh>
       ))}
     </group>

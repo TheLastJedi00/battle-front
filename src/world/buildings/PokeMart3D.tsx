@@ -10,6 +10,7 @@ import {
   normalScaleVec,
 } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Poke Mart — iconic Hoenn shop at (51, 51):
@@ -115,7 +116,7 @@ export function PokeMart3D({ building, normalStrength }: BuildingModelProps) {
         </mesh>
         <mesh position={[0, 0, 0.035]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.39, 0.39, 0.06, 18]} />
-          <meshBasicMaterial color={[1.35, 1.42, 1.52]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.35, 1.42, 1.52])} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0, 0.07]}>
           <boxGeometry args={[0.8, 0.085, 0.03]} />
@@ -127,7 +128,7 @@ export function PokeMart3D({ building, normalStrength }: BuildingModelProps) {
         </mesh>
         <mesh position={[0, 0, 0.095]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.1, 0.1, 0.03, 14]} />
-          <meshBasicMaterial color={[1.38, 1.46, 1.62]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.38, 1.46, 1.62])} toneMapped={false} />
         </mesh>
       </group>
 
@@ -150,7 +151,7 @@ export function PokeMart3D({ building, normalStrength }: BuildingModelProps) {
         ) : (
           <mesh position={[0, 0, 0.03]}>
             <planeGeometry args={[0.92, 1.08]} />
-            <meshBasicMaterial color={[0.55, 1.15, 1.7]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.55, 1.15, 1.7])} toneMapped={false} />
           </mesh>
         )}
       </group>
@@ -174,7 +175,7 @@ export function PokeMart3D({ building, normalStrength }: BuildingModelProps) {
         ) : (
           <mesh position={[0, 0, 0.02]}>
             <planeGeometry args={[0.92, 0.82]} />
-            <meshBasicMaterial color={[1.35, 1.4, 1.55]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.35, 1.4, 1.55])} toneMapped={false} />
           </mesh>
         )}
       </group>
@@ -187,7 +188,7 @@ export function PokeMart3D({ building, normalStrength }: BuildingModelProps) {
           rotation={[0, side * (Math.PI / 4), 0]}
         >
           <planeGeometry args={[0.42, 0.78]} />
-          <meshBasicMaterial color={[1.35, 1.48, 1.65]} toneMapped={false} />
+          <meshBasicMaterial color={dayGlow([1.35, 1.48, 1.65])} toneMapped={false} />
         </mesh>
       ))}
     </group>

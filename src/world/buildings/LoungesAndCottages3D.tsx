@@ -6,6 +6,7 @@ import {
   normalScaleVec,
 } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Scott's House — compact Battle Frontier cottage perched on the northern terrace (+0.85) at (44, 5):
@@ -231,7 +232,7 @@ export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps
         ) : (
           <mesh position={[0, -0.02, 0.03]}>
             <planeGeometry args={[0.98, 1.12]} />
-            <meshBasicMaterial color={[0.48, 1.05, 1.65]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([0.48, 1.05, 1.65])} toneMapped={false} />
           </mesh>
         )}
       </group>
@@ -250,7 +251,7 @@ export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps
             </mesh>
             <mesh position={[0, 0, 0.06]} rotation={[0, wx > 0 ? 0.28 : -0.28, 0]}>
               <boxGeometry args={[0.44, 0.84, 0.08]} />
-              <meshBasicMaterial color={[0.45, 1.02, 1.62]} toneMapped={false} />
+              <meshBasicMaterial color={dayGlow([0.45, 1.02, 1.62])} toneMapped={false} />
             </mesh>
           </group>
         ))}
@@ -265,7 +266,7 @@ export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps
             </mesh>
             <mesh position={[0, 0, 0.04]}>
               <planeGeometry args={[0.82, 0.58]} />
-              <meshBasicMaterial color={[1.75, 1.55, 1.0]} toneMapped={false} />
+              <meshBasicMaterial color={dayGlow([1.75, 1.55, 1.0])} toneMapped={false} />
             </mesh>
           </group>
         ))}

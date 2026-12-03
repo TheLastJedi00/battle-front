@@ -6,6 +6,7 @@ import {
   normalScaleVec,
 } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { dayGlow } from './glow'
 
 /**
  * Battle Arena — classic Japanese martial arts dojo at (95, 29):
@@ -126,7 +127,7 @@ export function BattleArena3D({ building, normalStrength }: BuildingModelProps) 
           </mesh>
           <mesh position={[0, 0, 0.04]}>
             <planeGeometry args={[win.w, 0.84]} />
-            <meshBasicMaterial color={[1.95, 1.65, 1.05]} toneMapped={false} />
+            <meshBasicMaterial color={dayGlow([1.95, 1.65, 1.05])} toneMapped={false} />
           </mesh>
           {/* Wooden shoji lattice bars */}
           <mesh position={[0, 0, 0.05]}>
