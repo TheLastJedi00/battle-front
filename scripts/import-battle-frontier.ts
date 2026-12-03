@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { decode } from 'fast-png'
+import { BATTLE_FRONTIER_BUILDINGS } from '../src/logic/buildingManifest'
 import {
   parseBehaviorsHeader,
   parseMapBin,
@@ -23,6 +24,7 @@ import {
   loadTileset,
 } from './pokeemerald/buildAtlas'
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
+import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
 import {
   extractFrontierSprites,
   movementTypeToFacing,
@@ -229,6 +231,37 @@ function main() {
     blockedFlags,
   )
 
+  const overheadAtlasPng = decode(readFileSync(atlas.overheadAtlasPath))
+  const buildings = extractAllBuildingAssets({
+    specs: BATTLE_FRONTIER_BUILDINGS,
+    groundAtlas: {
+      data: groundAtlasPng.data as Uint8Array,
+      width: groundAtlasPng.width,
+      height: groundAtlasPng.height,
+      cols: atlas.cols,
+      tilePx: atlas.tilePx,
+      paddingPx: atlas.paddingPx,
+    },
+    overheadAtlas: {
+      data: overheadAtlasPng.data as Uint8Array,
+      width: overheadAtlasPng.width,
+      height: overheadAtlasPng.height,
+      cols: atlas.cols,
+      tilePx: atlas.tilePx,
+      paddingPx: atlas.paddingPx,
+    },
+    groundGrid: atlas.groundGrid,
+    overheadGrid: atlas.overheadGrid,
+    terrainHeights,
+    terrainKinds,
+    gridWidth: stitched.width,
+    gridHeight: stitched.height,
+    outTexturesDir: resolve(outSpritesDir, 'buildings'),
+    publicTexturesBaseUrl: '/sprites/pokeemerald/buildings',
+    modelsDir: resolve('public/models/buildings'),
+    publicModelsBaseUrl: '/models/buildings',
+  })
+
   const spriteMetas = extractFrontierSprites(
     repoDir,
     stitched.npcs.map((n) => n.graphicsId),
@@ -287,6 +320,7 @@ function main() {
       animations: atlas.animations,
     },
     elevatedObjects: [],
+    buildings,
   }
 
   const outJsonPath = resolve(outMapDir, 'frontier.json')
@@ -302,6 +336,7 @@ function main() {
       `${atlas.usedMetatileIds.length} unique metatiles, ` +
       `${atlas.animations.length} animated slots, ` +
       `${stitched.warps.length} warps, ${npcs.length} NPCs, ` +
+      `${buildings.length} 3D buildings, ` +
       `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
 }

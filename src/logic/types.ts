@@ -75,6 +75,56 @@ export type ElevatedObject = {
   windows?: ElevatedObjectWindow[]
 }
 
+export type BuildingKind =
+  | 'reception-gate'
+  | 'pokemon-center'
+  | 'poke-mart'
+  | 'battle-tower'
+  | 'battle-dome'
+  | 'battle-palace'
+  | 'battle-arena'
+  | 'battle-factory'
+  | 'battle-pike'
+  | 'battle-pyramid'
+  | 'ranking-hall'
+  | 'exchange-corner'
+  | 'scotts-house'
+  | 'lounge'
+  | 'artisan-cave'
+
+export type BuildingPalette = {
+  roof: string
+  roofLight: string
+  roofDark: string
+  wall: string
+  wallShade: string
+  trim: string
+  accent: string
+  dark: string
+}
+
+export type BuildingTexturesMeta = {
+  facadeUrl?: string
+  doorUrl?: string
+  signUrl?: string
+}
+
+export type BuildingPlacement = {
+  id: string
+  kind: BuildingKind
+  variant?: string
+  x: number
+  y: number
+  w: number
+  h: number
+  doorX: number
+  doorY: number
+  baseY: number
+  palette: BuildingPalette
+  textures: BuildingTexturesMeta
+  glbUrl?: string
+}
+
 export type MapData = {
   width: number
   height: number
@@ -93,6 +143,7 @@ export type MapData = {
   npcs?: NpcPlacement[]
   atlas?: MapAtlasInfo
   elevatedObjects?: ElevatedObject[]
+  buildings?: BuildingPlacement[]
   spawn: TilePos
   spawnElevation?: number
 }
