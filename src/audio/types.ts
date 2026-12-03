@@ -8,6 +8,7 @@ export type MusicTrackId =
   | 'mus_b_factory'
   | 'mus_b_pike'
   | 'mus_b_pyramid'
+  | 'mus_b_pyramid_top'
 
 export type MusicTrackMeta = {
   id: MusicTrackId

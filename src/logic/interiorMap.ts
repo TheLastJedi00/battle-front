@@ -18,6 +18,9 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM:
     '/maps/interiors/battle-dome-pre-battle-room.json',
   MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM: '/maps/interiors/battle-dome-battle-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY: '/maps/interiors/battle-pyramid-lobby.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR: '/maps/interiors/battle-pyramid-floor.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP: '/maps/interiors/battle-pyramid-top.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {

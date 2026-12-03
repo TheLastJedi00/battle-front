@@ -70,6 +70,7 @@ export function useVisualControls() {
           'Battle Factory': 'mus_b_factory' as MusicTrackId,
           'Battle Pike': 'mus_b_pike' as MusicTrackId,
           'Battle Pyramid': 'mus_b_pyramid' as MusicTrackId,
+          'Battle Pyramid Top': 'mus_b_pyramid_top' as MusicTrackId,
         },
       },
     }),
