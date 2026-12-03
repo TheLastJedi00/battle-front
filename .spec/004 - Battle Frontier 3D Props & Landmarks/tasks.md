@@ -229,7 +229,7 @@ Spec: [context.md](./context.md)
     - conectar `WavingFlags3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **6.2 Verificar visualmente as bandeiras balançando ao vento no Chrome**
+- [x] **6.2 Verificar visualmente as bandeiras balançando ao vento no Chrome**
   - Teleportar para `(55, 53)` e `(26, 57)`, confirmar movimento suave e defasado entre bandeiras vizinhas, legibilidade do emblema e resposta do slider `windStrength` (incluindo `0` = parado e `2` = vento forte).
 
 ---
