@@ -724,6 +724,35 @@ export function extractAllBattlePyramidInteriors(
   )
 }
 
+export const BATTLE_FACTORY_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY',
+    mapFolder: 'BattleFrontier_BattleFactoryLobby',
+    slug: 'battle-factory-lobby',
+    defaultSpawn: { x: 9, y: 11 },
+    musicTrack: 'mus_b_factory',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM',
+    mapFolder: 'BattleFrontier_BattleFactoryPreBattleRoom',
+    slug: 'battle-factory-pre-battle-room',
+    defaultSpawn: { x: 8, y: 13 },
+    musicTrack: 'mus_b_factory',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM',
+    mapFolder: 'BattleFrontier_BattleFactoryBattleRoom',
+    slug: 'battle-factory-battle-room',
+    defaultSpawn: { x: 5, y: 11 },
+    musicTrack: 'mus_b_factory',
+    varGraphicsOverrides: {
+      OBJ_EVENT_GFX_VAR_0: 'OBJ_EVENT_GFX_NOLAND',
+      OBJ_EVENT_GFX_VAR_F: 'OBJ_EVENT_GFX_BRENDAN_NORMAL',
+    },
+    extraGraphics: ['OBJ_EVENT_GFX_NOLAND'],
+  },
+]
+
 export function extractAllBattlePikeInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -733,6 +762,21 @@ export function extractAllBattlePikeInteriors(
   return extractInteriors(
     repoDir,
     BATTLE_PIKE_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllBattleFactoryInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    BATTLE_FACTORY_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,

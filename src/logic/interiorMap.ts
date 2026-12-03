@@ -29,6 +29,11 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS:
     '/maps/interiors/battle-pike-room-wild-mons.json',
   MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL: '/maps/interiors/battle-pike-room-final.json',
+  MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY: '/maps/interiors/battle-factory-lobby.json',
+  MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM:
+    '/maps/interiors/battle-factory-pre-battle-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM:
+    '/maps/interiors/battle-factory-battle-room.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
