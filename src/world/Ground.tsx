@@ -75,12 +75,13 @@ function ReliefAtlasGround({ map, atlas }: { map: MapData; atlas: MapAtlasInfo }
     return result
   }, [map.ground, map.terrainKinds])
 
+  const isInterior = map.kind === 'interior'
   const { map: groundTexture, normalMap: groundNormal } = useAnimatedAtlasTexture(
     atlas.groundUrl,
     atlas,
     'ground',
     {
-      textureMode: textureMode as TextureMode,
+      textureMode: isInterior ? 'original' : (textureMode as TextureMode),
       slotKinds,
       generateNormal: true,
     },
@@ -180,7 +181,7 @@ function ReliefAtlasGround({ map, atlas }: { map: MapData; atlas: MapAtlasInfo }
         map={map}
         terrainRelief={terrainRelief}
         buildingRelief={buildingRelief}
-        enabled={grassTufts}
+        enabled={!isInterior && grassTufts}
       />
     </group>
   )
