@@ -197,7 +197,45 @@ export type PropPlacement = {
   textureUrl?: string
 }
 
+export type MapKind = 'exterior' | 'interior'
+
+export type CoordEvent = {
+  x: number
+  y: number
+  elevation: number
+  scriptId: string
+}
+
+export type InteriorMapJson = {
+  version: 1
+  id: string
+  name: string
+  kind: 'interior'
+  musicTrack: string
+  tileSize: number
+  width: number
+  height: number
+  spawn: TilePos
+  spawnElevation?: number
+  ground: number[]
+  overhead: number[]
+  blocked: boolean[]
+  elevation: number[]
+  behaviors: number[]
+  behaviorConstants?: BehaviorConstants
+  warps: WarpPoint[]
+  npcs: NpcPlacement[]
+  signs: SignPlacement[]
+  coordEvents: CoordEvent[]
+  dialogues: DialogueDatabase
+  atlas: MapAtlasInfo
+}
+
 export type MapData = {
+  id?: string
+  name?: string
+  kind?: MapKind
+  musicTrack?: string
   width: number
   height: number
   tileSize?: number
@@ -214,6 +252,7 @@ export type MapData = {
   warps?: WarpPoint[]
   npcs?: NpcPlacement[]
   signs?: SignPlacement[]
+  coordEvents?: CoordEvent[]
   dialogues?: DialogueDatabase
   atlas?: MapAtlasInfo
   elevatedObjects?: ElevatedObject[]
