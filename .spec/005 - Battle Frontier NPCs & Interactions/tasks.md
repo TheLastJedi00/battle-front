@@ -59,7 +59,7 @@ Spec: [context.md](./context.md)
     - atualizar fixtures de `RawPokeMapInput` se necessário e adicionar teste garantindo preservação de `movementRangeX/Y`, `scriptId` e deslocamento correto de `signs` na costura West+East.
   - **Como verificar:** `npx vitest run scripts/pokeemerald/extractScripts.test.ts src/logic/pokeemerald/stitch.test.ts` passam.
 
-- [ ] **1.3 Integrar no `import-battle-frontier.ts`, remover bloqueio estático de NPCs em `frontierMap.ts` e reimportar mapa**
+- [x] **1.3 Integrar no `import-battle-frontier.ts`, remover bloqueio estático de NPCs em `frontierMap.ts` e reimportar mapa**
   - **Alterar** `scripts/import-battle-frontier.ts`:
     - expandir `PokeMapJson` para ler `movement_range_x`, `movement_range_y`, `script`, `flag` de `object_events` e `bg_events` (`type === 'sign'`);
     - passar `signs` e os novos campos de `npcs` para `stitchHorizontalMaps`;

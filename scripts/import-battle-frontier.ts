@@ -10,6 +10,7 @@ import {
   stitchHorizontalMaps,
   type RawNpcEvent,
   type RawPokeMapInput,
+  type RawSignEvent,
   type RawWarpEvent,
 } from '../src/logic/pokeemerald/stitch'
 import {
@@ -26,6 +27,7 @@ import {
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
 import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
 import { extractAllFrontierProps } from './pokeemerald/extractProps'
+import { extractBattleFrontierScripts } from './pokeemerald/extractScripts'
 import {
   extractFrontierSprites,
   movementTypeToFacing,
@@ -56,7 +58,17 @@ type PokeMapJson = {
     y: number
     elevation: number
     movement_type: string
+    movement_range_x?: number
+    movement_range_y?: number
+    script?: string
     flag?: string
+  }[]
+  bg_events?: {
+    type: string
+    x: number
+    y: number
+    elevation?: number
+    script?: string
   }[]
   warp_events?: {
     x: number
@@ -112,7 +124,20 @@ function loadRawMap(
     elevation: o.elevation ?? 3,
     graphicsId: o.graphics_id,
     movementType: o.movement_type ?? 'MOVEMENT_TYPE_FACE_DOWN',
+    movementRangeX: o.movement_range_x ?? 0,
+    movementRangeY: o.movement_range_y ?? 0,
+    scriptId: o.script ?? '0x0',
+    flag: o.flag && o.flag !== '0' ? o.flag : undefined,
   }))
+
+  const signs: RawSignEvent[] = (json.bg_events ?? [])
+    .filter((b) => b.type === 'sign' && b.script)
+    .map((b, idx) => ({
+      id: `${prefix}-sign-${idx}`,
+      x: b.x,
+      y: b.y,
+      scriptId: b.script!,
+    }))
 
   return {
     json,
@@ -125,6 +150,7 @@ function loadRawMap(
       borderHeight: borderSide,
       warps,
       npcs,
+      signs,
     },
   }
 }
@@ -299,6 +325,8 @@ function main() {
     outSpritesDir,
   )
 
+  const dialogues = extractBattleFrontierScripts(repoDir)
+
   const npcs = stitched.npcs
     .map((n) => {
       const meta = spriteMetas.get(n.graphicsId)
@@ -312,6 +340,11 @@ function main() {
         facing: movementTypeToFacing(n.movementType),
         widthTiles: meta.widthTiles,
         heightTiles: meta.heightTiles,
+        movementType: n.movementType,
+        movementRangeX: n.movementRangeX ?? 0,
+        movementRangeY: n.movementRangeY ?? 0,
+        scriptId: n.scriptId ?? '0x0',
+        ...(n.flag ? { flag: n.flag } : {}),
       }
     })
     .filter((n): n is NonNullable<typeof n> => n !== null)
@@ -340,6 +373,8 @@ function main() {
     },
     warps: stitched.warps,
     npcs,
+    signs: stitched.signs,
+    dialogues,
     atlas: {
       groundUrl: '/maps/battle-frontier/ground-atlas.png',
       overheadUrl: '/maps/battle-frontier/overhead-atlas.png',
@@ -371,7 +406,8 @@ function main() {
     `Imported Battle Frontier (${stitched.width}x${stitched.height}): ` +
       `${atlas.usedMetatileIds.length} unique metatiles, ` +
       `${atlas.animations.length} animated slots, ` +
-      `${stitched.warps.length} warps, ${npcs.length} NPCs, ` +
+      `${stitched.warps.length} warps, ${npcs.length} NPCs, ${stitched.signs.length} signs, ` +
+      `${Object.keys(dialogues.texts).length} texts / ${Object.keys(dialogues.scripts).length} scripts, ` +
       `${buildings.length} 3D buildings, ${props.length} 3D props (${JSON.stringify(propCounts)}), ` +
       `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
