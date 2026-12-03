@@ -10,6 +10,7 @@ export type MusicTrackId =
   | 'mus_b_pyramid'
   | 'mus_b_pyramid_top'
   | 'mus_b_tower_rs'
+  | 'mus_lilycove_museum'
 
 export type MusicTrackMeta = {
   id: MusicTrackId
