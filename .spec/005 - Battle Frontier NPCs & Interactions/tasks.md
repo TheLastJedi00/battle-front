@@ -246,7 +246,7 @@ Spec: [context.md](./context.md)
     - manter `useInteractionStore.getState().reset()` no `useEffect([map])`.
   - **Como verificar:** `npm run lint`, `npm test` e `npm run build` passam.
 
-- [ ] **5.2 Criar indicador visual flutuante `src/world/InteractionPrompt.tsx` e conectar em `GameCanvas.tsx`**
+- [x] **5.2 Criar indicador visual flutuante `src/world/InteractionPrompt.tsx` e conectar em `GameCanvas.tsx`**
   - **Criar** `src/world/InteractionPrompt.tsx`:
     - componente leve no espaço 3D que observa (via `useFrame`, sem re-renders por frame) a posição/direção do jogador e o `npcStore`, chamando `findInteractionTarget`;
     - quando existe um NPC interagível ou placa à frente do jogador **e** `interactionStore.active === false` **e** `!player.moving`, posiciona um pequeno balão/ícone pixel-art em `<sprite>` (textura `<canvas>` `24×24` `NearestFilter` com borda azul-escura e ícone `!` / balão de fala dourado/branco) flutuando suavemente com leve bobbing `sin(t * 4) * 0.08` logo acima da cabeça do NPC (`y + heightTiles + 0.35`) ou acima da placa (`y + 1.55`);
