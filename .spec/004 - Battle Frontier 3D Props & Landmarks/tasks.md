@@ -322,7 +322,7 @@ Spec: [context.md](./context.md)
     - validar que `public/sprites/pokeemerald/props/frontier-flag.png` e `frontier-sign.png` existem no disco.
   - **Como verificar:** `npm test` passa 100%.
 
-- [ ] **9.2 Estender suíte E2E Playwright validando props 3D e passagem sob os arcos no Chrome**
+- [x] **9.2 Estender suíte E2E Playwright validando props 3D e passagem sob os arcos no Chrome**
   - **Alterar** `e2e/battle-frontier.spec.ts`:
     - validar que `map.props` está carregado com arcos (`entrance-arch` e `arena-arch`), bandeiras, árvores, pedras, canteiros e placas, sem `404` em `/sprites/pokeemerald/props/` e sem erros de console;
     - testar caminhada real **por baixo de um dos 3 arcos da entrada norte** (ex.: teleportar para `(26, 60)` e andar com `ArrowUp` atravessando sob o arco em `y=56..59`) confirmando que o jogador avança sem bloqueio;
