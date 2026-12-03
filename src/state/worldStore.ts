@@ -17,6 +17,8 @@ import { parseTiledMap, type TiledMapJson } from '../logic/tiledMap'
 import type { Direction, MapData } from '../logic/types'
 import { useAudioStore } from './audioStore'
 import { useMapStore } from './mapStore'
+import { useNpcStore } from './npcStore'
+import { usePlayerStore } from './playerStore'
 
 export type TowerBattleMode = 'singles' | 'doubles' | 'multis' | 'link-multis'
 export type TowerLevelMode = 'lv50' | 'open'
@@ -45,6 +47,7 @@ export type TransitionPhase = 'idle' | 'fading-out' | 'fading-in'
 
 export type WorldStoreState = {
   currentMapId: string
+  visitedMaps: string[]
   map: MapData | null
   status: 'idle' | 'loading' | 'ready' | 'error'
   error?: string
@@ -96,6 +99,7 @@ async function fetchAndParseMap(url: string): Promise<MapData> {
 
 export const useWorldStore = create<WorldStoreState>((set, get) => ({
   currentMapId: OUTSIDE_MAP_ID,
+  visitedMaps: [],
   map: null,
   status: 'idle',
   error: undefined,
@@ -114,6 +118,7 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
       mapCache.set(mapId, map)
       set({
         currentMapId: mapId,
+        visitedMaps: [mapId],
         map,
         status: 'ready',
         error: undefined,
@@ -172,13 +177,24 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
         audio.setTrack(nextTrack)
       }
 
-      set({
+      // Initialize NPCs & player synchronously before mounting the destination map so onEnter never races with React effects
+      useNpcStore.getState().init(destMap.npcs ?? [])
+      usePlayerStore
+        .getState()
+        .init(
+          resolvedSpawn.pos,
+          resolvedSpawn.elevation ?? destMap.spawnElevation,
+          resolvedSpawn.facing,
+        )
+
+      set((s) => ({
         currentMapId: normDest,
+        visitedMaps: [...s.visitedMaps, normDest],
         map: destMap,
         status: 'ready',
         pendingSpawn: resolvedSpawn,
         transitionPhase: 'fading-in',
-      })
+      }))
       useMapStore.setState({ map: destMap, status: 'ready', error: undefined })
 
       await waitMs(FADE_MS)

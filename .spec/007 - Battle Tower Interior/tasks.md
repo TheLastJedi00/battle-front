@@ -211,7 +211,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 6 — Integridade, Suíte E2E Completa no Chrome & Documentação (`feat/tower-tests-docs`)
 
-- [ ] **6.1 Expandir `src/logic/frontierIntegrity.test.ts` para validar os 7 interiores da Battle Tower e os 5 novos SFX**
+- [x] **6.1 Expandir `src/logic/frontierIntegrity.test.ts` para validar os 7 interiores da Battle Tower e os 5 novos SFX**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`:
     - validar existência e estrutura de todos os **7 arquivos JSON** e seus respectivos `ground-atlas.png` / `overhead-atlas.png` em `public/maps/interiors/`;
     - validar que o `BattleTowerLobby` possui 9 NPCs, 5 `signs`, 3 warps e tiles com `MB_COUNTER`;
@@ -219,7 +219,7 @@ Spec: [context.md](./context.md)
     - validar que todos os scripts de NPCs/placas do `BattleTowerLobby` e `MultiPartnerRoom` produzem passos válidos.
   - **Como verificar:** `npx vitest run src/logic/frontierIntegrity.test.ts` passa 100%.
 
-- [ ] **6.2 Criar suíte E2E dedicada `e2e/battle-tower.spec.ts` testando todas as 7 salas no Chrome**
+- [x] **6.2 Criar suíte E2E dedicada `e2e/battle-tower.spec.ts` testando todas as 7 salas no Chrome**
   - **Criar** `e2e/battle-tower.spec.ts`. Testar no Chrome (`http://localhost:4200`):
     1. **Entrada e saída pela porta da ilha:** teleportar em frente à Battle Tower `(72, 15)`, andar `ArrowUp` na porta `(72, 14)`, validar transição para `MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY` (`25×10`), troca automática de música para `mus_b_tower`, e depois validar saída pelo tapete sul voltando a `(72, 15)` na ilha com `mus_b_frontier`;
     2. **Balcões (`MB_COUNTER`), `RulesBoard` e `ResultsBoard`:** interagir atrás do balcão de Singles (`(6, 7)` olhando `up`), abrir `INFO`, ler o `RulesBoard` (`(2, 2)` olhando `up`) navegando um tópico e saindo, e abrir o `ShowSinglesResults` (`(4, 6)` olhando `up`) validando `[data-testid="results-board"]`;
@@ -228,7 +228,7 @@ Spec: [context.md](./context.md)
     5. **Zero 404s em `/maps/interiors/` / `/sprites/pokeemerald/` / `/audio/pokeemerald/` e zero erros de console.**
   - **Como verificar:** `npm run e2e` passa 100%.
 
-- [ ] **6.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
+- [x] **6.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
   - **Alterar** `AGENTS.md` e `CLAUDE.md`:
     - documentar o pipeline genérico de interiores (`extractInteriorMap.ts`, `interiorMap.ts`, `worldStore.ts`, `TransitionOverlay.tsx`, `InteriorScene.tsx`), regra `MB_COUNTER`, cutscenes no `interactionStore.ts`, `ResultsBoard.tsx` e as 7 salas da Battle Tower (`battleTowerScripts.ts`, `BattleTowerProps3D.tsx`).
   - **Rodar validação final:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e`, além de conferência visual e auditiva no Chrome em `http://localhost:4200`.
@@ -237,4 +237,7 @@ Spec: [context.md](./context.md)
 
 ## Registro de alterações
 
-_Nenhuma alteração registrada até o momento._
+- **Fase 6 (Task 6.2 — E2E no Chrome):**
+  - Portas externas sólidas no `pokeemerald-expansion` (`MB_ANIMATED_DOOR` / `0x69`) possuem `blocked: true` + warp no tile da porta (`(72, 14)` na Battle Tower). Adicionado fallback em `src/player/Player.tsx` para acionar `warpTo` ao caminhar contra um tile de porta com warp suportado, sem tocar `wall-hit`.
+  - No `BattleTowerLobby`, as 4 atendentes ficam nas aberturas entre os tiles `MB_COUNTER` (`(6,5)`, `(10,5)`, `(14,5)`, `(18,5)`), portanto a interação ocorre diretamente de `(6,6)`/`(14,6)` olhando `up` (enquanto `MB_COUNTER` permanece ativo para balcões fechados em interiores futuros).
+  - Inicialização síncrona de `npcStore`/`playerStore` dentro de `worldStore.warpTo` (mantendo o init inicial no mount de `Player.tsx`) e rastreamento `visitedMaps` para eliminar race condition entre `useEffect([map])` e `onEnterHandler` em renderizações mais lentas.
