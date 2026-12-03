@@ -68,8 +68,9 @@ export function clearPropTiles(
   const origHeights = [...terrainHeights]
 
   const findCleanFloorIndex = (x: number, y: number): number => {
-    // Prefer unblocked, non-water, non-cliff, non-building clean tiles not being cleared
+    // Majority vote among immediate clean walkable neighbors so plaza tiles stay plaza & grass stays grass
     for (let r = 1; r <= 6; r++) {
+      const slotCounts = new Map<number, { count: number; idx: number }>()
       for (let dy = -r; dy <= r; dy++) {
         for (let dx = -r; dx <= r; dx++) {
           if (Math.abs(dx) !== r && Math.abs(dy) !== r) continue
@@ -80,9 +81,19 @@ export function clearPropTiles(
           if (clearingGround.has(ni) || blocked[ni]) continue
           const k = origKinds[ni]
           if ((k === 0 || k === 1 || k === 5) && origHeights[ni] > -0.95) {
-            return ni
+            const slot = origGround[ni]
+            const prev = slotCounts.get(slot)
+            if (prev) prev.count++
+            else slotCounts.set(slot, { count: 1, idx: ni })
           }
         }
+      }
+      if (slotCounts.size > 0) {
+        let best = { count: 0, idx: -1 }
+        for (const entry of slotCounts.values()) {
+          if (entry.count > best.count) best = entry
+        }
+        if (best.idx >= 0) return best.idx
       }
     }
     // Second pass: any non-water tile not being cleared

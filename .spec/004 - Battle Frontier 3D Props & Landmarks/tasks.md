@@ -162,14 +162,14 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > No platô da Battle Pyramid `(114, 18)`, os 4 grandes montes rochosos devem dar volume dramático ao corredor de entrada arenoso, enquanto as pedras menores ao lado da Scott's House `(43, 7)` e Battle Arena `(92, 33)` complementam os barrancos com naturalidade.
 
-- [ ] **4.1 Implementar `RocksAndBoulders3D.tsx` com `InstancedMesh`**
+- [x] **4.1 Implementar `RocksAndBoulders3D.tsx` com `InstancedMesh`**
   - **Criar** `src/world/props/RocksAndBoulders3D.tsx`:
     - modelar geometrias facetadas low-poly de `small-rock` (`1×1`) e `rock-mound` (`2×2` estratificado com topo claro) e renderizar via `InstancedMesh` com textura mineral pixel-art + normal map Sobel.
   - **Alterar** `src/world/props/WorldProps.tsx`:
     - conectar `RocksAndBoulders3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **4.2 Verificar visualmente pedras e montes rochosos no Chrome**
+- [x] **4.2 Verificar visualmente pedras e montes rochosos no Chrome**
   - Teleportar para Battle Pyramid `(114, 18)`, Scott's House `(43, 7)` e Battle Arena `(92, 34)`, validando encaixe no solo 3D, sombras e ausência de z-fighting.
 
 ---
