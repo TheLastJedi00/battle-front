@@ -2,6 +2,7 @@ import { Leva } from 'leva'
 import { useEffect } from 'react'
 import { GameCanvas } from './scene/GameCanvas'
 import { useMapStore } from './state/mapStore'
+import { DialogueBox } from './ui/DialogueBox'
 
 const DEFAULT_MAP_URL = '/maps/battle-frontier/frontier.json'
 
@@ -40,6 +41,7 @@ export default function App() {
     <div style={{ width: '100%', height: '100%' }}>
       <Leva hidden={!import.meta.env.DEV} />
       <GameCanvas map={map} />
+      <DialogueBox />
     </div>
   )
 }

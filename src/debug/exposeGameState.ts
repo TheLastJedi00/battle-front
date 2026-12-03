@@ -5,6 +5,7 @@ import type { BattleEvent, BattleRequest, Choice, Side } from '../battle/types'
 import { createWorkerEngine } from '../battle/worker/createWorkerEngine'
 import { tileToWorld } from '../logic/coords'
 import { playerVisual } from '../player/playerVisual'
+import { useInteractionStore } from '../state/interactionStore'
 import { useMapStore } from '../state/mapStore'
 import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
@@ -62,6 +63,8 @@ export function exposeGameState() {
     player: () => usePlayerStore.getState(),
     map: () => useMapStore.getState().map,
     npcs: () => useNpcStore.getState().getSnapshot(),
+    interaction: () => useInteractionStore.getState(),
+    flags: () => ({ ...useNpcStore.getState().flags }),
     battleSmoke: (engine?: EngineKind) => runBattleSmoke(engine),
     teleport: (x: number, y: number, elevation?: number) => {
       const map = useMapStore.getState().map
