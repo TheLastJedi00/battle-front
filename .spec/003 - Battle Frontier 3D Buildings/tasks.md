@@ -649,7 +649,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 14 — Testes de integridade, E2E no Chrome e documentação (`feat/bldg-e2e-docs`)
 
-- [ ] **14.1 Estender testes de integridade da Battle Frontier e registro 3D**
+- [x] **14.1 Estender testes de integridade da Battle Frontier e registro 3D**
   - **Alterar** `src/logic/pokeemerald/frontierIntegrity.test.ts`:
     - validar que `frontier.json` contém `buildings` com todas as 24 construções registradas, nenhuma com `baseY <= -1.0` (garantindo que os buracos `-1.10` em portas foram eliminados), `palette` válida em todas e arquivos `public/sprites/pokeemerald/buildings/<id>-*.png` existentes no disco;
     - validar que os 25 `warps` originais permanecem 100% preservados após limpeza de pegadas.
