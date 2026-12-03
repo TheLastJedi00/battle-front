@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { createHippedRoofGeometry } from './buildingGeometries'
+import { createChamferedBoxGeometry, createHippedRoofGeometry } from './buildingGeometries'
 import { getBuildingSurfaceTextures, normalScaleVec } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
 import { dayGlow } from './glow'
@@ -20,8 +20,9 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
         'stone-block',
         { ...palette, wall: '#b85a40', wallShade: '#8c3d29', roofLight: '#d97a5c', dark: '#4f2116' },
         false,
-        2,
-        5,
+        // Extruded (chamfered) wings use world-unit UVs: 2 × 5 tiles over the old 3 × 6.4 face.
+        2 / 3,
+        5 / 6.4,
       ),
     [palette],
   )
@@ -51,6 +52,7 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
 
   const crownRoofGeo = useMemo(() => createHippedRoofGeometry(8.6, 5.8, 5.2, 3.4, 1.35), [])
   const sideCapGeo = useMemo(() => createHippedRoofGeometry(3.2, 8.6, 1.6, 5.4, 1.15), [])
+  const wingGeo = useMemo(() => createChamferedBoxGeometry(3.0, 6.4, 8.2, 0.32), [])
 
   const slateDark = '#4a4e64'
   const slateTrim = '#2d3245'
@@ -121,8 +123,7 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
       {/* Twin flanking terracotta-red brick towers (left & right wings) */}
       {[-6.8, 6.8].map((tx) => (
         <group key={`wing-${tx}`} position={[tx, 0, -0.4]}>
-          <mesh position={[0, 3.35, 0]} castShadow receiveShadow>
-            <boxGeometry args={[3.0, 6.4, 8.2]} />
+          <mesh geometry={wingGeo} position={[0, 0.15, 0]} castShadow receiveShadow>
             <meshStandardMaterial
               map={brickTex.map}
               normalMap={brickTex.normalMap}
@@ -168,30 +169,53 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
         </mesh>
       ))}
 
-      {/* 5 floors of faceted blue-glass curtain wall windows */}
+      {/* 5 floors of blue-glass curtain wall: glass sits flush with the core face (z = 3.4)
+          and a mullion grid + sills project in front of it, so each pane reads as recessed. */}
       {floorYs.map((fy, idx) => (
-        <group key={`fl-${idx}`} position={[0, fy, 3.45]}>
+        <group key={`fl-${idx}`} position={[0, fy, 3.4]}>
           {/* Center wide panoramic glass bay */}
-          <mesh position={[0, 0, 0.16]}>
-            <boxGeometry args={[4.6, 0.64, 0.12]} />
+          <mesh position={[0, 0, 0.02]}>
+            <boxGeometry args={[4.6, 0.64, 0.04]} />
             <meshBasicMaterial color={dayGlow([0.38, 0.84, 1.48])} toneMapped={false} />
           </mesh>
           {/* Outer left & right angled glass bays */}
-          <mesh position={[-4.5, 0, 0.1]} rotation={[0, 0.14, 0]}>
-            <boxGeometry args={[1.65, 0.64, 0.12]} />
+          <mesh position={[-4.5, 0, 0.02]} rotation={[0, 0.14, 0]}>
+            <boxGeometry args={[1.65, 0.64, 0.04]} />
             <meshBasicMaterial color={dayGlow([0.32, 0.76, 1.38])} toneMapped={false} />
           </mesh>
-          <mesh position={[4.5, 0, 0.1]} rotation={[0, -0.14, 0]}>
-            <boxGeometry args={[1.65, 0.64, 0.12]} />
+          <mesh position={[4.5, 0, 0.02]} rotation={[0, -0.14, 0]}>
+            <boxGeometry args={[1.65, 0.64, 0.04]} />
             <meshBasicMaterial color={dayGlow([0.32, 0.76, 1.38])} toneMapped={false} />
+          </mesh>
+          {/* Vertical mullions in front of the glass */}
+          {[-5.3, -3.7, -2.3, -1.15, 0, 1.15, 2.3, 3.7, 5.3].map((mx) => (
+            <mesh key={`mul-${mx}`} position={[mx, 0, 0.1]} castShadow>
+              <boxGeometry args={[0.07, 0.68, 0.16]} />
+              <meshStandardMaterial color={slateTrim} roughness={0.5} metalness={0.3} />
+            </mesh>
+          ))}
+          {/* Window sill (casts a thin shadow line onto the pane below) */}
+          <mesh position={[0, -0.37, 0.12]} castShadow>
+            <boxGeometry args={[11.3, 0.07, 0.24]} />
+            <meshStandardMaterial color="#d9d5c8" roughness={0.75} />
           </mesh>
           {/* Horizontal steel spandrel band */}
-          <mesh position={[0, 0.42, 0.18]}>
-            <boxGeometry args={[11.3, 0.16, 0.18]} />
+          <mesh position={[0, 0.42, 0.11]} castShadow>
+            <boxGeometry args={[11.3, 0.16, 0.22]} />
             <meshStandardMaterial color={slateTrim} roughness={0.55} metalness={0.25} />
           </mesh>
         </group>
       ))}
+
+      {/* Projecting cornice + parapet capping the glass core */}
+      <mesh position={[0, 6.86, -0.5]} castShadow receiveShadow>
+        <boxGeometry args={[11.7, 0.22, 8.3]} />
+        <meshStandardMaterial color="#d9d5c8" roughness={0.72} />
+      </mesh>
+      <mesh position={[0, 6.72, 3.62]} castShadow>
+        <boxGeometry args={[11.5, 0.08, 0.12]} />
+        <meshStandardMaterial color={slateTrim} roughness={0.6} />
+      </mesh>
 
       {/* Upper stepped crown pavilion + spire */}
       <mesh position={[0, 7.15, -0.6]} castShadow receiveShadow>
