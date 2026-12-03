@@ -162,7 +162,7 @@ Spec: [context.md](./context.md)
     - lança erro para JSON malformado.
   - **Alterar** `src/state/mapStore.test.ts`: adicionar teste validando que `useMapStore.getState().load('/maps/battle-frontier/frontier.json')` detecta `version === 2` e usa `parseFrontierMap`, mantendo suporte a mapas Tiled da Spec 001.
 
-- [ ] **3.5 Implementar `parseFrontierMap` e evoluir `mapStore`**
+- [x] **3.5 Implementar `parseFrontierMap` e evoluir `mapStore`**
   - **Criar** `src/logic/frontierMap.ts`: exportar `FrontierMapJson`, `isFrontierMapJson(json)` e `parseFrontierMap(json)`.
   - **Alterar** `src/state/mapStore.ts`: em `load(url)`, usar `isFrontierMapJson(json) ? parseFrontierMap(json) : parseTiledMap(json)`.
   - **Como verificar:** `frontierMap.test.ts` e `mapStore.test.ts` passam.
