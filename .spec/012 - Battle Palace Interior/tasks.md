@@ -33,7 +33,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D Oriental & Pátio Zen (`feat/palace-3d-props`)
 
-- [ ] **3.1 Criar `src/world/interiors/BattlePalaceProps3D.tsx` e plugar em `InteriorScene.tsx`**
+- [x] **3.1 Criar `src/world/interiors/BattlePalaceProps3D.tsx` e plugar em `InteriorScene.tsx`**
   - Modelar pilares de madeira laqueada, lanternas quentes emissivas, balcões duplos do Lobby e iluminação crepuscular serena para os pátios `Corridor` e `BattleRoom`.
   - **Como verificar:** `npm run lint`, `npm run build` e conferência visual no Chrome nas 3 salas.
 
