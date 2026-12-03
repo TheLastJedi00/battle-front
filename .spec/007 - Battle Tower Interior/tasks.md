@@ -80,7 +80,7 @@ Spec: [context.md](./context.md)
       - saída do `BattleTowerLobby` de volta para `MAP_BATTLE_FRONTIER_OUTSIDE_EAST` → `{ pos: { x: 72, y: 15 }, facing: 'down' }` (1 tile abaixo da porta `(72, 14)` para não re-entrar imediatamente);
       - qualquer warp com coordenadas explícitas (`explicitX`, `explicitY`, `explicitFacing`) preserva os valores exatos.
 
-- [ ] **2.2 Implementar `src/logic/interiorMap.ts`, `src/state/worldStore.ts` e `src/ui/TransitionOverlay.tsx`**
+- [x] **2.2 Implementar `src/logic/interiorMap.ts`, `src/state/worldStore.ts` e `src/ui/TransitionOverlay.tsx`**
   - **Criar** `src/logic/interiorMap.ts`:
     - exportar `INTERIOR_MAP_URLS` (mapeando os 7 `MAP_BATTLE_FRONTIER_BATTLE_TOWER_*` para `/maps/interiors/<slug>.json`), `OUTSIDE_MAP_ID = 'MAP_BATTLE_FRONTIER_OUTSIDE'`, `isOutsideMapId(destMap)` (reconhecendo `MAP_BATTLE_FRONTIER_OUTSIDE_WEST` / `MAP_BATTLE_FRONTIER_OUTSIDE_EAST`), `isInteriorMapJson`, `parseInteriorMap`, `findWarpAt` e `resolveWarpSpawn`.
   - **Criar** `src/state/worldStore.ts`:

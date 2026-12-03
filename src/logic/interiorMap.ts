@@ -1,0 +1,172 @@
+import type { Direction, InteriorMapJson, MapData, TilePos, WarpPoint } from './types'
+
+export const OUTSIDE_MAP_ID = 'MAP_BATTLE_FRONTIER_OUTSIDE'
+
+export const INTERIOR_MAP_URLS: Record<string, string> = {
+  MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY: '/maps/interiors/battle-tower-lobby.json',
+  MAP_BATTLE_FRONTIER_BATTLE_TOWER_ELEVATOR: '/maps/interiors/battle-tower-elevator.json',
+  MAP_BATTLE_FRONTIER_BATTLE_TOWER_CORRIDOR: '/maps/interiors/battle-tower-corridor.json',
+  MAP_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM: '/maps/interiors/battle-tower-battle-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM:
+    '/maps/interiors/battle-tower-multi-partner-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR:
+    '/maps/interiors/battle-tower-multi-corridor.json',
+  MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM:
+    '/maps/interiors/battle-tower-multi-battle-room.json',
+}
+
+export function isOutsideMapId(mapId: string): boolean {
+  return (
+    mapId === OUTSIDE_MAP_ID ||
+    mapId === 'MAP_BATTLE_FRONTIER_OUTSIDE_WEST' ||
+    mapId === 'MAP_BATTLE_FRONTIER_OUTSIDE_EAST'
+  )
+}
+
+export function normalizeMapId(mapId: string): string {
+  return isOutsideMapId(mapId) ? OUTSIDE_MAP_ID : mapId
+}
+
+export function isInteriorMapJson(json: unknown): json is InteriorMapJson {
+  return (
+    typeof json === 'object' &&
+    json !== null &&
+    'version' in json &&
+    (json as { version: unknown }).version === 1 &&
+    'kind' in json &&
+    (json as { kind: unknown }).kind === 'interior'
+  )
+}
+
+export function parseInteriorMap(json: InteriorMapJson): MapData {
+  const total = json.width * json.height
+  if (
+    json.ground.length !== total ||
+    json.overhead.length !== total ||
+    json.blocked.length !== total ||
+    json.elevation.length !== total ||
+    json.behaviors.length !== total
+  ) {
+    throw new Error(
+      `Invalid interior map array lengths for ${json.id}: expected ${total} (${json.width}x${json.height})`,
+    )
+  }
+
+  return {
+    id: json.id,
+    name: json.name,
+    kind: 'interior',
+    musicTrack: json.musicTrack,
+    width: json.width,
+    height: json.height,
+    tileSize: json.tileSize,
+    ground: [...json.ground],
+    overhead: [...json.overhead],
+    blocked: [...json.blocked],
+    elevation: [...json.elevation],
+    behaviors: [...json.behaviors],
+    behaviorConstants: json.behaviorConstants ? { ...json.behaviorConstants } : undefined,
+    objects: [],
+    warps: json.warps.map((w) => ({ ...w })),
+    npcs: json.npcs.map((n) => ({ ...n })),
+    signs: json.signs.map((s) => ({ ...s })),
+    coordEvents: json.coordEvents.map((c) => ({ ...c })),
+    dialogues: {
+      texts: Object.fromEntries(
+        Object.entries(json.dialogues.texts).map(([k, pages]) => [
+          k,
+          pages.map((lines) => [...lines]),
+        ]),
+      ),
+      scripts: Object.fromEntries(
+        Object.entries(json.dialogues.scripts).map(([k, meta]) => [
+          k,
+          { facePlayer: meta.facePlayer, textLabels: [...meta.textLabels] },
+        ]),
+      ),
+    },
+    atlas: {
+      ...json.atlas,
+      animations: json.atlas.animations.map((a) => ({
+        ...a,
+        frames: a.frames.map((f) => ({ ...f })),
+      })),
+    },
+    spawn: { ...json.spawn },
+    spawnElevation:
+      json.spawnElevation ?? json.elevation[json.spawn.y * json.width + json.spawn.x] ?? 3,
+  }
+}
+
+export function findWarpAt(map: MapData, pos: TilePos): WarpPoint | null {
+  for (const w of map.warps ?? []) {
+    if (w.x === pos.x && w.y === pos.y) return w
+  }
+  return null
+}
+
+export type ResolvedWarpSpawn = {
+  pos: TilePos
+  facing: Direction
+  elevation?: number
+}
+
+export function resolveWarpSpawn(
+  destMapId: string,
+  destMap: MapData,
+  destWarpId: number | undefined,
+  fromMapId: string,
+  explicit?: { x?: number; y?: number; facing?: Direction },
+): ResolvedWarpSpawn {
+  const elevAt = (pos: TilePos): number | undefined => {
+    if (!destMap.elevation) return destMap.spawnElevation
+    if (pos.x < 0 || pos.x >= destMap.width || pos.y < 0 || pos.y >= destMap.height) {
+      return destMap.spawnElevation
+    }
+    return destMap.elevation[pos.y * destMap.width + pos.x]
+  }
+
+  if (explicit?.x !== undefined && explicit?.y !== undefined) {
+    const pos = { x: explicit.x, y: explicit.y }
+    return {
+      pos,
+      facing: explicit.facing ?? 'up',
+      elevation: elevAt(pos),
+    }
+  }
+
+  if (isOutsideMapId(destMapId)) {
+    // Find the exterior door warp that points back to `fromMapId` and spawn 1 tile south
+    const matchingDoor = (destMap.warps ?? []).find((w) => w.destMap === fromMapId)
+    if (matchingDoor) {
+      const south: TilePos = { x: matchingDoor.x, y: matchingDoor.y + 1 }
+      const pos =
+        south.y < destMap.height && !destMap.blocked[south.y * destMap.width + south.x]
+          ? south
+          : { x: matchingDoor.x, y: matchingDoor.y }
+      return {
+        pos,
+        facing: explicit?.facing ?? 'down',
+        elevation: elevAt(pos),
+      }
+    }
+    return {
+      pos: { ...destMap.spawn },
+      facing: explicit?.facing ?? 'down',
+      elevation: elevAt(destMap.spawn),
+    }
+  }
+
+  // Interior destination: use destWarpId if valid, otherwise default spawn
+  const warps = destMap.warps ?? []
+  const targetWarp =
+    destWarpId !== undefined && destWarpId >= 0 && destWarpId < warps.length
+      ? warps[destWarpId]
+      : null
+  const pos = targetWarp ? { x: targetWarp.x, y: targetWarp.y } : { ...destMap.spawn }
+  return {
+    pos,
+    facing: explicit?.facing ?? 'up',
+    elevation: elevAt(pos),
+  }
+}
