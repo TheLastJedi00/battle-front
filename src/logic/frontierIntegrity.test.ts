@@ -582,5 +582,17 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(lounge1.height).toBe(10)
     expect(lounge1.npcs).toHaveLength(3)
     expect(lounge1.musicTrack).toBe('mus_b_tower_rs')
+
+    // Lounge 5 (Nature Girl) — 13x8, 4 NPCs, mus_b_tower_rs
+    const lounge5 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE5.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(lounge5.width).toBe(13)
+    expect(lounge5.height).toBe(8)
+    expect(lounge5.npcs).toHaveLength(4)
+    expect(lounge5.musicTrack).toBe('mus_b_tower_rs')
   })
 })
