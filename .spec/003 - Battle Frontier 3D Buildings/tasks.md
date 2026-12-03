@@ -486,7 +486,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(42, 30)`, qualquer fã de Pokémon Emerald precisa reconhecer **em meio segundo** a cabeça gigante da Seviper: silhueta ameaçadora de serpente, presas amarelas enquadrando a boca-entrada em `(42, 27)` e olhos vermelhos acesos com Bloom.
 
-- [ ] **10.1 Implementar componente 3D `BattlePike3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **10.1 Implementar componente 3D `BattlePike3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/BattlePike3D.tsx`:
     - esculpir em geometria low-poly 3D (`ExtrudeGeometry` / prismas facetados simétricos) o corpo traseiro escamado, crânio angular da Seviper, sobrancelhas em V, marcas roxo-carmesim em relevo, cavidade da boca com recorte original da porta em `(42, 27)`, duas presas amarelas gigantes descendo para `(41, 28)`/`(43, 28)` e olhos vermelhos emissivos com pupila vertical.
   - **Alterar** `src/world/buildings/registry.ts`:
