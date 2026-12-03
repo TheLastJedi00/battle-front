@@ -162,13 +162,23 @@ export function RankingHall3D({ building, normalStrength }: BuildingModelProps) 
  * Exchange Service Corner — Battle Points Prize Exchange Pavilion at (66, 28):
  * Faithful to Pokemon Emerald's twin sky-blue display bay windows framed in crimson,
  * red shop door with sky-blue transom window, crimson curved roof skirt,
- * peach roof deck with 4 crimson studs, and central triple-ring Frontier emblem.
+ * slate-blue tiled hipped roof with a gold coin sign, and striped market awnings.
  */
 export function ExchangeCorner3D({ building, normalStrength }: BuildingModelProps) {
   const { palette, textures } = building
 
   const wallTex = useMemo(() => getBuildingSurfaceTextures('plaster', palette, false, 3, 1.2), [palette])
-  const roofTex = useMemo(() => getBuildingSurfaceTextures('plaster', palette, true, 3, 1.5), [palette])
+  const roofTex = useMemo(
+    () =>
+      getBuildingSurfaceTextures(
+        'shingles',
+        { ...palette, roof: '#4f7fae', roofLight: '#79a5d1', roofDark: '#2f5580' },
+        true,
+        1,
+        1,
+      ),
+    [palette],
+  )
   const doorTex = useMemo(
     () => (textures.doorUrl ? loadBuildingCutoutTexture(textures.doorUrl) : null),
     [textures.doorUrl],
@@ -185,10 +195,12 @@ export function ExchangeCorner3D({ building, normalStrength }: BuildingModelProp
     () => createHippedRoofGeometry(bodyW + 0.22, bodyD + 0.22, bodyW - 0.16, bodyD - 0.24, 0.52),
     [],
   )
-  const deckGeo = useMemo(() => createChamferedBoxGeometry(bodyW - 0.12, 0.52, bodyD - 0.32, 0.45), [])
+  const roofGeo = useMemo(
+    () => createHippedRoofGeometry(bodyW + 0.1, bodyD - 0.05, bodyW - bodyD, 0.12, 1.05),
+    [],
+  )
 
   const crimson = '#c84242'
-  const peach = '#f5b878'
   const peachSide = '#de8d5b'
   const whiteWall = '#eff2f7'
 
@@ -260,35 +272,40 @@ export function ExchangeCorner3D({ building, normalStrength }: BuildingModelProp
         )}
       </group>
 
-      {/* Crimson curved skirt + peach roof deck + 4 studs + Frontier emblem */}
+      {/* Crimson eave skirt + slate-blue tiled hipped shop roof with a short ridge
+          (distinct from the reception gate's flat peach deck and emblem) */}
       <mesh geometry={skirtGeo} position={[0, wallH + 0.14, 0]} castShadow receiveShadow>
         <meshStandardMaterial color={crimson} roughness={0.66} />
       </mesh>
-      <mesh geometry={deckGeo} position={[0, wallH + 0.64, 0]} castShadow receiveShadow>
+      <mesh geometry={roofGeo} position={[0, wallH + 0.6, 0]} castShadow receiveShadow>
         <meshStandardMaterial
           map={roofTex.map}
           normalMap={roofTex.normalMap}
           normalScale={nScale}
-          color={peach}
-          roughness={0.74}
+          roughness={0.7}
         />
       </mesh>
-      <mesh position={[0, wallH + 1.18, -0.04]} castShadow>
-        <boxGeometry args={[1.75, 0.14, bodyD - 0.2]} />
-        <meshStandardMaterial color={peachSide} roughness={0.7} />
+      {/* Gold coin sign on the ridge — "prize exchange" */}
+      <mesh position={[0, wallH + 1.5, 0]} castShadow>
+        <boxGeometry args={[0.08, 0.4, 0.08]} />
+        <meshStandardMaterial color="#525a6e" roughness={0.6} />
       </mesh>
-      {[
-        [-2.5, -1.05],
-        [2.5, -1.05],
-        [-2.5, 0.9],
-        [2.5, 0.9],
-      ].map(([sx, sz], i) => (
-        <mesh key={`ec-s-${i}`} position={[sx, wallH + 1.19, sz]} castShadow>
-          <cylinderGeometry args={[0.14, 0.16, 0.1, 8]} />
-          <meshStandardMaterial color={crimson} roughness={0.6} />
-        </mesh>
+      <mesh position={[0, wallH + 1.85, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.34, 0.34, 0.08, 16]} />
+        <meshStandardMaterial color="#e5be54" metalness={0.5} roughness={0.35} />
+      </mesh>
+
+      {/* Striped market awnings over the two prize display bays */}
+      {[-1.92, 1.92].map((bx) => (
+        <group key={`ec-aw-${bx}`} position={[bx, 1.62, frontZ + 0.42]} rotation={[0.55, 0, 0]}>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <mesh key={i} position={[-0.95 + i * 0.38, 0, 0]} castShadow>
+              <boxGeometry args={[0.38, 0.04, 0.62]} />
+              <meshStandardMaterial color={i % 2 ? '#f4efe6' : crimson} roughness={0.8} />
+            </mesh>
+          ))}
+        </group>
       ))}
-      <FrontierTripleRingEmblem y={wallH + 1.28} z={0.42} />
     </group>
   )
 }

@@ -1,11 +1,16 @@
 import { useMemo } from 'react'
-import { createChamferedBoxGeometry, createHippedRoofGeometry } from './buildingGeometries'
+import {
+  createChamferedBoxGeometry,
+  createGableRoofGeometry,
+  createHippedRoofGeometry,
+} from './buildingGeometries'
 import {
   getBuildingSurfaceTextures,
   loadBuildingCutoutTexture,
   normalScaleVec,
 } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
+import { pickRoofTint } from './buildingVariation'
 import { dayGlow } from './glow'
 
 /**
@@ -120,23 +125,26 @@ export function ScottsHouse3D({ building, normalStrength }: BuildingModelProps) 
  * - compact Frontier cottages (Lounges 1, 3, 4, 6, 7, 8): rounded white pavilion with sky-blue bay door/windows.
  */
 export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps) {
-  const { palette, textures, w, h, x, doorX, variant } = building
+  const { id, palette, textures, w, h, x, doorX, variant } = building
   const doorOffsetX = doorX + 0.5 - (x + w / 2)
+  const isWide = w >= 6
 
   const wallTex = useMemo(
     () => getBuildingSurfaceTextures('plaster', palette, false, Math.max(2, w / 2), 1.2),
     [palette, w],
   )
+  // Tiled roof tinted per lounge so neighbouring cottages don't read as copies.
+  // Hipped quads carry UVs in half-units; the extruded gable uses world units.
   const roofTex = useMemo(
     () =>
       getBuildingSurfaceTextures(
-        'plaster',
-        { ...palette, roof: '#f5b878', roofLight: '#ffd29e', roofDark: '#d4874e' },
+        'shingles',
+        { ...palette, ...pickRoofTint(id) },
         true,
-        Math.max(2, w / 2),
-        1.5,
+        isWide ? 0.55 : 1,
+        isWide ? 0.55 : 1,
       ),
-    [palette, w],
+    [palette, id, isWide],
   )
   const doorTex = useMemo(
     () => (textures.doorUrl ? loadBuildingCutoutTexture(textures.doorUrl) : null),
@@ -154,9 +162,12 @@ export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps
     () => createHippedRoofGeometry(bodyW + 0.2, bodyD + 0.2, bodyW - 0.14, bodyD - 0.24, 0.48),
     [bodyW, bodyD],
   )
-  const deckGeo = useMemo(
-    () => createChamferedBoxGeometry(bodyW - 0.12, 0.46, bodyD - 0.3, 0.38),
-    [bodyW, bodyD],
+  const roofGeo = useMemo(
+    () =>
+      isWide
+        ? createGableRoofGeometry(bodyW + 0.1, bodyD - 0.05, 1.05)
+        : createHippedRoofGeometry(bodyW + 0.1, bodyD - 0.05, Math.max(0.2, bodyW - bodyD), 0.12, 1.0),
+    [bodyW, bodyD, isWide],
   )
 
   const crimson = '#c84242'
@@ -194,10 +205,6 @@ export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps
       </group>
     )
   }
-
-  const isWide = w >= 6
-  const studX = Math.max(0.75, bodyW * 0.35)
-  const studZ = Math.max(0.65, bodyD * 0.28)
 
   return (
     <group>
@@ -271,30 +278,18 @@ export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps
           </group>
         ))}
 
-      {/* Crimson curved roof skirt + peach upper roof deck + 4 crimson studs */}
+      {/* Crimson eave skirt + tinted tiled roof (gable on wide lounges, hipped ridge on compact) */}
       <mesh geometry={skirtGeo} position={[0, wallH + 0.14, 0]} castShadow receiveShadow>
         <meshStandardMaterial color={crimson} roughness={0.66} />
       </mesh>
-      <mesh geometry={deckGeo} position={[0, wallH + 0.6, 0]} castShadow receiveShadow>
+      <mesh geometry={roofGeo} position={[0, wallH + 0.6, 0]} castShadow receiveShadow>
         <meshStandardMaterial
           map={roofTex.map}
           normalMap={roofTex.normalMap}
           normalScale={nScale}
-          color={peach}
-          roughness={0.74}
+          roughness={0.72}
         />
       </mesh>
-      {[
-        [-studX, -studZ],
-        [studX, -studZ],
-        [-studX, studZ],
-        [studX, studZ],
-      ].map(([sx, sz], idx) => (
-        <mesh key={`ls-${idx}`} position={[sx, wallH + 1.09, sz]} castShadow>
-          <cylinderGeometry args={[0.13, 0.15, 0.09, 8]} />
-          <meshStandardMaterial color={crimson} roughness={0.6} />
-        </mesh>
-      ))}
     </group>
   )
 }
