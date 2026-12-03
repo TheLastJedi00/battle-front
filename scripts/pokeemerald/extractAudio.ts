@@ -33,6 +33,7 @@ export const FRONTIER_MUSIC_TRACKS: MusicTrackMeta[] = [
   { id: 'mus_b_pyramid', title: 'Battle Pyramid' },
   { id: 'mus_b_pyramid_top', title: 'Battle Pyramid Top' },
   { id: 'mus_b_tower_rs', title: 'Battle Frontier Lounge' },
+  { id: 'mus_lilycove_museum', title: 'Ranking Hall' },
 ]
 
 export const FRONTIER_SFX_ENTRIES: Record<string, string> = {

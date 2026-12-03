@@ -907,6 +907,16 @@ export function extractAllExchangeCornerInteriors(
   )
 }
 
+export const RANKING_HALL_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_RANKING_HALL',
+    mapFolder: 'BattleFrontier_RankingHall',
+    slug: 'ranking-hall',
+    defaultSpawn: { x: 26, y: 14 },
+    musicTrack: 'mus_lilycove_museum',
+  },
+]
+
 export function extractAllReceptionGateInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -916,6 +926,21 @@ export function extractAllReceptionGateInteriors(
   return extractInteriors(
     repoDir,
     RECEPTION_GATE_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllRankingHallInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    RANKING_HALL_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,

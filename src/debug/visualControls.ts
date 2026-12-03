@@ -72,6 +72,7 @@ export function useVisualControls() {
           'Battle Pyramid': 'mus_b_pyramid' as MusicTrackId,
           'Battle Pyramid Top': 'mus_b_pyramid_top' as MusicTrackId,
           'Battle Frontier Lounge': 'mus_b_tower_rs' as MusicTrackId,
+          'Ranking Hall': 'mus_lilycove_museum' as MusicTrackId,
         },
       },
     }),
