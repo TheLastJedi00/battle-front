@@ -18,7 +18,7 @@ Spec: [context.md](./context.md)
 - [x] **1.2 Testes TDD e implementação de `src/logic/lounge6Scripts.ts`**
   - Testar proposta de troca `Skitty ↔ Meowth` (sem `{STR_VAR_*}` pendentes), recusa (`NO` → `WellThatsFineToo`), aceite (`YES` → `setFlag('FLAG_BATTLE_FRONTIER_TRADE_DONE')` + cry `meowth-cry` + `PromiseIllBeGoodToIt`) e conversa pós-troca (`SkittySoMuchCuterThanImagined`).
 
-- [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge6.spec.ts` e atualizar docs**
+- [x] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge6.spec.ts` e atualizar docs**
   - Testar no Chrome entrada/saída `(61,8)` ↔ `(61,9)`, recusa + conclusão da troca e diálogo pós-troca; consolidar em `release/026-lounge6-trade`.
   - **Como verificar:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e` passam 100%.
 

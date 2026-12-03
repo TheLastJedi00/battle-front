@@ -270,7 +270,7 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       expect(manifest.sfx[sfxId]?.events.length, `missing sfx ${sfxId}`).toBeGreaterThan(0)
     }
 
-    for (const cryId of ['zigzagoon-cry', 'sudowoodo-cry', 'skitty-cry']) {
+    for (const cryId of ['zigzagoon-cry', 'sudowoodo-cry', 'skitty-cry', 'meowth-cry']) {
       const cry = manifest.cries[cryId]
       expect(cry, `missing cry ${cryId}`).toBeDefined()
       const diskPath = resolve('public', cry.url.replace(/^\//, ''))
@@ -594,5 +594,17 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(lounge5.height).toBe(8)
     expect(lounge5.npcs).toHaveLength(4)
     expect(lounge5.musicTrack).toBe('mus_b_tower_rs')
+
+    // Lounge 6 (Skitty <-> Meowth Trade) — 9x10, 1 NPC, mus_b_tower_rs
+    const lounge6 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE6.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(lounge6.width).toBe(9)
+    expect(lounge6.height).toBe(10)
+    expect(lounge6.npcs).toHaveLength(1)
+    expect(lounge6.musicTrack).toBe('mus_b_tower_rs')
   })
 })
