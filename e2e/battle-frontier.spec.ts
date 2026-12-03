@@ -15,7 +15,11 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
       consoleErrors.push(err.message)
     })
     page.on('response', (res) => {
-      if (res.status() >= 400 && res.url().includes('/sprites/pokeemerald/buildings/')) {
+      if (
+        res.status() >= 400 &&
+        (res.url().includes('/sprites/pokeemerald/buildings/') ||
+          res.url().includes('/sprites/pokeemerald/props/'))
+      ) {
         failedAssets.push(`${res.status()} ${res.url()}`)
       }
     })
@@ -43,6 +47,10 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
         terrainHeights: m.terrainHeights?.length ?? 0,
         animations: m.atlas?.animations.length ?? 0,
         buildings: m.buildings?.length ?? 0,
+        props: m.props?.length ?? 0,
+        entranceArches: m.props?.filter((p) => p.kind === 'entrance-arch').length ?? 0,
+        arenaArches: m.props?.filter((p) => p.kind === 'arena-arch').length ?? 0,
+        flags: m.props?.filter((p) => p.kind === 'flag').length ?? 0,
       }
     })
     expect(meta.width).toBeGreaterThan(80)
@@ -53,6 +61,10 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     expect(meta.terrainHeights).toBe(meta.width * meta.height)
     expect(meta.animations).toBeGreaterThan(0)
     expect(meta.buildings).toBe(24)
+    expect(meta.props).toBeGreaterThan(400)
+    expect(meta.entranceArches).toBe(3)
+    expect(meta.arenaArches).toBe(1)
+    expect(meta.flags).toBeGreaterThan(15)
 
     // 1. Test West -> East stitched seam crossing
     const seamY = await page.evaluate(() => {
@@ -172,7 +184,36 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     expect(againstBuildingWall.pos).toEqual({ x: 60, y: 52 })
     expect(againstBuildingWall.facing).toBe('up')
 
-    // 5. Battle worker regression check
+    // 5. Walk physically UNDERNEATH the north entrance arch & Battle Arena gate arch + verify pillar collision
+    await page.evaluate(() => window.__game!.teleport(26, 60))
+    await page.keyboard.down('ArrowUp')
+    await page.waitForTimeout(380)
+    await page.keyboard.up('ArrowUp')
+    await page.waitForFunction(() => !window.__game!.player().moving)
+    const underNorthArch = await page.evaluate(() => window.__game!.player().grid.pos)
+    expect(underNorthArch.x).toBe(26)
+    expect(underNorthArch.y).toBeLessThan(60)
+
+    // Pillar at (24, 60) must stay blocked when walking left from (25, 60)
+    await page.evaluate(() => window.__game!.teleport(25, 60))
+    await page.keyboard.down('ArrowLeft')
+    await page.waitForTimeout(220)
+    await page.keyboard.up('ArrowLeft')
+    await page.waitForFunction(() => !window.__game!.player().moving)
+    const againstPillar = await page.evaluate(() => window.__game!.player().grid.pos)
+    expect(againstPillar).toEqual({ x: 25, y: 60 })
+
+    // Walk underneath Battle Arena dojo gate arch from (95, 39) northward
+    await page.evaluate(() => window.__game!.teleport(95, 39))
+    await page.keyboard.down('ArrowUp')
+    await page.waitForTimeout(420)
+    await page.keyboard.up('ArrowUp')
+    await page.waitForFunction(() => !window.__game!.player().moving)
+    const underArenaArch = await page.evaluate(() => window.__game!.player().grid.pos)
+    expect(underArenaArch.x).toBe(95)
+    expect(underArenaArch.y).toBeLessThanOrEqual(37)
+
+    // 6. Battle worker regression check
     const pkmnEvents = await page.evaluate(() => window.__game!.battleSmoke('pkmn'))
     expect(pkmnEvents[0]).toBe('start')
     expect(pkmnEvents[pkmnEvents.length - 1]).toBe('end')

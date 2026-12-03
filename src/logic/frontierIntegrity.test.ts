@@ -12,6 +12,7 @@ type RawFrontierJson = {
   height: number
   spawn: { x: number; y: number }
   spawnElevation: number
+  overhead: number[]
   blocked: boolean[]
   elevation: number[]
   behaviors: number[]
@@ -29,6 +30,15 @@ type RawFrontierJson = {
     baseY: number
     palette: { roof: string; wall: string; dark: string }
     textures: { facadeUrl?: string; doorUrl?: string; signUrl?: string }
+  }[]
+  props?: {
+    id: string
+    kind: string
+    x: number
+    y: number
+    w: number
+    h: number
+    baseY: number
   }[]
   atlas: {
     animations: { atlasIndex: number; frames: { x: number; y: number }[] }[]
@@ -135,5 +145,45 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       expect(existsSync(facadeDisk), `missing ${facadeDisk}`).toBe(true)
       expect(existsSync(doorDisk), `missing ${doorDisk}`).toBe(true)
     }
+  })
+
+  it('exporta props 3D completos, texturas de bandeira/placa e corredores livres sob os arcos', () => {
+    const props = data.props ?? []
+    expect(props.length).toBeGreaterThan(400)
+
+    const byKind = props.reduce<Record<string, number>>((acc, p) => {
+      acc[p.kind] = (acc[p.kind] ?? 0) + 1
+      return acc
+    }, {})
+
+    expect(byKind['entrance-arch']).toBe(3)
+    expect(byKind['arena-arch']).toBe(1)
+    expect(byKind['palm-tree']).toBeGreaterThan(50)
+    expect(byKind['round-tree']).toBeGreaterThan(5)
+    expect(byKind['hedge']).toBeGreaterThan(50)
+    expect(byKind['round-bush']).toBeGreaterThan(20)
+    expect(byKind['potted-shrub']).toBeGreaterThan(4)
+    expect(byKind['small-rock']).toBeGreaterThan(5)
+    expect(byKind['rock-mound']).toBeGreaterThanOrEqual(4)
+    expect(byKind['flower-patch']).toBeGreaterThan(100)
+    expect(byKind['flower-planter']).toBeGreaterThanOrEqual(4)
+    expect(byKind['flag']).toBeGreaterThan(15)
+    expect(byKind['signpost']).toBeGreaterThan(4)
+    expect(byKind['bench']).toBeGreaterThan(4)
+
+    // Pass-under corridors under the 3 entrance arches (x=26, y=48..60) & Battle Arena arch (x=95, y=36..38)
+    for (let y = 48; y <= 60; y++) {
+      const i = y * data.width + 26
+      expect(data.blocked[i], `entrance arch corridor (26,${y}) must stay walkable`).toBe(false)
+      expect(data.overhead[i], `entrance arch corridor (26,${y}) must clear old 2D overhead`).toBe(0)
+    }
+    for (let y = 36; y <= 38; y++) {
+      const i = y * data.width + 95
+      expect(data.blocked[i], `Battle Arena arch corridor (95,${y}) must stay walkable`).toBe(false)
+      expect(data.overhead[i], `Battle Arena arch corridor (95,${y}) must clear old 2D overhead`).toBe(0)
+    }
+
+    expect(existsSync(resolve('public/sprites/pokeemerald/props/frontier-flag.png'))).toBe(true)
+    expect(existsSync(resolve('public/sprites/pokeemerald/props/frontier-sign.png'))).toBe(true)
   })
 })

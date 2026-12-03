@@ -315,14 +315,14 @@ Spec: [context.md](./context.md)
 
 ## Fase 9 — Testes de integridade, E2E no Chrome e documentação (`feat/prop-e2e-docs`)
 
-- [ ] **9.1 Estender testes de integridade do mapa importado com os props 3D**
+- [x] **9.1 Estender testes de integridade do mapa importado com os props 3D**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`:
     - validar que `frontier.json` contém `props` populado com todas as categorias (`palm-tree`, `round-tree`, `hedge`, `potted-shrub`, `small-rock`, `rock-mound`, `flower-patch`, `flower-planter`, `flag`, `entrance-arch` = 3, `arena-arch` = 1, `signpost`, `bench`);
     - validar que os corredores sob os 3 arcos da entrada norte (`x=25..27, y=48..60`) e sob o arco da Battle Arena (`x=93..97, y=36..38`) permanecem caminháveis (`blocked === false`) e com `overhead === 0` (sem sprite 2D sobrando);
     - validar que `public/sprites/pokeemerald/props/frontier-flag.png` e `frontier-sign.png` existem no disco.
   - **Como verificar:** `npm test` passa 100%.
 
-- [ ] **9.2 Estender suíte E2E Playwright validando props 3D e passagem sob os arcos no Chrome**
+- [x] **9.2 Estender suíte E2E Playwright validando props 3D e passagem sob os arcos no Chrome**
   - **Alterar** `e2e/battle-frontier.spec.ts`:
     - validar que `map.props` está carregado com arcos (`entrance-arch` e `arena-arch`), bandeiras, árvores, pedras, canteiros e placas, sem `404` em `/sprites/pokeemerald/props/` e sem erros de console;
     - testar caminhada real **por baixo de um dos 3 arcos da entrada norte** (ex.: teleportar para `(26, 60)` e andar com `ArrowUp` atravessando sob o arco em `y=56..59`) confirmando que o jogador avança sem bloqueio;
@@ -330,7 +330,7 @@ Spec: [context.md](./context.md)
     - confirmar que a colisão contra uma árvore/palmeira ou pilar de arco continua bloqueada (`blocked` preservado) e que `battleSmoke('pkmn')` segue verde.
   - **Como verificar:** `npm run e2e` passa 100%.
 
-- [ ] **9.3 Atualizar documentação do projeto (`CLAUDE.md` e `AGENTS.md`)**
+- [x] **9.3 Atualizar documentação do projeto (`CLAUDE.md` e `AGENTS.md`)**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`:
     - documentar `src/logic/propCatalog.ts`, `scripts/pokeemerald/extractProps.ts` e `src/world/props/` (props 3D instanciados, bandeiras/folhagem animadas por shader de vento, 3 arcos da entrada + arco da Battle Arena passáveis por cima do personagem, placas e bancos).
   - **Como verificar:** `npm run lint`, `npm test` e `npm run build` passam 100%.
@@ -360,4 +360,6 @@ Spec: [context.md](./context.md)
 
 | Data | Fase / Task | Alteração | Motivo |
 |---|---|---|---|
-| — | — | Nenhuma alteração registrada ainda. | — |
+| 2026-12-03 | Fase 1 / 1.5 | Exportado `sharedWindUniforms` em nível de módulo em `src/world/props/propMaterials.ts` (padrão igual ao `playerVisual.ts`). | Compatibilidade estrita com `react-hooks/immutability` do React 19 sem alocar novos uniforms por render. |
+| 2026-12-03 | Fase 2 / 2.1 | Criado utilitário `src/world/props/propGeometries.ts` (`mergePropGeometries`). | Mesclar sub-partes low-poly (troncos, frondes de palmeira, copas em 3 camadas, arbustos, pedras, mastros, placas e bancos) em geometrias únicas para `InstancedMesh`. |
+| 2026-12-03 | Fases 4 e 6 | Aprimorado `findCleanFloorIndex` em `scripts/pokeemerald/extractProps.ts` com votação majoritária de vizinhos e correção de `TERRAIN_KIND_ID.plaza === 2`. | Garantir que bandeiras, palmeiras e arcos sobre a praça branca recebam exatamente o piso branco da praça (sem manchas de grama). |
