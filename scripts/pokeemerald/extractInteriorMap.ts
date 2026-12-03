@@ -881,6 +881,17 @@ export function extractAllBattleArenaInteriors(
   )
 }
 
+export const RECEPTION_GATE_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_RECEPTION_GATE',
+    mapFolder: 'BattleFrontier_ReceptionGate',
+    slug: 'reception-gate',
+    defaultSpawn: { x: 4, y: 13 },
+    musicTrack: 'mus_b_tower_rs',
+    extraGraphics: ['OBJ_EVENT_GFX_SCOTT'],
+  },
+]
+
 export function extractAllExchangeCornerInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -890,6 +901,21 @@ export function extractAllExchangeCornerInteriors(
   return extractInteriors(
     repoDir,
     EXCHANGE_CORNER_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllReceptionGateInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    RECEPTION_GATE_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,

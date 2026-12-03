@@ -36,6 +36,7 @@ import {
   extractAllBattlePyramidInteriors,
   extractAllBattleTowerInteriors,
   extractAllExchangeCornerInteriors,
+  extractAllReceptionGateInteriors,
 } from './pokeemerald/extractInteriorMap'
 import { extractAllFrontierProps } from './pokeemerald/extractProps'
 import { extractBattleFrontierScripts } from './pokeemerald/extractScripts'
@@ -451,6 +452,11 @@ function main() {
     resolve('public/maps/interiors'),
     outSpritesDir,
   )
+  const gateInteriors = extractAllReceptionGateInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
   const totalInteriors =
     towerInteriors.length +
     domeInteriors.length +
@@ -459,7 +465,8 @@ function main() {
     factoryInteriors.length +
     palaceInteriors.length +
     arenaInteriors.length +
-    exchangeInteriors.length
+    exchangeInteriors.length +
+    gateInteriors.length
 
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1
