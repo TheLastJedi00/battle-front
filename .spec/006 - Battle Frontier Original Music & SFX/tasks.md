@@ -117,7 +117,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Integração no Gameplay, SFX Originais & Cries (`feat/audio-gameplay-hooks`)
 
-- [ ] **4.1 Expandir `GbaSfxId`, tocar `sudowoodo-cry` no ataque do Sudowoodo e migrar `src/audio/gbaSfx.ts`**
+- [x] **4.1 Expandir `GbaSfxId`, tocar `sudowoodo-cry` no ataque do Sudowoodo e migrar `src/audio/gbaSfx.ts`**
   - **Alterar** `src/logic/npcScripts.ts`:
     - expandir `GbaSfxId` com `'wall-hit' | 'ledge' | 'sudowoodo-cry'`;
     - no ramo `Yes` do script `BattleFrontier_OutsideEast_EventScript_Sudowoodo`, adicionar `{ type: 'sfx', sound: 'sudowoodo-cry' }` logo após a mensagem `gText_Sudowoodo_Attacked` (como no `scripts.inc` original linha 125).
@@ -127,7 +127,7 @@ Spec: [context.md](./context.md)
     - manter as assinaturas `playGbaSfx`, `setGbaSfxEnabled`, `isGbaSfxEnabled` delegando ao `audioEngine` / `audioStore` (usando os `.mid` originais e cries `.wav` reais do `pokeemerald-expansion` quando carregados, com fallback silencioso seguro se ainda não desbloqueado).
   - **Como verificar:** `npx vitest run src/logic/npcScripts.test.ts` e `npm test` passam.
 
-- [ ] **4.2 Conectar `ledge`, `wall-hit` (com cooldown), desbloqueio no 1º gesto e sincronização com `interactionStore`**
+- [x] **4.2 Conectar `ledge`, `wall-hit` (com cooldown), desbloqueio no 1º gesto e sincronização com `interactionStore`**
   - **Alterar** `src/state/interactionStore.ts`:
     - delegar `soundEnabled` / `toggleSound()` / `setSoundEnabled()` ao `useAudioStore` (mantendo compatibilidade total com callers existentes).
   - **Alterar** `src/player/Player.tsx`:

@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useVisualControls } from '../debug/visualControls'
+import { playGbaSfx } from '../audio/gbaSfx'
 import { tileToWorld } from '../logic/coords'
 import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
@@ -31,6 +32,7 @@ export function Player({ map }: PlayerProps) {
   const spriteGroupRef = useRef<THREE.Group | null>(null)
   const jumpShadowRef = useRef<THREE.Mesh | null>(null)
   const stepStartRef = useRef(0)
+  const lastWallHitRef = useRef(0)
   const lastDirRef = useRef<Direction | null>(null)
   const textureRef = useRef<THREE.Texture | null>(null)
   const [subscribeKeys, getKeys] = useKeyboardControls<ControlAction>()
@@ -166,6 +168,12 @@ export function Player({ map }: PlayerProps) {
       if (dir) {
         if (store.step(map, dir)) {
           stepStartRef.current = nowMs
+          if (usePlayerStore.getState().moveKind === 'jump') {
+            playGbaSfx('ledge')
+          }
+        } else if (nowMs - lastWallHitRef.current >= 240) {
+          lastWallHitRef.current = nowMs
+          playGbaSfx('wall-hit')
         }
       }
     }
@@ -200,8 +208,16 @@ export function Player({ map }: PlayerProps) {
         isJumping = false
         if (!useInteractionStore.getState().active) {
           const nextDir = pickPressedDirection()
-          if (nextDir && usePlayerStore.getState().step(map, nextDir)) {
-            stepStartRef.current = nowMs
+          if (nextDir) {
+            if (usePlayerStore.getState().step(map, nextDir)) {
+              stepStartRef.current = nowMs
+              if (usePlayerStore.getState().moveKind === 'jump') {
+                playGbaSfx('ledge')
+              }
+            } else if (nowMs - lastWallHitRef.current >= 240) {
+              lastWallHitRef.current = nowMs
+              playGbaSfx('wall-hit')
+            }
           }
         }
       }

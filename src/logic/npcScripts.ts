@@ -6,9 +6,12 @@ export type GbaSfxId =
   | 'blip'
   | 'select'
   | 'cancel'
+  | 'wall-hit'
+  | 'ledge'
   | 'sudowoodo-shake'
   | 'water'
   | 'zigzagoon-cry'
+  | 'sudowoodo-cry'
 
 export type InteractionTarget =
   | { kind: 'npc'; npc: NpcRuntimeState }
@@ -381,6 +384,7 @@ export function buildInteractionSteps(
                 type: 'message',
                 pages: getPages(dialogues, 'gText_Sudowoodo_Attacked', playerName),
               },
+              { type: 'sfx', sound: 'sudowoodo-cry' },
               { type: 'setFlag', flag: 'FLAG_DEFEATED_SUDOWOODO', value: true },
               { type: 'hideNpc', npcId: npc.id },
             ],
