@@ -13,6 +13,7 @@ import {
   type ResolvedWarpSpawn,
 } from '../logic/interiorMap'
 import type { GbaSfxId } from '../logic/npcScripts'
+import type { FactorySessionView } from '../logic/battleFactoryScripts'
 import type { PikeSessionView } from '../logic/battlePikeScripts'
 import { parseTiledMap, type TiledMapJson } from '../logic/tiledMap'
 import type { Direction, MapData } from '../logic/types'
@@ -72,6 +73,7 @@ export type WorldStoreState = {
   domeSession: DomeSessionState
   pyramidSession: PyramidSessionState
   pikeSession: PikeSessionView
+  factorySession: FactorySessionView
   loadInitial: (url?: string) => Promise<void>
   canWarpTo: (destMapId: string) => boolean
   warpTo: (req: WarpRequest) => Promise<boolean>
@@ -88,6 +90,7 @@ export type WorldStoreState = {
     itemsCollectedDelta?: number
   }) => void
   setPikeSession: (patch: Partial<PikeSessionView>) => void
+  setFactorySession: (patch: Partial<FactorySessionView>) => void
   registerOnEnterHandler: (handler: ((mapId: string, map: MapData) => void) | null) => void
 }
 
@@ -144,6 +147,7 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
     hintedPath: 'left',
     activeRoomType: 'HEAL_FULL',
   },
+  factorySession: { mode: 'singles', levelMode: 'lv50', selectedIds: [] },
 
   async loadInitial(url = DEFAULT_OUTSIDE_URL) {
     outsideUrl = url
@@ -298,6 +302,12 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
   setPikeSession(patch) {
     set((s) => ({
       pikeSession: { ...s.pikeSession, ...patch },
+    }))
+  },
+
+  setFactorySession(patch) {
+    set((s) => ({
+      factorySession: { ...s.factorySession, ...patch },
     }))
   },
 

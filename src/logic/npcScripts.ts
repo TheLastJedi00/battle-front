@@ -1,6 +1,11 @@
 import { MB_COUNTER } from './behaviors'
 import { buildBattleDomeInteractionSteps } from './battleDomeScripts'
 import {
+  buildBattleFactoryInteractionSteps,
+  type FactorySessionView,
+} from './battleFactoryScripts'
+import type { RentalPokemonEntry } from './battleFactorySets'
+import {
   buildBattlePikeCoordEventSteps,
   buildBattlePikeInteractionSteps,
   type PikeSessionView,
@@ -89,6 +94,14 @@ export type PyramidSessionPatch = {
 
 export type PikeSessionPatch = Partial<PikeSessionView>
 
+export type FactorySessionPatch = Partial<FactorySessionView>
+
+export type RentalTerminalData = {
+  title: string
+  hint: string
+  candidates: RentalPokemonEntry[]
+}
+
 export type ScriptStep =
   | { type: 'lockNpcs'; npcIds: string[] }
   | { type: 'facePlayer'; npcId: string }
@@ -121,8 +134,10 @@ export type ScriptStep =
   | { type: 'setDomeSession'; patch: DomeSessionPatch }
   | { type: 'setPyramidSession'; patch: PyramidSessionPatch }
   | { type: 'setPikeSession'; patch: PikeSessionPatch }
+  | { type: 'setFactorySession'; patch: FactorySessionPatch }
   | { type: 'showResults'; card: ResultsCardData }
   | { type: 'showTourneyTree'; data: TourneyTreeData }
+  | { type: 'showRentalTerminal'; data: RentalTerminalData }
   | { type: 'sfx'; sound: GbaSfxId }
   | { type: 'delay'; durationMs: number }
   | { type: 'setFlag'; flag: string; value: boolean }
@@ -345,6 +360,11 @@ export function buildInteractionSteps(
     }
     const pikeSteps = buildBattlePikeInteractionSteps(target, dialogues, defaultPike, playerName)
     if (pikeSteps) return pikeSteps
+  }
+  const isFactoryLocalNpc = target.kind === 'npc' && target.npc.id.startsWith('LOCALID_FACTORY_')
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattleFactory') || isFactoryLocalNpc) {
+    const factorySteps = buildBattleFactoryInteractionSteps(target, dialogues, playerName)
+    if (factorySteps) return factorySteps
   }
 
   if (target.kind === 'sign') {
