@@ -25,7 +25,7 @@ Spec: [context.md](./context.md)
 - [x] **2.1 Testes TDD em `src/logic/pokemonCenterScripts.test.ts` (falhando)**
   - Testar `Nurse` (`YES` → animação + `sfx('heal')` + agradecimento; `NO` → despedida), `Skitty` (`sfx('skitty-cry')` + texto), `SchoolKid`, `Man`, `Picnicker` e os 4 NPCs do 2F (`UnionRoomAttendant`, `WirelessClubAttendant`, `DirectCornerAttendant`, `MysteryGiftMan`).
 
-- [ ] **2.2 Implementar `src/logic/pokemonCenterScripts.ts` e conectar em `npcScripts.ts`**
+- [x] **2.2 Implementar `src/logic/pokemonCenterScripts.ts` e conectar em `npcScripts.ts`**
   - **Como verificar:** `npx vitest run src/logic/pokemonCenterScripts.test.ts`, `npm run lint` e `npm run build` passam.
 
 ---
