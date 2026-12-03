@@ -367,5 +367,22 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       const steps = buildInteractionSteps({ kind: 'sign', sign }, domeLobby.dialogues, {}, 'BRENDAN')
       expect(steps.length, `Dome sign ${sign.id} (${sign.scriptId}) must resolve steps`).toBeGreaterThan(0)
     }
+
+    // BattlePyramidLobby + Top + brandon.png
+    const pyramidLobbyPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY.replace(/^\//, ''),
+    )
+    const pyramidLobby = JSON.parse(readFileSync(pyramidLobbyPath, 'utf8')) as InteriorMapJson
+    expect(pyramidLobby.width).toBe(15)
+    expect(pyramidLobby.height).toBe(18)
+    expect(pyramidLobby.npcs).toHaveLength(4)
+    expect(pyramidLobby.signs).toHaveLength(2)
+    expect(existsSync(resolve('public/sprites/pokeemerald/brandon.png'))).toBe(true)
+    for (const npc of pyramidLobby.npcs) {
+      const rt = createNpcRuntimeState(npc, () => 0.5)
+      const steps = buildInteractionSteps({ kind: 'npc', npc: rt }, pyramidLobby.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `Pyramid NPC ${npc.id} must resolve steps`).toBeGreaterThan(0)
+    }
   })
 })
