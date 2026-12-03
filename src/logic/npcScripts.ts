@@ -1,4 +1,5 @@
 import { MB_COUNTER } from './behaviors'
+import { buildBattleDomeInteractionSteps } from './battleDomeScripts'
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
@@ -49,6 +50,25 @@ export type ResultsCardData = {
   lines: string[]
 }
 
+export type TourneyEntrant = {
+  seed: number
+  name: string
+  trainerClass: string
+  style: string
+  pokemon: [string, string]
+}
+
+export type TourneyTreeData = {
+  title: string
+  entrants: TourneyEntrant[]
+}
+
+export type DomeSessionPatch = {
+  mode?: 'singles' | 'doubles'
+  levelMode?: 'lv50' | 'open'
+  round?: number
+}
+
 export type ScriptStep =
   | { type: 'lockNpcs'; npcIds: string[] }
   | { type: 'facePlayer'; npcId: string }
@@ -78,7 +98,9 @@ export type ScriptStep =
       sfx?: GbaSfxId
     }
   | { type: 'setTowerSession'; patch: TowerSessionPatch }
+  | { type: 'setDomeSession'; patch: DomeSessionPatch }
   | { type: 'showResults'; card: ResultsCardData }
+  | { type: 'showTourneyTree'; data: TourneyTreeData }
   | { type: 'sfx'; sound: GbaSfxId }
   | { type: 'delay'; durationMs: number }
   | { type: 'setFlag'; flag: string; value: boolean }
@@ -261,6 +283,11 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_BattleTower') || isTowerLocalNpc) {
     const towerSteps = buildBattleTowerInteractionSteps(target, dialogues, playerName)
     if (towerSteps) return towerSteps
+  }
+  const isDomeLocalNpc = target.kind === 'npc' && target.npc.id.startsWith('LOCALID_DOME_')
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattleDome') || isDomeLocalNpc) {
+    const domeSteps = buildBattleDomeInteractionSteps(target, dialogues, playerName)
+    if (domeSteps) return domeSteps
   }
 
   if (target.kind === 'sign') {

@@ -34,6 +34,12 @@ export type TowerSessionState = {
   visitedCount: number
 }
 
+export type DomeSessionState = {
+  mode: 'singles' | 'doubles'
+  levelMode: TowerLevelMode
+  round: number
+}
+
 export type WarpRequest = {
   mapId: string
   warpId?: number
@@ -55,12 +61,14 @@ export type WorldStoreState = {
   transitioning: boolean
   pendingSpawn: ResolvedWarpSpawn | null
   towerSession: TowerSessionState
+  domeSession: DomeSessionState
   loadInitial: (url?: string) => Promise<void>
   canWarpTo: (destMapId: string) => boolean
   warpTo: (req: WarpRequest) => Promise<boolean>
   consumePendingSpawn: () => ResolvedWarpSpawn | null
   setTowerSession: (patch: Partial<TowerSessionState>) => void
   resetTowerSession: () => void
+  setDomeSession: (patch: Partial<DomeSessionState>) => void
   registerOnEnterHandler: (handler: ((mapId: string, map: MapData) => void) | null) => void
 }
 
@@ -107,6 +115,7 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
   transitioning: false,
   pendingSpawn: null,
   towerSession: { ...INITIAL_TOWER_SESSION },
+  domeSession: { mode: 'singles', levelMode: 'lv50', round: 1 },
 
   async loadInitial(url = DEFAULT_OUTSIDE_URL) {
     outsideUrl = url
@@ -229,6 +238,12 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
 
   resetTowerSession() {
     set({ towerSession: { ...INITIAL_TOWER_SESSION } })
+  },
+
+  setDomeSession(patch) {
+    set((s) => ({
+      domeSession: { ...s.domeSession, ...patch },
+    }))
   },
 
   registerOnEnterHandler(handler) {

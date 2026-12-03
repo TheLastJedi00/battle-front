@@ -1,5 +1,6 @@
 import { Leva } from 'leva'
 import { useEffect } from 'react'
+import { buildBattleDomeOnEnterSteps } from './logic/battleDomeScripts'
 import { buildBattleTowerOnEnterSteps } from './logic/battleTowerScripts'
 import { GameCanvas } from './scene/GameCanvas'
 import { useAudioStore } from './state/audioStore'
@@ -8,6 +9,7 @@ import { useWorldStore } from './state/worldStore'
 import { AudioControl } from './ui/AudioControl'
 import { DialogueBox } from './ui/DialogueBox'
 import { ResultsBoard } from './ui/ResultsBoard'
+import { TourneyTreeOverlay } from './ui/TourneyTreeOverlay'
 import { TransitionOverlay } from './ui/TransitionOverlay'
 
 const DEFAULT_MAP_URL = '/maps/battle-frontier/frontier.json'
@@ -22,8 +24,10 @@ export default function App() {
     const playerName = spriteName.toLowerCase() === 'may' ? 'MAY' : 'BRENDAN'
 
     useWorldStore.getState().registerOnEnterHandler((mapId, enteredMap) => {
-      const session = useWorldStore.getState().towerSession
-      const steps = buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, session, playerName)
+      const world = useWorldStore.getState()
+      const steps = mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_DOME')
+        ? buildBattleDomeOnEnterSteps(mapId, enteredMap.dialogues, world.domeSession, playerName)
+        : buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, world.towerSession, playerName)
       if (steps.length > 0) {
         useInteractionStore.getState().runSteps(steps)
       }
@@ -73,6 +77,7 @@ export default function App() {
       <AudioControl />
       <DialogueBox />
       <ResultsBoard />
+      <TourneyTreeOverlay />
       <TransitionOverlay />
     </div>
   )
