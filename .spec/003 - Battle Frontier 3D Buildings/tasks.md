@@ -657,7 +657,7 @@ Spec: [context.md](./context.md)
     - garantir que todo `BuildingKind` presente em `BATTLE_FRONTIER_BUILDINGS` possui um componente dedicado registrado em `BUILDING_REGISTRY` (nenhum usando fallback).
   - **Como verificar:** `npm test` passa 100%.
 
-- [ ] **14.2 Estender suíte E2E Playwright para validar as construções 3D no Chrome**
+- [x] **14.2 Estender suíte E2E Playwright para validar as construções 3D no Chrome**
   - **Alterar** `e2e/battle-frontier.spec.ts`:
     - validar que o mapa carregado expõe todas as construções 3D (`buildings.length >= 24`), renderiza sem `console.error` nem `pageerror` e sem 404 de texturas/modelos;
     - teleportar o jogador em frente a uma amostra representativa de construções em diferentes terraços (ex.: Reception Gate `(26, 66)`, Pokémon Center `(59, 53)`, Battle Tower `(72, 16)`, Battle Dome `(19, 19)`, Battle Pike `(42, 29)`, Battle Pyramid `(114, 16)`) verificando que o frame renderiza normalmente e que as paredes continuam bloqueando avanço sobre os prédios (`blocked` preservado);
