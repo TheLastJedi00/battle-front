@@ -13,6 +13,7 @@ const DEFAULT_TRACKS: MusicTrackMeta[] = [
   { id: 'mus_b_pike', title: 'Battle Pike' },
   { id: 'mus_b_pyramid', title: 'Battle Pyramid' },
   { id: 'mus_b_pyramid_top', title: 'Battle Pyramid Top' },
+  { id: 'mus_b_tower_rs', title: 'Battle Frontier Lounge' },
 ]
 
 export type AudioStoreState = {
