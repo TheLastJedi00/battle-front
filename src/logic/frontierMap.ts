@@ -5,6 +5,7 @@ import type {
   MapAtlasInfo,
   MapData,
   NpcPlacement,
+  PropPlacement,
   TilePos,
   WarpPoint,
 } from './types'
@@ -31,6 +32,7 @@ export type FrontierMapJson = {
   atlas: MapAtlasInfo
   elevatedObjects?: ElevatedObject[]
   buildings?: BuildingPlacement[]
+  props?: PropPlacement[]
 }
 
 export function isFrontierMapJson(json: unknown): json is FrontierMapJson {
@@ -101,6 +103,7 @@ export function parseFrontierMap(json: FrontierMapJson): MapData {
       palette: { ...b.palette },
       textures: { ...b.textures },
     })),
+    props: (json.props ?? []).map((p) => ({ ...p })),
     spawn: { ...json.spawn },
     spawnElevation: json.spawnElevation ?? json.elevation[json.spawn.y * json.width + json.spawn.x] ?? 3,
   }

@@ -27,6 +27,8 @@ export function useVisualControls() {
       grassTufts: { value: RELIEF_DEFAULTS.grassTufts },
       buildings3D: { value: RELIEF_DEFAULTS.buildings3D },
       buildingScaleY: { value: RELIEF_DEFAULTS.buildingScaleY, min: 0.5, max: 1.5, step: 0.05 },
+      props3D: { value: RELIEF_DEFAULTS.props3D },
+      windStrength: { value: RELIEF_DEFAULTS.windStrength, min: 0, max: 2, step: 0.1 },
     }),
     Luz: folder({
       sunIntensity: { value: LIGHT_DEFAULTS.sunIntensity, min: 0, max: 5, step: 0.05 },
