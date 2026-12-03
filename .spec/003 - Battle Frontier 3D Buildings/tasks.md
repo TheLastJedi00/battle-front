@@ -630,7 +630,7 @@ Spec: [context.md](./context.md)
 > - **Artisan Cave East 1F:** `id: 'artisan-cave-east'`, porta `(84, 7)`, footprint `x=83, y=6, w=3, h=2`, `baseY ≈ 0.00` (embutida no paredão rochoso norte — **`clearGround: false`**).
 > - **Silhueta 3D:** arco rochoso low-poly facetado (`w=2.8, d=1.4, h=2.1`) em `'rock-cliff'` com abertura escura profunda no centro (`z = +0.55`) alinhada ao `warp` e pedregulhos laterais integrando o pórtico ao solo do barranco.
 
-- [ ] **13.1 Implementar `LoungesAndCottages3D.tsx` (`ScottsHouse3D`, `LoungeCottage3D` e `ArtisanCaveEntrance3D`)**
+- [x] **13.1 Implementar `LoungesAndCottages3D.tsx` (`ScottsHouse3D`, `LoungeCottage3D` e `ArtisanCaveEntrance3D`)**
   - **Criar** `src/world/buildings/LoungesAndCottages3D.tsx`:
     - exportar `ScottsHouse3D` (chalé com telhado duas águas, chaminé, janelas quentes e porta original em `(44, 5)`);
     - exportar `LoungeCottage3D` adaptando dinamicamente largura `w`, profundidade `h`, posição relativa da porta `doorX`, variações de telhado/chaminé/mansarda e a paleta individual extraída de cada um dos 9 Lounges;

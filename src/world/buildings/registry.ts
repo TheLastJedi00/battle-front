@@ -8,7 +8,11 @@ import { BattlePike3D } from './BattlePike3D'
 import { BattlePyramid3D } from './BattlePyramid3D'
 import { BattleTower3D } from './BattleTower3D'
 import { ExchangeCorner3D, RankingHall3D } from './CivicBuildings3D'
-import { FallbackBuildingBox } from './FallbackBuildingBox'
+import {
+  ArtisanCaveEntrance3D,
+  LoungeCottage3D,
+  ScottsHouse3D,
+} from './LoungesAndCottages3D'
 import { PokeMart3D } from './PokeMart3D'
 import { PokemonCenter3D } from './PokemonCenter3D'
 import { ReceptionGate3D } from './ReceptionGate3D'
@@ -27,7 +31,7 @@ export const BUILDING_REGISTRY: Record<BuildingKind, ComponentType<BuildingModel
   'battle-pyramid': BattlePyramid3D,
   'ranking-hall': RankingHall3D,
   'exchange-corner': ExchangeCorner3D,
-  'scotts-house': FallbackBuildingBox,
-  lounge: FallbackBuildingBox,
-  'artisan-cave': FallbackBuildingBox,
+  'scotts-house': ScottsHouse3D,
+  lounge: LoungeCottage3D,
+  'artisan-cave': ArtisanCaveEntrance3D,
 }
