@@ -17,6 +17,7 @@ const DEFAULT_TRACKS: MusicTrackMeta[] = [
   { id: 'mus_lilycove_museum', title: 'Ranking Hall' },
   { id: 'mus_petalburg_woods', title: 'Artisan Cave' },
   { id: 'mus_poke_center', title: 'Pokémon Center' },
+  { id: 'mus_poke_mart', title: 'Poké Mart' },
 ]
 
 export type AudioStoreState = {

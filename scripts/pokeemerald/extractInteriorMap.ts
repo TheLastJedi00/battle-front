@@ -1038,3 +1038,28 @@ export function extractAllPokemonCenterInteriors(
     publicMapsBase,
   )
 }
+
+export const POKE_MART_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_MART',
+    mapFolder: 'BattleFrontier_Mart',
+    slug: 'poke-mart',
+    defaultSpawn: { x: 3, y: 7 },
+    musicTrack: 'mus_poke_mart',
+  },
+]
+
+export function extractAllPokeMartInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    POKE_MART_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}

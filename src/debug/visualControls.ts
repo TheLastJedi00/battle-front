@@ -75,6 +75,7 @@ export function useVisualControls() {
           'Ranking Hall': 'mus_lilycove_museum' as MusicTrackId,
           'Artisan Cave': 'mus_petalburg_woods' as MusicTrackId,
           'Pokémon Center': 'mus_poke_center' as MusicTrackId,
+          'Poké Mart': 'mus_poke_mart' as MusicTrackId,
         },
       },
     }),
