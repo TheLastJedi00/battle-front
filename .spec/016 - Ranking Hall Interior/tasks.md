@@ -23,7 +23,7 @@ Spec: [context.md](./context.md)
 - [x] **2.1 Testes TDD em `src/logic/rankingHallScripts.test.ts` (falhando)**
   - Testar resolução dos 10 quadros de recordes (emitem `showResults` com título/modalidade corretos), das 2 placas direcionais e dos 3 NPCs (`Attendant`, `NinjaBoy`, `Boy`).
 
-- [ ] **2.2 Implementar `src/logic/rankingHallScripts.ts` e conectar em `npcScripts.ts`**
+- [x] **2.2 Implementar `src/logic/rankingHallScripts.ts` e conectar em `npcScripts.ts`**
   - **Como verificar:** `npx vitest run src/logic/rankingHallScripts.test.ts`, `npm run lint` e `npm run build` passam.
 
 ---

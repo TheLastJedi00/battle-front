@@ -18,6 +18,7 @@ import {
 } from './battlePyramidScripts'
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { buildExchangeCornerInteractionSteps } from './exchangeCornerScripts'
+import { buildRankingHallInteractionSteps } from './rankingHallScripts'
 import { buildReceptionGateInteractionSteps } from './receptionGateScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
@@ -408,6 +409,10 @@ export function buildInteractionSteps(
   ) {
     const gateSteps = buildReceptionGateInteractionSteps(target, dialogues, playerName)
     if (gateSteps) return gateSteps
+  }
+  if (scriptIdForRoute.startsWith('BattleFrontier_RankingHall')) {
+    const rankSteps = buildRankingHallInteractionSteps(target, dialogues, playerName)
+    if (rankSteps) return rankSteps
   }
 
   if (target.kind === 'sign') {
