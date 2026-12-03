@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { BuildingKind } from '../../logic/types'
+import { BattleArena3D } from './BattleArena3D'
 import { BattleDome3D } from './BattleDome3D'
 import { BattlePalace3D } from './BattlePalace3D'
 import { BattleTower3D } from './BattleTower3D'
@@ -16,7 +17,7 @@ export const BUILDING_REGISTRY: Record<BuildingKind, ComponentType<BuildingModel
   'battle-tower': BattleTower3D,
   'battle-dome': BattleDome3D,
   'battle-palace': BattlePalace3D,
-  'battle-arena': FallbackBuildingBox,
+  'battle-arena': BattleArena3D,
   'battle-factory': FallbackBuildingBox,
   'battle-pike': FallbackBuildingBox,
   'battle-pyramid': FallbackBuildingBox,
