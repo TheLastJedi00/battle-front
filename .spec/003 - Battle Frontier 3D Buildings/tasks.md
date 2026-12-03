@@ -649,7 +649,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 14 — Testes de integridade, E2E no Chrome e documentação (`feat/bldg-e2e-docs`)
 
-- [ ] **14.1 Estender testes de integridade da Battle Frontier e registro 3D**
+- [x] **14.1 Estender testes de integridade da Battle Frontier e registro 3D**
   - **Alterar** `src/logic/pokeemerald/frontierIntegrity.test.ts`:
     - validar que `frontier.json` contém `buildings` com todas as 24 construções registradas, nenhuma com `baseY <= -1.0` (garantindo que os buracos `-1.10` em portas foram eliminados), `palette` válida em todas e arquivos `public/sprites/pokeemerald/buildings/<id>-*.png` existentes no disco;
     - validar que os 25 `warps` originais permanecem 100% preservados após limpeza de pegadas.
@@ -657,14 +657,14 @@ Spec: [context.md](./context.md)
     - garantir que todo `BuildingKind` presente em `BATTLE_FRONTIER_BUILDINGS` possui um componente dedicado registrado em `BUILDING_REGISTRY` (nenhum usando fallback).
   - **Como verificar:** `npm test` passa 100%.
 
-- [ ] **14.2 Estender suíte E2E Playwright para validar as construções 3D no Chrome**
+- [x] **14.2 Estender suíte E2E Playwright para validar as construções 3D no Chrome**
   - **Alterar** `e2e/battle-frontier.spec.ts`:
     - validar que o mapa carregado expõe todas as construções 3D (`buildings.length >= 24`), renderiza sem `console.error` nem `pageerror` e sem 404 de texturas/modelos;
     - teleportar o jogador em frente a uma amostra representativa de construções em diferentes terraços (ex.: Reception Gate `(26, 66)`, Pokémon Center `(59, 53)`, Battle Tower `(72, 16)`, Battle Dome `(19, 19)`, Battle Pike `(42, 29)`, Battle Pyramid `(114, 16)`) verificando que o frame renderiza normalmente e que as paredes continuam bloqueando avanço sobre os prédios (`blocked` preservado);
     - manter a regressão `window.__game.battleSmoke('pkmn')` verde.
   - **Como verificar:** `npm run e2e` passa 100%.
 
-- [ ] **14.3 Atualizar documentação do projeto (`CLAUDE.md` e `AGENTS.md`)**
+- [x] **14.3 Atualizar documentação do projeto (`CLAUDE.md` e `AGENTS.md`)**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`:
     - documentar `src/world/buildings/` (catálogo modular de construções 3D, `BuildingAnchor`, suporte a override `.glb` em `public/models/buildings/<id>.glb`, `buildingMaterials.ts` híbrido com texturas/paletas do `pokeemerald-expansion`) e `scripts/pokeemerald/extractBuildingTextures.ts`.
   - **Como verificar:** revisão dos arquivos + `npm run lint && npm test && npm run build`.
@@ -695,4 +695,5 @@ Spec: [context.md](./context.md)
 
 | Data | Fase / Task | Alteração | Motivo |
 |---|---|---|---|
-| — | — | Nenhuma alteração registrada ainda. | — |
+| 2026-12-03 | Fase 2 / 2.2 | Criado `src/world/buildings/buildingGeometries.ts` (`createHippedRoofGeometry`, `createGableRoofGeometry`, `createBarrelRoofGeometry`, `createChamferedBoxGeometry`). | Evitar cisalhamento (*shear*) de cilindros escalados não-uniformemente em telhados inclinados e padronizar UVs/normais limpos. |
+| 2026-12-03 | Fases 2–13 | Ajustados footprints no `buildingManifest.ts` (`reception-gate`, `pokemon-center`, `poke-mart`, `ranking-hall`, `scotts-house`, `lounge-1/2/5/8/9`) e fidelidade de silhuetas após inspecionar os recortes reais de `public/sprites/pokeemerald/buildings/*-facade.png`. | Preservar 100% das árvores, bancos e canteiros vizinhos intactos e reproduzir fielmente os designs reais de Pokémon Emerald (ex.: Battle Tower de vidro e tijolos, Battle Dome branco nervurado, Battle Factory zigue-zague amarelo/aço, Battle Pike Seviper com presas/olhos e Lounge 9 como canteiro de flores). |

@@ -23,6 +23,13 @@ type RawFrontierJson = {
   }
   warps: { x: number; y: number; destMap: string; destWarpId: number }[]
   npcs: { id: string; x: number; y: number; spriteKey: string }[]
+  buildings?: {
+    id: string
+    kind: string
+    baseY: number
+    palette: { roof: string; wall: string; dark: string }
+    textures: { facadeUrl?: string; doorUrl?: string; signUrl?: string }
+  }[]
   atlas: {
     animations: { atlasIndex: number; frames: { x: number; y: number }[] }[]
   }
@@ -110,6 +117,23 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       expect(adjacentReached, `facility ${facility} at (${warp.x},${warp.y}) should be reachable`).toBe(
         true,
       )
+    }
+  })
+
+  it('exporta todas as 24 construções 3D com texturas extraídas, paletas válidas e sem buracos -1.10', () => {
+    expect(data.warps.length).toBe(25)
+    expect(data.buildings?.length).toBe(24)
+
+    for (const b of data.buildings ?? []) {
+      expect(b.baseY, `building ${b.id} should not sit in a -1.10 pit`).toBeGreaterThan(-1.0)
+      expect(b.palette.roof).toMatch(/^#[0-9a-f]{6}$/i)
+      expect(b.palette.wall).toMatch(/^#[0-9a-f]{6}$/i)
+      expect(b.textures.facadeUrl).toBeTruthy()
+      expect(b.textures.doorUrl).toBeTruthy()
+      const facadeDisk = resolve('public', b.textures.facadeUrl!.replace(/^\//, ''))
+      const doorDisk = resolve('public', b.textures.doorUrl!.replace(/^\//, ''))
+      expect(existsSync(facadeDisk), `missing ${facadeDisk}`).toBe(true)
+      expect(existsSync(doorDisk), `missing ${doorDisk}`).toBe(true)
     }
   })
 })

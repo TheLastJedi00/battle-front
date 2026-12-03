@@ -5,6 +5,7 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     page,
   }) => {
     const consoleErrors: string[] = []
+    const failedAssets: string[] = []
     page.on('console', (msg) => {
       if (msg.type() === 'error') {
         consoleErrors.push(msg.text())
@@ -12,6 +13,11 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     })
     page.on('pageerror', (err) => {
       consoleErrors.push(err.message)
+    })
+    page.on('response', (res) => {
+      if (res.status() >= 400 && res.url().includes('/sprites/pokeemerald/buildings/')) {
+        failedAssets.push(`${res.status()} ${res.url()}`)
+      }
     })
 
     await page.goto('/')
@@ -36,6 +42,7 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
         terrainKinds: m.terrainKinds?.length ?? 0,
         terrainHeights: m.terrainHeights?.length ?? 0,
         animations: m.atlas?.animations.length ?? 0,
+        buildings: m.buildings?.length ?? 0,
       }
     })
     expect(meta.width).toBeGreaterThan(80)
@@ -45,6 +52,7 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     expect(meta.terrainKinds).toBe(meta.width * meta.height)
     expect(meta.terrainHeights).toBe(meta.width * meta.height)
     expect(meta.animations).toBeGreaterThan(0)
+    expect(meta.buildings).toBe(24)
 
     // 1. Test West -> East stitched seam crossing
     const seamY = await page.evaluate(() => {
@@ -140,11 +148,36 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     expect(blockedClimb.pos).toEqual({ x: ledgeSpot!.x, y: ledgeSpot!.belowY })
     expect(blockedClimb.facing).toBe('up')
 
-    // 4. Battle worker regression check
+    // 4. Tour iconic 3D buildings across terraces & verify building wall collision preserved
+    const landmarkTour = [
+      { name: 'reception-gate', x: 26, y: 66 },
+      { name: 'pokemon-center', x: 59, y: 53 },
+      { name: 'battle-tower', x: 72, y: 16 },
+      { name: 'battle-dome', x: 19, y: 19 },
+      { name: 'battle-pike', x: 42, y: 29 },
+      { name: 'battle-pyramid', x: 114, y: 16 },
+    ]
+    for (const spot of landmarkTour) {
+      await page.evaluate(({ x, y }) => window.__game!.teleport(x, y), spot)
+      await page.waitForTimeout(160)
+    }
+
+    // Walking straight into Pokemon Center wall (60, 51) from (60, 52) must stay blocked
+    await page.evaluate(() => window.__game!.teleport(60, 52))
+    await page.keyboard.down('ArrowUp')
+    await page.waitForTimeout(220)
+    await page.keyboard.up('ArrowUp')
+    await page.waitForFunction(() => !window.__game!.player().moving)
+    const againstBuildingWall = await page.evaluate(() => window.__game!.player().grid)
+    expect(againstBuildingWall.pos).toEqual({ x: 60, y: 52 })
+    expect(againstBuildingWall.facing).toBe('up')
+
+    // 5. Battle worker regression check
     const pkmnEvents = await page.evaluate(() => window.__game!.battleSmoke('pkmn'))
     expect(pkmnEvents[0]).toBe('start')
     expect(pkmnEvents[pkmnEvents.length - 1]).toBe('end')
 
+    expect(failedAssets).toEqual([])
     expect(consoleErrors).toEqual([])
   })
 })
