@@ -10,7 +10,8 @@ The application is a Vite + React + TypeScript project using Three.js (`@react-t
 - **Single unit test:** `npx vitest run src/logic/grid.test.ts` or `npx vitest run -t "<nome>"`
 - **E2E tests:** `npm run e2e`
 - **Lint / Format:** `npm run lint` / `npm run format`
-- **Generate hub map:** `npm run map:generate`
+- **Generate hub map (legacy Spec 001):** `npm run map:generate`
+- **Import Battle Frontier map (`pokeemerald-expansion`):** `npm run map:import` (shallow-clones `vendor/pokeemerald-expansion/` if absent or reads `POKEEMERALD_DIR`, generating gitignored assets in `public/maps/battle-frontier/` and `public/sprites/pokeemerald/`)
 
 Workflow docs:
 - `RULES.md` — the workflow rules (in Portuguese). It is authoritative; read it before acting on any command.
@@ -18,11 +19,11 @@ Workflow docs:
 
 ## Architecture
 
-- **`src/logic/`**: pure, framework-agnostic grid movement, collision, coordinate helpers (`tileToWorld`, `footprintAnchor`), Tiled JSON parser, and walk animation frames (tested with Vitest).
-- **`src/scene/`, `src/world/`, `src/player/`**: React Three Fiber 3D layer with a fixed 3/4 `PerspectiveCamera`, vertical camera-facing sprite planes (`SpriteObject`) with alpha-tested shadow depth materials, instanced ground, emissive windows, Bloom, Depth of Field, exponential fog, and custom shader dust particles.
-- **`src/player/playerVisual.ts`**: shared `THREE.Vector3` bridging player visual interpolation, camera tracking (`CameraRig`), and Depth of Field focus without React re-renders.
-- **`src/world/assets.ts`**: sprite registry that falls back to deterministic `<canvas>` placeholders (`placeholders.ts`) whenever final PNGs are absent in `public/sprites/`.
-- **`scripts/generate-hub-map.mjs`**: generates the deterministic 40×30 Tiled JSON hub map at `public/maps/hub.json` via `npm run map:generate`.
+- **`src/logic/`**: pure, framework-agnostic grid movement, GBA elevation rules, unidirectional ledge jumps (`behaviors.ts`, `grid.ts`), coordinate helpers (`tileToWorld`, `footprintAnchor`), Tiled & Battle Frontier parsers (`tiledMap.ts`, `frontierMap.ts`), walk animation frames, and GBA binary decoders (`src/logic/pokeemerald/`: JASC-PAL, 4bpp PNG, `metatiles.bin`, `metatile_attributes.bin`, `map.bin`, horizontal West+East stitching).
+- **`src/scene/`, `src/world/`, `src/player/`**: React Three Fiber 3D layer with a fixed 3/4 `PerspectiveCamera`, atlas-baked ground (`Ground.tsx`) with animated GBA water/flowers/flags (`useAnimatedAtlasTexture.ts`), `OverheadLayer.tsx`, static NPCs (`Npcs.tsx`), elevated 2.5D landmark facades (`WorldObjects.tsx`) with alpha-tested shadow depth materials (`SpriteObject`) and emissive bloom windows, texel-snapped moving shadow light (`Lights.tsx`), Depth of Field, exponential fog, and custom shader dust particles.
+- **`src/player/playerVisual.ts`**: shared `THREE.Vector3` bridging player visual interpolation (including parabolic ledge jump arcs), camera tracking (`CameraRig`), shadow light tracking (`Lights`), and Depth of Field focus without React re-renders.
+- **`src/world/assets.ts`**: sprite registry supporting external imported spritesheets (`/sprites/pokeemerald/*.png` with shared cached image loading) and deterministic `<canvas>` placeholders (`placeholders.ts`).
+- **`scripts/import-battle-frontier.ts` & `scripts/pokeemerald/`**: imports `BattleFrontier_OutsideWest` + `BattleFrontier_OutsideEast` from `pokeemerald-expansion` into `public/maps/battle-frontier/frontier.json`, padded PNG atlases, animated tile frames, Brendan/May + NPC spritesheets, and 2.5D building facade cutouts.
 - **`src/battle/`**: Ports & Adapters battle foundation (`BattleEngine`, `CreatureDex`), contract test suite (`describeEngineContract`), deterministic `fake` engine, and real `pkmn` adapter (`@pkmn/sim` + `@pkmn/protocol`, `gen9customgame`) running inside a Web Worker via `comlink` and selected by `VITE_BATTLE_ENGINE` (see `src/battle/README.md`).
 
 ## Workflow commands (summary of `RULES.md`)
