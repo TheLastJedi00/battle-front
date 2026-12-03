@@ -80,7 +80,8 @@ export function clearPropTiles(
           const ni = ny * gridWidth + nx
           if (clearingGround.has(ni) || blocked[ni]) continue
           const k = origKinds[ni]
-          if ((k === 0 || k === 1 || k === 5) && origHeights[ni] > -0.95) {
+          // 0=grass, 1=soil, 2=plaza (white stone boulevard)
+          if ((k === 0 || k === 1 || k === 2) && origHeights[ni] > -0.95) {
             const slot = origGround[ni]
             const prev = slotCounts.get(slot)
             if (prev) prev.count++
@@ -106,7 +107,7 @@ export function clearPropTiles(
           if (nx < 0 || nx >= gridWidth || ny < 0 || ny >= gridHeight) continue
           const ni = ny * gridWidth + nx
           if (clearingGround.has(ni)) continue
-          if (origHeights[ni] > -0.95 && origKinds[ni] !== 2) {
+          if (origHeights[ni] > -0.95 && origKinds[ni] !== 5) {
             return ni
           }
         }

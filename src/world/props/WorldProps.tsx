@@ -6,6 +6,7 @@ import { FlowerBeds3D } from './FlowerBeds3D'
 import { sharedWindUniforms } from './propMaterials'
 import { RocksAndBoulders3D } from './RocksAndBoulders3D'
 import { TreesAndPalms3D } from './TreesAndPalms3D'
+import { WavingFlags3D } from './WavingFlags3D'
 
 type WorldPropsProps = {
   props: PropPlacement[]
@@ -54,6 +55,12 @@ export function WorldProps({
         windUniforms={sharedWindUniforms}
       />
       <FlowerBeds3D
+        props={props}
+        terrainRelief={terrainRelief}
+        normalStrength={normalStrength}
+        windUniforms={sharedWindUniforms}
+      />
+      <WavingFlags3D
         props={props}
         terrainRelief={terrainRelief}
         normalStrength={normalStrength}
