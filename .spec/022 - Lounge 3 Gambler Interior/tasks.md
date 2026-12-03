@@ -18,7 +18,7 @@ Spec: [context.md](./context.md)
 - [x] **1.2 Testes TDD e implementação de `src/logic/lounge3Scripts.ts`**
   - Testar menu de aposta do `Gambler` (`5 BP`, `10 BP`, `15 BP`, `CANCEL`, verificação de saldo BP e aposta já ativa) e os 4 frequentadores (`FatMan`, `Woman`, `PokefanF`, `Man`).
 
-- [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge3.spec.ts` e atualizar docs**
+- [x] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge3.spec.ts` e atualizar docs**
   - Testar no Chrome entrada/saída `(121,31)` ↔ `(121,32)`, aposta com o `Gambler` e diálogos dos 4 visitantes; consolidar em `release/022-lounge3-gambler`.
   - **Como verificar:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e` passam 100%.
 
