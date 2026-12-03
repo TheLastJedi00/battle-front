@@ -40,12 +40,12 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Integridade, E2E no Chrome & Documentação (`feat/arena-tests-docs`)
 
-- [ ] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-arena.spec.ts`**
+- [x] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-arena.spec.ts`**
   - Validar os 3 JSONs + resolução de scripts do Lobby em `frontierIntegrity.test.ts`.
   - Criar `e2e/battle-arena.spec.ts` testando no Chrome: entrada/saída `(95, 29)` ↔ `(95, 30)` (`mus_b_arena`), `RulesBoard`, `ShowResults` e fluxo `Lobby → Corridor → BattleRoom (9 NPCs) → Lobby`.
   - **Como verificar:** `npm test` e `npm run e2e` passam 100%.
 
-- [ ] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/013-battle-arena-interior`**
+- [x] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/013-battle-arena-interior`**
 
 ---
 
