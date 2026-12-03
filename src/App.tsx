@@ -14,6 +14,7 @@ import { AudioControl } from './ui/AudioControl'
 import { DialogueBox } from './ui/DialogueBox'
 import { RentalTerminalOverlay } from './ui/RentalTerminalOverlay'
 import { ResultsBoard } from './ui/ResultsBoard'
+import { ShopCatalogOverlay } from './ui/ShopCatalogOverlay'
 import { TourneyTreeOverlay } from './ui/TourneyTreeOverlay'
 import { TransitionOverlay } from './ui/TransitionOverlay'
 
@@ -102,6 +103,7 @@ export default function App() {
       <ResultsBoard />
       <TourneyTreeOverlay />
       <RentalTerminalOverlay />
+      <ShopCatalogOverlay />
       <TransitionOverlay />
     </div>
   )

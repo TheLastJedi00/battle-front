@@ -24,7 +24,7 @@ Spec: [context.md](./context.md)
 - [x] **2.1 Testes TDD em `src/logic/exchangeCornerScripts.test.ts` (falhando)**
   - Testar todos os 4 balcões (`DecorClerk1`, `DecorClerk2`, `VitaminClerk`, `HoldItemClerk`) validando os catálogos exatos de preços em BP, descrições reais extraídas do `scripts.inc`, e resolução dos 5 visitantes (`RichBoy`, `PokefanF`, `Sailor`, `Man`, `Girl`).
 
-- [ ] **2.2 Implementar `exchangeCornerScripts.ts`, `ShopCatalogOverlay.tsx` e `battlePoints` no `worldStore.ts`**
+- [x] **2.2 Implementar `exchangeCornerScripts.ts`, `ShopCatalogOverlay.tsx` e `battlePoints` no `worldStore.ts`**
   - Adicionar passo `showShopCatalog` em `npcScripts.ts`/`interactionStore.ts` e criar `src/ui/ShopCatalogOverlay.tsx` (`data-testid="shop-catalog"`) com suporte a moedas `'BP'` e `'₽'` (já pronto para Poké Mart e Move Tutors).
   - **Como verificar:** `npx vitest run src/logic/exchangeCornerScripts.test.ts`, `npm run lint` e `npm run build` passam.
 
