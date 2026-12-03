@@ -29,6 +29,7 @@ import { extractBattleFrontierAudio } from './pokeemerald/extractAudio'
 import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
 import {
   extractAllBattleDomeInteriors,
+  extractAllBattlePikeInteriors,
   extractAllBattlePyramidInteriors,
   extractAllBattleTowerInteriors,
 } from './pokeemerald/extractInteriorMap'
@@ -421,7 +422,16 @@ function main() {
     resolve('public/maps/interiors'),
     outSpritesDir,
   )
-  const totalInteriors = towerInteriors.length + domeInteriors.length + pyramidInteriors.length
+  const pikeInteriors = extractAllBattlePikeInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const totalInteriors =
+    towerInteriors.length +
+    domeInteriors.length +
+    pyramidInteriors.length +
+    pikeInteriors.length
 
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1

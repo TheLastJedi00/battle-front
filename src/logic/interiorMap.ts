@@ -21,6 +21,14 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY: '/maps/interiors/battle-pyramid-lobby.json',
   MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR: '/maps/interiors/battle-pyramid-floor.json',
   MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP: '/maps/interiors/battle-pyramid-top.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY: '/maps/interiors/battle-pike-lobby.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PIKE_CORRIDOR: '/maps/interiors/battle-pike-corridor.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM:
+    '/maps/interiors/battle-pike-three-path-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL: '/maps/interiors/battle-pike-room-normal.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS:
+    '/maps/interiors/battle-pike-room-wild-mons.json',
+  MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL: '/maps/interiors/battle-pike-room-final.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
