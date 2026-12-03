@@ -8,6 +8,7 @@ import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { Direction, MapData } from '../logic/types'
 import { STEP_DURATION_MS } from '../scene/constants'
+import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
 import { createExternalSpriteSheetTexture, loadSpriteTexture } from '../world/assets'
 import { SpriteObject } from '../world/SpriteObject'
@@ -65,6 +66,7 @@ export function Player({ map }: PlayerProps) {
   }, [texture])
 
   useEffect(() => {
+    useNpcStore.getState().init(map.npcs ?? [])
     usePlayerStore.getState().init(map.spawn, map.spawnElevation)
     const [wx, , wz] = tileToWorld(map.spawn)
     const wy = getEffectiveTileHeight(

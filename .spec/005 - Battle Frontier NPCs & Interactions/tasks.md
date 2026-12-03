@@ -105,7 +105,7 @@ Spec: [context.md](./context.md)
     - implementar helper `isTileOccupiedByNpcs(npcs, pos, ignoreId?)` considerando tanto `(x, y)` quanto `(fromX, fromY)` quando `moving === true` e ignorando `hidden === true`.
   - **Como verificar:** `npx vitest run src/logic/npcMovement.test.ts src/logic/grid.test.ts` passam 100%.
 
-- [ ] **2.3 Criar `src/state/npcStore.ts` e conectar colisão dinâmica em `playerStore.ts` e `Player.tsx`**
+- [x] **2.3 Criar `src/state/npcStore.ts` e conectar colisão dinâmica em `playerStore.ts` e `Player.tsx`**
   - **Criar** `src/state/npcStore.ts`:
     - store Zustand contendo:
       - `runtime: Map<string, NpcRuntimeState>` (mutado in-place no `useFrame` para 60+ fps);

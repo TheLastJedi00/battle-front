@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { tryMove } from '../logic/grid'
 import type { Direction, MapData, PlayerGridState, TilePos } from '../logic/types'
+import { useNpcStore } from './npcStore'
 
 export type PlayerStoreState = {
   grid: PlayerGridState
@@ -10,6 +11,7 @@ export type PlayerStoreState = {
   init: (spawn: TilePos, elevation?: number) => void
   step: (map: MapData, dir: Direction) => boolean
   finishStep: () => void
+  isTileOccupiedByPlayer: (pos: TilePos) => boolean
 }
 
 export const usePlayerStore = create<PlayerStoreState>((set, get) => ({
@@ -32,7 +34,9 @@ export const usePlayerStore = create<PlayerStoreState>((set, get) => ({
     const { moving, grid } = get()
     if (moving) return false
 
-    const result = tryMove(map, grid, dir)
+    const result = tryMove(map, grid, dir, {
+      isDynamicBlocked: (pos) => useNpcStore.getState().isTileOccupied(pos),
+    })
     if (result.moved) {
       set({
         from: { ...grid.pos },
@@ -48,5 +52,11 @@ export const usePlayerStore = create<PlayerStoreState>((set, get) => ({
   },
   finishStep() {
     set({ moving: false, moveKind: 'walk' })
+  },
+  isTileOccupiedByPlayer(pos: TilePos) {
+    const { grid, from, moving } = get()
+    if (grid.pos.x === pos.x && grid.pos.y === pos.y) return true
+    if (moving && from.x === pos.x && from.y === pos.y) return true
+    return false
   },
 }))
