@@ -55,9 +55,9 @@ export function BattlePike3D({ building, normalStrength }: BuildingModelProps) {
         />
       </mesh>
 
-      {/* Main Seviper Cranium / Snout Hood */}
-      <mesh position={[0, 1.82, 1.15]} scale={[1.08, 0.96, 1.18]} castShadow receiveShadow>
-        <sphereGeometry args={[2.18, 16, 12]} />
+      {/* Main Seviper Cranium / Snout Hood (positioned behind mouth so eyes & palate read clearly) */}
+      <mesh position={[0, 1.88, 0.55]} scale={[1.05, 0.96, 1.05]} castShadow receiveShadow>
+        <sphereGeometry args={[2.12, 16, 12]} />
         <meshStandardMaterial
           map={scaleTex.map}
           normalMap={scaleTex.normalMap}
@@ -68,9 +68,9 @@ export function BattlePike3D({ building, normalStrength }: BuildingModelProps) {
 
       {/* 3 Iconic Bright-Yellow Hexagonal Spine Scales along Seviper's back & crown */}
       {[
-        { z: -2.45, y: 3.15, s: 0.72, rx: -0.25 },
-        { z: -0.85, y: 3.72, s: 0.88, rx: -0.08 },
-        { z: 0.65, y: 3.75, s: 0.78, rx: 0.22 },
+        { z: -2.45, y: 3.25, s: 0.78, rx: -0.22 },
+        { z: -0.75, y: 3.85, s: 0.94, rx: -0.05 },
+        { z: 0.75, y: 3.92, s: 0.84, rx: 0.28 },
       ].map((hex, i) => (
         <mesh
           key={`hex-${i}`}
@@ -78,15 +78,15 @@ export function BattlePike3D({ building, normalStrength }: BuildingModelProps) {
           rotation={[hex.rx, Math.PI / 6, 0]}
           castShadow
         >
-          <cylinderGeometry args={[hex.s, hex.s * 1.06, 0.22, 6]} />
-          <meshStandardMaterial color={yellow} roughness={0.45} />
+          <cylinderGeometry args={[hex.s, hex.s * 1.06, 0.26, 6]} />
+          <meshStandardMaterial color={yellow} roughness={0.42} />
         </mesh>
       ))}
 
       {/* Asymmetric yellow forehead scar patch (right side, faithful to Emerald sprite) */}
-      <mesh position={[0.68, 3.15, 1.85]} rotation={[0.45, 0.25, -0.2]} castShadow>
-        <boxGeometry args={[0.92, 0.24, 0.95]} />
-        <meshStandardMaterial color={yellow} roughness={0.48} />
+      <mesh position={[0.78, 3.35, 1.95]} rotation={[0.52, 0.25, -0.2]} castShadow>
+        <boxGeometry args={[0.98, 0.26, 1.02]} />
+        <meshStandardMaterial color={yellow} roughness={0.45} />
       </mesh>
 
       {/* Iconic Purple-Magenta Cheek/Jaw Scar sweeping across the right cheek */}
@@ -121,31 +121,31 @@ export function BattlePike3D({ building, normalStrength }: BuildingModelProps) {
         </group>
       ))}
 
-      {/* Fierce Angled Seviper Eyes with glowing crimson-orange bloom + dark pupils */}
+      {/* Fierce Angled Seviper Eyes clearly visible in 3/4 camera with glowing crimson-orange bloom */}
       {[-1, 1].map((side) => (
         <group
           key={`eye-${side}`}
-          position={[side * 1.18, 2.55, 2.55]}
-          rotation={[0.18, side * 0.26, -side * 0.28]}
+          position={[side * 1.32, 2.72, 2.72]}
+          rotation={[-0.22, side * 0.24, -side * 0.28]}
         >
           {/* Brow ridge */}
-          <mesh position={[0, 0.24, 0.08]} castShadow>
-            <boxGeometry args={[1.05, 0.24, 0.45]} />
-            <meshStandardMaterial color={bodyGray} roughness={0.58} />
+          <mesh position={[0, 0.28, 0.1]} castShadow>
+            <boxGeometry args={[1.15, 0.24, 0.5]} />
+            <meshStandardMaterial color={bodyGray} roughness={0.55} />
           </mesh>
           {/* Glowing fierce eye */}
-          <mesh position={[0, 0, 0.14]}>
-            <boxGeometry args={[0.84, 0.46, 0.16]} />
-            <meshBasicMaterial color={[2.7, 0.72, 0.28]} toneMapped={false} />
+          <mesh position={[0, 0, 0.18]}>
+            <boxGeometry args={[0.92, 0.5, 0.18]} />
+            <meshBasicMaterial color={[2.8, 0.62, 0.22]} toneMapped={false} />
           </mesh>
           {/* Dark pupil + crisp white glint */}
-          <mesh position={[-side * 0.06, -0.02, 0.24]}>
-            <boxGeometry args={[0.3, 0.34, 0.05]} />
+          <mesh position={[-side * 0.06, -0.02, 0.29]}>
+            <boxGeometry args={[0.32, 0.36, 0.05]} />
             <meshStandardMaterial color="#121626" roughness={0.2} />
           </mesh>
-          <mesh position={[-side * 0.02, 0.06, 0.28]}>
-            <boxGeometry args={[0.1, 0.1, 0.03]} />
-            <meshBasicMaterial color={[2.0, 2.0, 2.0]} toneMapped={false} />
+          <mesh position={[-side * 0.02, 0.08, 0.33]}>
+            <boxGeometry args={[0.12, 0.12, 0.03]} />
+            <meshBasicMaterial color={[2.1, 2.1, 2.1]} toneMapped={false} />
           </mesh>
         </group>
       ))}

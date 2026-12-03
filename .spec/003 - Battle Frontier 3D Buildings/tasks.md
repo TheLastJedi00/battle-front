@@ -493,7 +493,7 @@ Spec: [context.md](./context.md)
     - registrar `'battle-pike': BattlePike3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **10.2 Verificar visualmente a Battle Pike no Chrome**
+- [x] **10.2 Verificar visualmente a Battle Pike no Chrome**
   - Teleportar via `window.__game.teleport(42, 30)`, `(38, 29)` e `(46, 29)` (vários ângulos em torno da cabeça), validar expressividade do rosto da Seviper, posição exata das presas sobre `(41, 28)`/`(43, 28)` e brilho vermelho dos olhos.
 
 ---
