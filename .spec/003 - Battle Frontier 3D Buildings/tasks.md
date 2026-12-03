@@ -534,14 +534,14 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(114, 17)`, a Battle Pyramid deve impor presença arqueológica inconfundível: 5 degraus geométricos perfeitamente escalonados em arenito dourado, sombras dramáticas entre os patamares, tochas acesas na entrada `(114, 14)` e assentamento exato no terraço `+0.83`.
 
-- [ ] **11.1 Implementar componente 3D `BattlePyramid3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **11.1 Implementar componente 3D `BattlePyramid3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/BattlePyramid3D.tsx`:
     - modelar os 5 patamares escalonados com cornijas, `pyramidion` dourado no ápice, faixa central frontal escalonada, portal trapezoidal em `(114, 14)` com recorte original, 2 pilares/obeliscos flanqueando a entrada e braseiros com chamas emissivas.
   - **Alterar** `src/world/buildings/registry.ts`:
     - registrar `'battle-pyramid': BattlePyramid3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **11.2 Verificar visualmente a Battle Pyramid no Chrome**
+- [x] **11.2 Verificar visualmente a Battle Pyramid no Chrome**
   - Teleportar via `window.__game.teleport(114, 17)` e `(114, 21)`, validar assentamento no terraço `+0.83`, definição dos 5 degraus com normal map, brilho quente das tochas e enquadramento junto à Battle Tower.
 
 ---
