@@ -184,7 +184,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Elevador, Corredores, Multi Partner Salon (8 Parceiros) & Battle Rooms (`feat/tower-rooms-cutscenes`)
 
-- [ ] **5.1 Testes TDD dos fluxos das 6 salas restantes da Battle Tower (falhando)**
+- [x] **5.1 Testes TDD dos fluxos das 6 salas restantes da Battle Tower (falhando)**
   - **Alterar** `src/logic/battleTowerScripts.test.ts`:
     - testar `buildBattleTowerOnEnterSteps(mapId, dialogues, session)` para:
       - **`BattleTowerElevator`:** entra no elevador (`moveNpc` + `movePlayer`), toca `elevator` + `cameraShake` + `ding-dong`, sai e redireciona para `BattleTowerCorridor` (Singles/Doubles), `BattleTowerMultiPartnerRoom` (Multis sem parceiro) ou `BattleTowerMultiCorridor` (Multis com parceiro / Link Multis);
