@@ -206,7 +206,7 @@ Spec: [context.md](./context.md)
     - implementar `findInteractionTarget`, `formatDialoguePages`, `oppositeDirection` e `buildInteractionSteps` cobrindo 100% dos 49 NPCs interagíveis, os 9 scripts especiais e as 13 placas.
   - **Como verificar:** `npx vitest run src/logic/npcScripts.test.ts` passa 100%.
 
-- [ ] **4.3 Implementar `src/audio/gbaSfx.ts` e `src/state/interactionStore.ts`**
+- [x] **4.3 Implementar `src/audio/gbaSfx.ts` e `src/state/interactionStore.ts`**
   - **Criar** `src/audio/gbaSfx.ts`:
     - exportar `GbaSfxId = 'blip' | 'select' | 'cancel' | 'sudowoodo-shake' | 'water' | 'zigzagoon-cry'`;
     - inicializar `AudioContext` lazy e seguro (try/catch para ambientes headless/sem áudio), respeitando flag global `soundEnabled`;
