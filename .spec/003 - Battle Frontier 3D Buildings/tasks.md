@@ -145,7 +145,7 @@ Spec: [context.md](./context.md)
     - registrar `'reception-gate': ReceptionGate3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **2.2 Verificar visualmente o Reception Gate no Chrome e calibrar proporções**
+- [x] **2.2 Verificar visualmente o Reception Gate no Chrome e calibrar proporções**
   - Abrir `http://localhost:4200`, teleportar via `window.__game.teleport(26, 67)` e `(26, 59)`, validar:
     - alinhamento exato das portas sul `(26, 65)` e norte `(26, 61)`;
     - silhueta do telhado, sombras no chão do cais, bloom suave das janelas e ausência de z-fighting;

@@ -1,220 +1,198 @@
 import { useMemo } from 'react'
-import * as THREE from 'three'
-import {
-  getBuildingSurfaceTextures,
-  loadBuildingCutoutTexture,
-  normalScaleVec,
-} from './buildingMaterials'
+import { createChamferedBoxGeometry, createHippedRoofGeometry } from './buildingGeometries'
+import { getBuildingSurfaceTextures, normalScaleVec } from './buildingMaterials'
 import type { BuildingModelProps } from './types'
 
-function createPedimentGeometry(width: number, height: number, depth: number): THREE.ExtrudeGeometry {
-  const shape = new THREE.Shape()
-  shape.moveTo(-width / 2, 0)
-  shape.lineTo(width / 2, 0)
-  shape.lineTo(0, height)
-  shape.closePath()
-
-  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false })
-  geo.translate(0, 0, -depth / 2)
-  return geo
-}
-
 /**
- * Reception Gate — monumental harbor entrance linking S.S. Tidal pier (26,65) to the main plaza (26,61).
+ * Reception Gate — authentic Pokemon Emerald Battle Frontier harbor entrance:
+ * Rounded peach-orange upper roof deck with 4 crimson studs, crimson curved canopy skirt,
+ * iconic blue-and-white triple-ring Frontier emblem, white rounded corner walls,
+ * faceted sky-blue bay windows framed in crimson, and central red entrance arch over (26,65)/(26,61).
  */
 export function ReceptionGate3D({ building, normalStrength }: BuildingModelProps) {
-  const { palette, textures } = building
+  const { palette } = building
 
-  const wallTex = useMemo(() => getBuildingSurfaceTextures('plaster', palette, false, 4, 1.5), [palette])
-  const roofTex = useMemo(() => getBuildingSurfaceTextures('shingles', palette, true, 5, 2.5), [palette])
-  const stoneTex = useMemo(() => getBuildingSurfaceTextures('stone-block', palette, false, 4, 1), [palette])
-  const doorTex = useMemo(
-    () => (textures.doorUrl ? loadBuildingCutoutTexture(textures.doorUrl) : null),
-    [textures.doorUrl],
-  )
-  const signTex = useMemo(
-    () => (textures.signUrl ? loadBuildingCutoutTexture(textures.signUrl) : null),
-    [textures.signUrl],
-  )
+  const wallTex = useMemo(() => getBuildingSurfaceTextures('plaster', palette, false, 3, 1.5), [palette])
+  const roofTex = useMemo(() => getBuildingSurfaceTextures('plaster', palette, true, 3, 2), [palette])
   const nScale = useMemo(() => normalScaleVec(normalStrength), [normalStrength])
 
-  const pedimentGeo = useMemo(() => createPedimentGeometry(3.4, 1.05, 0.7), [])
-
-  const bodyW = 8.6
-  const bodyD = 3.9
-  const baseH = 0.35
-  const wallH = 1.75
-  const roofY = baseH + wallH
+  const bodyW = 6.7
+  const bodyD = 4.2
+  const wallH = 1.65
   const frontZ = bodyD / 2
+
+  const bodyGeo = useMemo(() => createChamferedBoxGeometry(bodyW, wallH, bodyD, 0.55), [])
+  const skirtGeo = useMemo(() => createHippedRoofGeometry(bodyW + 0.25, bodyD + 0.25, bodyW - 0.15, bodyD - 0.25, 0.58), [])
+  const deckGeo = useMemo(() => createChamferedBoxGeometry(bodyW - 0.1, 0.62, bodyD - 0.3, 0.52), [])
+
+  const crimson = '#c84242'
+  const peach = '#f6b87a'
+  const peachSide = '#df8d5c'
+  const whiteWall = '#eff2f7'
+  const darkSlate = '#343e52'
 
   return (
     <group>
-      {/* Stone plinth / foundation */}
-      <mesh position={[0, baseH / 2, 0]} castShadow receiveShadow>
-        <boxGeometry args={[bodyW + 0.16, baseH, bodyD + 0.16]} />
-        <meshStandardMaterial
-          map={stoneTex.map}
-          normalMap={stoneTex.normalMap}
-          normalScale={nScale}
-          color={palette.wallShade}
-          roughness={0.88}
-        />
+      {/* Ground stone plinth */}
+      <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
+        <boxGeometry args={[bodyW + 0.1, 0.24, bodyD + 0.1]} />
+        <meshStandardMaterial color={palette.wallShade} roughness={0.86} />
       </mesh>
 
-      {/* Main cream stone hall */}
-      <mesh position={[0, baseH + wallH / 2, 0]} castShadow receiveShadow>
-        <boxGeometry args={[bodyW, wallH, bodyD]} />
+      {/* Rounded white main pavilion body */}
+      <mesh geometry={bodyGeo} position={[0, 0.18, 0]} castShadow receiveShadow>
         <meshStandardMaterial
           map={wallTex.map}
           normalMap={wallTex.normalMap}
           normalScale={nScale}
-          roughness={0.84}
+          color={whiteWall}
+          roughness={0.8}
         />
       </mesh>
 
-      {/* Corner & flanking pilasters */}
-      {[-4.22, -1.65, 1.65, 4.22].map((px) => (
-        <mesh key={`pf-${px}`} position={[px, baseH + wallH / 2, frontZ + 0.04]} castShadow receiveShadow>
-          <boxGeometry args={[0.32, wallH + 0.08, 0.24]} />
-          <meshStandardMaterial color={palette.wall} roughness={0.78} />
-        </mesh>
-      ))}
-      {[-4.22, 4.22].map((px) => (
-        <mesh key={`pb-${px}`} position={[px, baseH + wallH / 2, -frontZ - 0.04]} castShadow receiveShadow>
-          <boxGeometry args={[0.32, wallH + 0.08, 0.24]} />
-          <meshStandardMaterial color={palette.wall} roughness={0.78} />
-        </mesh>
-      ))}
-
-      {/* Cornice trim band under roof */}
-      <mesh position={[0, roofY + 0.07, 0]} castShadow receiveShadow>
-        <boxGeometry args={[bodyW + 0.45, 0.16, bodyD + 0.45]} />
-        <meshStandardMaterial color={palette.trim} roughness={0.62} metalness={0.18} />
+      {/* Dark recessed entrance archway (south & north) */}
+      <mesh position={[0, 0.85, frontZ - 0.04]} castShadow>
+        <boxGeometry args={[1.65, 1.45, 0.22]} />
+        <meshStandardMaterial color="#181e2b" roughness={0.95} />
+      </mesh>
+      <mesh position={[0, 0.85, -frontZ + 0.04]} castShadow>
+        <boxGeometry args={[1.65, 1.45, 0.22]} />
+        <meshStandardMaterial color="#181e2b" roughness={0.95} />
       </mesh>
 
-      {/* Hipped trapezoidal slate-blue roof (4-sided frustum rotated 45 deg & scaled) */}
-      <mesh
-        position={[0, roofY + 0.78, 0]}
-        rotation={[0, Math.PI / 4, 0]}
-        scale={[bodyW * 0.74, 1, bodyD * 0.78]}
-        castShadow
-        receiveShadow
-      >
-        <cylinderGeometry args={[0.56, 1.0, 1.32, 4]} />
+      {/* Rounded white columns framing the central entrance arch (south & north) */}
+      {[-0.95, 0.95].map((cx) => (
+        <group key={`arch-col-${cx}`}>
+          <mesh position={[cx, 0.95, frontZ + 0.06]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.2, 0.22, 1.72, 10]} />
+            <meshStandardMaterial color={whiteWall} roughness={0.74} />
+          </mesh>
+          <mesh position={[cx, 0.95, -frontZ - 0.06]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.2, 0.22, 1.72, 10]} />
+            <meshStandardMaterial color={whiteWall} roughness={0.74} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Twin faceted sky-blue bay windows framed in crimson (left & right of south entrance) */}
+      {[-2.15, 2.15].map((bx) => (
+        <group key={`bay-${bx}`} position={[bx, 0.92, frontZ + 0.16]}>
+          {/* Top & bottom crimson bay sills */}
+          <mesh position={[0, 0.56, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.85, 0.16, 0.44]} />
+            <meshStandardMaterial color={crimson} roughness={0.68} />
+          </mesh>
+          <mesh position={[0, -0.58, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.85, 0.16, 0.44]} />
+            <meshStandardMaterial color={crimson} roughness={0.68} />
+          </mesh>
+          {/* Peach angled top hood over bay window */}
+          <mesh position={[0, 0.68, -0.05]} castShadow>
+            <boxGeometry args={[1.92, 0.12, 0.42]} />
+            <meshStandardMaterial color={peachSide} roughness={0.72} />
+          </mesh>
+          {/* Glowing sky-blue glass front & angled sides */}
+          <mesh position={[0, 0, 0.18]}>
+            <boxGeometry args={[1.38, 0.96, 0.08]} />
+            <meshBasicMaterial color={[0.45, 1.05, 1.65]} toneMapped={false} />
+          </mesh>
+          <mesh position={[-0.78, 0, 0.06]} rotation={[0, -0.45, 0]}>
+            <boxGeometry args={[0.36, 0.96, 0.08]} />
+            <meshBasicMaterial color={[0.35, 0.9, 1.5]} toneMapped={false} />
+          </mesh>
+          <mesh position={[0.78, 0, 0.06]} rotation={[0, 0.45, 0]}>
+            <boxGeometry args={[0.36, 0.96, 0.08]} />
+            <meshBasicMaterial color={[0.35, 0.9, 1.5]} toneMapped={false} />
+          </mesh>
+          {/* Vertical dark mullions */}
+          {[-0.68, 0.68].map((mx) => (
+            <mesh key={mx} position={[mx, 0, 0.19]}>
+              <boxGeometry args={[0.07, 1.0, 0.1]} />
+              <meshStandardMaterial color={darkSlate} roughness={0.7} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+
+      {/* Central projecting crimson-and-peach oval canopy over south entrance */}
+      <group position={[0, 1.72, frontZ + 0.46]}>
+        <mesh castShadow receiveShadow scale={[1.15, 0.24, 0.68]}>
+          <cylinderGeometry args={[1.0, 1.08, 1, 14]} />
+          <meshStandardMaterial color={crimson} roughness={0.66} />
+        </mesh>
+        <mesh position={[0, 0.12, 0]} scale={[1.05, 0.1, 0.58]}>
+          <cylinderGeometry args={[0.96, 1.0, 1, 14]} />
+          <meshStandardMaterial color={peach} roughness={0.72} />
+        </mesh>
+      </group>
+
+      {/* Crimson curved canopy skirt wrapping the pavilion */}
+      <mesh geometry={skirtGeo} position={[0, wallH + 0.16, 0]} castShadow receiveShadow>
+        <meshStandardMaterial color={crimson} roughness={0.66} />
+      </mesh>
+      {/* Thin gold/peach pinstripe around crimson skirt */}
+      <mesh position={[0, wallH + 0.34, 0]}>
+        <boxGeometry args={[bodyW + 0.22, 0.06, bodyD + 0.22]} />
+        <meshStandardMaterial color={peach} roughness={0.65} />
+      </mesh>
+
+      {/* Upper rounded peach-orange roof deck */}
+      <mesh geometry={deckGeo} position={[0, wallH + 0.72, 0]} castShadow receiveShadow>
         <meshStandardMaterial
           map={roofTex.map}
           normalMap={roofTex.normalMap}
           normalScale={nScale}
-          roughness={0.72}
+          color={peach}
+          roughness={0.75}
         />
       </mesh>
 
-      {/* Roof crest gold trim rail */}
-      <mesh position={[0, roofY + 1.46, 0]} castShadow>
-        <boxGeometry args={[bodyW * 0.56, 0.1, bodyD * 0.46]} />
-        <meshStandardMaterial color={palette.trim} roughness={0.5} metalness={0.3} />
+      {/* Raised central ribbed runner down the middle of the roof deck */}
+      <mesh position={[0, wallH + 1.38, -0.05]} castShadow receiveShadow>
+        <boxGeometry args={[1.95, 0.16, bodyD - 0.18]} />
+        <meshStandardMaterial color={peachSide} roughness={0.72} />
       </mesh>
 
-      {/* Central triangular pediment over south entrance */}
-      <mesh geometry={pedimentGeo} position={[0, roofY + 0.14, frontZ + 0.26]} castShadow receiveShadow>
-        <meshStandardMaterial color={palette.roof} roughness={0.72} />
-      </mesh>
-      {/* Pediment inner cream tympanum */}
-      <mesh
-        geometry={pedimentGeo}
-        position={[0, roofY + 0.18, frontZ + 0.54]}
-        scale={[0.8, 0.78, 0.28]}
-      >
-        <meshStandardMaterial color={palette.wall} roughness={0.8} />
-      </mesh>
-      {/* Frontier crest / original sign cutout */}
-      {signTex && (
-        <mesh position={[0, roofY + 0.52, frontZ + 0.65]}>
-          <planeGeometry args={[1.3, 0.56]} />
-          <meshStandardMaterial map={signTex} roughness={0.65} />
-        </mesh>
-      )}
-
-      {/* South Portico canopy + columns (over warp 26,65) */}
-      <mesh position={[0, roofY - 0.05, frontZ + 0.42]} castShadow receiveShadow>
-        <boxGeometry args={[3.3, 0.22, 0.85]} />
-        <meshStandardMaterial color={palette.roofDark} roughness={0.7} />
-      </mesh>
-      {[-1.3, 1.3].map((cx) => (
-        <group key={`col-s-${cx}`} position={[cx, 0, frontZ + 0.65]}>
-          <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
-            <boxGeometry args={[0.38, 0.32, 0.38]} />
-            <meshStandardMaterial color={palette.wallShade} roughness={0.85} />
-          </mesh>
-          <mesh position={[0, 1.12, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[0.14, 0.16, 1.72, 8]} />
-            <meshStandardMaterial color={palette.wall} roughness={0.75} />
-          </mesh>
-          {/* Warm column sconce lamp */}
-          <mesh position={[0, 1.55, 0.17]}>
-            <boxGeometry args={[0.14, 0.2, 0.1]} />
-            <meshBasicMaterial color={[2.3, 1.9, 1.1]} toneMapped={false} />
-          </mesh>
-        </group>
-      ))}
-
-      {/* North Portico canopy + columns (over warp 26,61) */}
-      <mesh position={[0, roofY - 0.05, -frontZ - 0.38]} castShadow receiveShadow>
-        <boxGeometry args={[3.1, 0.2, 0.78]} />
-        <meshStandardMaterial color={palette.roofDark} roughness={0.7} />
-      </mesh>
-      {[-1.25, 1.25].map((cx) => (
-        <mesh key={`col-n-${cx}`} position={[cx, 1.05, -frontZ - 0.56]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.14, 0.15, 1.9, 8]} />
-          <meshStandardMaterial color={palette.wall} roughness={0.75} />
+      {/* 4 iconic crimson corner studs on the peach roof deck */}
+      {[
+        [-2.55, -1.35],
+        [2.55, -1.35],
+        [-2.55, 1.15],
+        [2.55, 1.15],
+      ].map(([sx, sz], idx) => (
+        <mesh key={`stud-${idx}`} position={[sx, wallH + 1.37, sz]} castShadow>
+          <cylinderGeometry args={[0.16, 0.18, 0.12, 8]} />
+          <meshStandardMaterial color={crimson} roughness={0.6} />
         </mesh>
       ))}
 
-      {/* Original pokeemerald double doors (south & north) */}
-      {doorTex && (
-        <>
-          <mesh position={[0, 0.92, frontZ + 0.03]}>
-            <planeGeometry args={[1.9, 1.5]} />
-            <meshStandardMaterial map={doorTex} roughness={0.68} />
-          </mesh>
-          <mesh position={[0, 0.92, -frontZ - 0.03]} rotation={[0, Math.PI, 0]}>
-            <planeGeometry args={[1.9, 1.5]} />
-            <meshStandardMaterial map={doorTex} roughness={0.68} />
-          </mesh>
-        </>
-      )}
-
-      {/* Frontier banners flanking south portico */}
-      {[-1.95, 1.95].map((bx) => (
-        <group key={`flag-${bx}`} position={[bx, 1.55, frontZ + 0.14]}>
-          <mesh position={[0, 0.42, 0]}>
-            <boxGeometry args={[0.48, 0.06, 0.06]} />
-            <meshStandardMaterial color={palette.trim} metalness={0.35} roughness={0.45} />
-          </mesh>
-          <mesh position={[0, 0, 0.02]} castShadow>
-            <boxGeometry args={[0.38, 0.82, 0.04]} />
-            <meshStandardMaterial color={palette.accent} roughness={0.75} />
-          </mesh>
-          <mesh position={[0, -0.04, 0.045]}>
-            <boxGeometry args={[0.18, 0.32, 0.02]} />
-            <meshStandardMaterial color={palette.trim} roughness={0.6} />
-          </mesh>
-        </group>
-      ))}
-
-      {/* 4 Illuminated front windows (2 left wing, 2 right wing) */}
-      {[-3.45, -2.55, 2.55, 3.45].map((wx) => (
-        <group key={`win-${wx}`} position={[wx, 1.22, frontZ + 0.03]}>
-          <mesh position={[0, 0, -0.01]}>
-            <boxGeometry args={[0.64, 0.88, 0.06]} />
-            <meshStandardMaterial color={palette.dark} roughness={0.8} />
-          </mesh>
-          <mesh position={[0, 0, 0.03]}>
-            <planeGeometry args={[0.5, 0.72]} />
-            <meshBasicMaterial color={[2.2, 1.85, 1.1]} toneMapped={false} />
-          </mesh>
-        </group>
-      ))}
+      {/* Iconic Blue-and-White Triple-Ring Battle Frontier Emblem on front roof center */}
+      <group position={[0, wallH + 1.49, 0.55]} rotation={[0.16, 0, 0]}>
+        {[
+          [0, 0, -0.44, 0.44],
+          [-0.4, 0, 0.24, 0.44],
+          [0.4, 0, 0.24, 0.44],
+        ].map(([ex, ey, ez, er], i) => (
+          <group key={`ring-${i}`} position={[ex, ey, ez]}>
+            <mesh castShadow>
+              <cylinderGeometry args={[er, er, 0.1, 16]} />
+              <meshStandardMaterial color="#3c96e8" roughness={0.42} />
+            </mesh>
+            <mesh position={[0, 0.055, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[er * 0.72, 0.065, 6, 16]} />
+              <meshBasicMaterial color={[1.3, 1.55, 1.85]} toneMapped={false} />
+            </mesh>
+            <mesh position={[0, 0.06, 0]}>
+              <cylinderGeometry args={[er * 0.24, er * 0.24, 0.04, 12]} />
+              <meshStandardMaterial color="#3c96e8" roughness={0.4} />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0, 0.04, 0.02]}>
+          <cylinderGeometry args={[0.36, 0.36, 0.12, 16]} />
+          <meshBasicMaterial color={[1.35, 1.5, 1.7]} toneMapped={false} />
+        </mesh>
+      </group>
     </group>
   )
 }
