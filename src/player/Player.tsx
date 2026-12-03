@@ -9,6 +9,7 @@ import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { Direction, MapData } from '../logic/types'
 import { STEP_DURATION_MS } from '../scene/constants'
+import { useAudioStore } from '../state/audioStore'
 import { useInteractionStore } from '../state/interactionStore'
 import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
@@ -26,8 +27,10 @@ type PlayerProps = {
 }
 
 export function Player({ map }: PlayerProps) {
-  const { terrainRelief, buildingRelief, soundEnabled } = useVisualControls()
+  const { terrainRelief, buildingRelief, soundEnabled, musicVolume, sfxVolume, musicTrack } =
+    useVisualControls()
   const reliefRef = useRef({ terrainRelief, buildingRelief })
+  const levaTrackInitRef = useRef(true)
   const groupRef = useRef<THREE.Group | null>(null)
   const spriteGroupRef = useRef<THREE.Group | null>(null)
   const jumpShadowRef = useRef<THREE.Mesh | null>(null)
@@ -49,6 +52,22 @@ export function Player({ map }: PlayerProps) {
   useEffect(() => {
     useInteractionStore.getState().setSoundEnabled(soundEnabled)
   }, [soundEnabled])
+
+  useEffect(() => {
+    useAudioStore.getState().setMusicVolume(musicVolume)
+  }, [musicVolume])
+
+  useEffect(() => {
+    useAudioStore.getState().setSfxVolume(sfxVolume)
+  }, [sfxVolume])
+
+  useEffect(() => {
+    if (levaTrackInitRef.current) {
+      levaTrackInitRef.current = false
+      return
+    }
+    useAudioStore.getState().setTrack(musicTrack)
+  }, [musicTrack])
 
   const texture = useMemo(() => {
     if (isFrontier) {

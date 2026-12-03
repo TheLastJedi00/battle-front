@@ -143,7 +143,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Jukebox HD-2D, Controles no Leva, E2E no Chrome & Documentação (`feat/audio-ui-e2e`)
 
-- [ ] **5.1 Criar `src/ui/AudioControl.tsx`, atualizar `DialogueBox.tsx`, Leva (`visualControls.ts`) e `window.__game.audio()`**
+- [x] **5.1 Criar `src/ui/AudioControl.tsx`, atualizar `DialogueBox.tsx`, Leva (`visualControls.ts`) e `window.__game.audio()`**
   - **Criar** `src/ui/AudioControl.tsx`:
     - widget compacto HD-2D fixo no canto inferior esquerdo (`bottom: 16, left: 16, zIndex: 60`, totalmente livre do `Perf` e do `Leva`) com `data-testid="audio-control"`:
       - botão de mudo global (`data-testid="sound-toggle"`) exibindo `AUDIO ON` / `AUDIO OFF` (ou ícone de nota/som + rótulo claro);

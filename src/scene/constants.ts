@@ -41,4 +41,7 @@ export const RELIEF_DEFAULTS = {
 export const NPC_AUDIO_DEFAULTS = {
   npcMovement: true,
   soundEnabled: true,
+  musicVolume: 0.55,
+  sfxVolume: 0.75,
+  musicTrack: 'mus_b_frontier' as const,
 }

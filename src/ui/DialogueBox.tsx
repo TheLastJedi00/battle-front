@@ -10,7 +10,6 @@ export function DialogueBox() {
   const pageComplete = useInteractionStore((s) => s.pageComplete)
   const choices = useInteractionStore((s) => s.choices)
   const selectedChoice = useInteractionStore((s) => s.selectedChoice)
-  const soundEnabled = useInteractionStore((s) => s.soundEnabled)
 
   useEffect(() => {
     if (mode !== 'message' || pageComplete) return
@@ -49,34 +48,6 @@ export function DialogueBox() {
           50% { transform: translateY(4px); }
         }
       `}</style>
-
-      {/* Discrete GBA audio toggle (bottom-left, clear of Perf top-left and Leva right) */}
-      <button
-        type="button"
-        data-testid="sound-toggle"
-        aria-label={soundEnabled ? 'Mute GBA sound effects' : 'Unmute GBA sound effects'}
-        title={soundEnabled ? 'Som GBA: Ligado (clique para silenciar)' : 'Som GBA: Mudo (clique para ativar)'}
-        onClick={() => useInteractionStore.getState().toggleSound()}
-        style={{
-          position: 'fixed',
-          bottom: 16,
-          left: 16,
-          zIndex: 60,
-          background: 'rgba(20, 34, 48, 0.82)',
-          color: '#f5f8fc',
-          border: '2px solid #7fa0bc',
-          borderRadius: 8,
-          padding: '6px 10px',
-          fontFamily: '"Courier New", Consolas, monospace',
-          fontSize: 13,
-          fontWeight: 700,
-          cursor: 'pointer',
-          boxShadow: '0 3px 10px rgba(0, 0, 0, 0.35)',
-          userSelect: 'none',
-        }}
-      >
-        {soundEnabled ? 'SFX ON' : 'SFX OFF'}
-      </button>
 
       {showDialogueBox && (
         <div
