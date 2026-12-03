@@ -30,7 +30,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Galeria 3D, Integridade, E2E & Documentação (`feat/ranking-3d-e2e`)
 
-- [ ] **3.1 Criar `RankingHallProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/ranking-hall.spec.ts`**
+- [x] **3.1 Criar `RankingHallProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/ranking-hall.spec.ts`**
   - Modelar molduras douradas 3D dos 10 quadros, pedestais e colunas ao longo dos 53 tiles.
   - Testar no Chrome entrada/saída `(91, 12)` ↔ `(91, 13)` (`mus_lilycove_museum`), leitura de placas direcionais e abertura de `[data-testid="results-board"]` em quadros das alas Oeste, Centro e Leste.
   - Atualizar `AGENTS.md` / `CLAUDE.md` e consolidar em `release/016-ranking-hall`.
