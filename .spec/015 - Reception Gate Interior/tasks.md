@@ -31,7 +31,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D, Integridade, E2E & Documentação (`feat/gate-3d-e2e`)
 
-- [ ] **3.1 Criar `ReceptionGateProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/reception-gate.spec.ts`**
+- [x] **3.1 Criar `ReceptionGateProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/reception-gate.spec.ts`**
   - Modelar os 4 balcões simétricos (`MB_COUNTER`) e pórticos norte/sul em `src/world/interiors/ReceptionGateProps3D.tsx`.
   - Testar no Chrome: entrar pelo sul `(26,65)` → conversar com `FacilityGuide` via `MB_COUNTER` → atravessar e sair pelo norte em `(26,60)` → voltar pelo norte `(26,61)` e sair pelo sul `(26,66)`.
   - Atualizar `AGENTS.md` / `CLAUDE.md` e consolidar em `release/015-reception-gate`.
