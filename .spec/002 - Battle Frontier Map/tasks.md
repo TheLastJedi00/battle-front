@@ -91,7 +91,7 @@ Spec: [context.md](./context.md)
     - caso contrário, verifica `vendor/pokeemerald-expansion/`; se não existir, executa `git clone --depth 1 https://github.com/rh-hideout/pokeemerald-expansion.git vendor/pokeemerald-expansion` com log claro de progresso;
     - valida a presença de `data/layouts/layouts.json` e `data/maps/BattleFrontier_OutsideWest/map.json`, lançando erro descritivo se o caminho for inválido.
 
-- [ ] **2.2 Compositor de atlases PNG e extrator de animações de tiles**
+- [x] **2.2 Compositor de atlases PNG e extrator de animações de tiles**
   - **Criar** `scripts/pokeemerald/buildAtlas.ts`:
     - recebe o grid costurado + os 3 tilesets (`general`, `battle_frontier_outside_west`, `battle_frontier_outside_east`), cada um com `tiles.png`, `metatiles.bin`, `metatile_attributes.bin` e paletas `00.pal`–`12.pal`;
     - deduplica os `metatileId` efetivamente presentes no mapa costurado em um índice compacto `1..N`;
