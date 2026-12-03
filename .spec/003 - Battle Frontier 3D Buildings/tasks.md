@@ -183,7 +183,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(59, 53)`, o prédio deve parecer saído diretamente de um remake HD-2D de Pokémon Emerald: abóbada vermelha inconfundível, Pokébola nítida na testa do telhado, porta exatamente no tile `(59, 51)` e contraste harmonioso com o Poké Mart do outro lado da avenida.
 
-- [ ] **3.1 Implementar componente 3D `PokemonCenter3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **3.1 Implementar componente 3D `PokemonCenter3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/PokemonCenter3D.tsx`:
     - modelar abóbada curva (`ExtrudeGeometry` com perfil de arco suave ao longo de X), friso metálico de beiral, corpo principal com rodapé, medalhão de Pokébola em relevo na testa frontal, porta com recorte original do decomp, marquise e janelas emissivas.
   - **Alterar** `src/world/buildings/registry.ts`:

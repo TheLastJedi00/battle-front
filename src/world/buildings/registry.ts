@@ -1,12 +1,13 @@
 import type { ComponentType } from 'react'
 import type { BuildingKind } from '../../logic/types'
 import { FallbackBuildingBox } from './FallbackBuildingBox'
+import { PokemonCenter3D } from './PokemonCenter3D'
 import { ReceptionGate3D } from './ReceptionGate3D'
 import type { BuildingModelProps } from './types'
 
 export const BUILDING_REGISTRY: Record<BuildingKind, ComponentType<BuildingModelProps>> = {
   'reception-gate': ReceptionGate3D,
-  'pokemon-center': FallbackBuildingBox,
+  'pokemon-center': PokemonCenter3D,
   'poke-mart': FallbackBuildingBox,
   'battle-tower': FallbackBuildingBox,
   'battle-dome': FallbackBuildingBox,
