@@ -22,7 +22,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Scripts TDD (Enfermeira Joy, Skitty & Cable Club 2F) (`feat/pokecenter-scripts`)
 
-- [ ] **2.1 Testes TDD em `src/logic/pokemonCenterScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/pokemonCenterScripts.test.ts` (falhando)**
   - Testar `Nurse` (`YES` → animação + `sfx('heal')` + agradecimento; `NO` → despedida), `Skitty` (`sfx('skitty-cry')` + texto), `SchoolKid`, `Man`, `Picnicker` e os 4 NPCs do 2F (`UnionRoomAttendant`, `WirelessClubAttendant`, `DirectCornerAttendant`, `MysteryGiftMan`).
 
 - [ ] **2.2 Implementar `src/logic/pokemonCenterScripts.ts` e conectar em `npcScripts.ts`**
