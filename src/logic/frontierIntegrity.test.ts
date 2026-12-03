@@ -3,9 +3,10 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { AudioManifest } from '../audio/types'
 import { DIRECTION_VECTORS } from './grid'
+import { INTERIOR_MAP_URLS, isInteriorMapJson, parseInteriorMap } from './interiorMap'
 import { createNpcRuntimeState } from './npcMovement'
 import { buildInteractionSteps } from './npcScripts'
-import type { DialogueDatabase, NpcPlacement, SignPlacement } from './types'
+import type { DialogueDatabase, InteriorMapJson, NpcPlacement, SignPlacement } from './types'
 
 const FRONTIER_JSON_PATH = resolve('public/maps/battle-frontier/frontier.json')
 const HAS_IMPORTED_MAP = existsSync(FRONTIER_JSON_PATH)
@@ -250,7 +251,20 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       expect(song.loopEndSec).toBeGreaterThan(song.loopStartSec)
     }
 
-    for (const sfxId of ['blip', 'select', 'cancel', 'wall-hit', 'ledge', 'sudowoodo-shake', 'water']) {
+    for (const sfxId of [
+      'blip',
+      'select',
+      'cancel',
+      'wall-hit',
+      'ledge',
+      'sudowoodo-shake',
+      'water',
+      'door',
+      'exit',
+      'sliding-door',
+      'elevator',
+      'ding-dong',
+    ]) {
       expect(manifest.sfx[sfxId]?.events.length, `missing sfx ${sfxId}`).toBeGreaterThan(0)
     }
 
@@ -269,5 +283,68 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
 
     // Drumset base note offset must be preserved (e.g. voicegroup_frlg_drumset -> 36)
     expect(manifest.voicegroupOffsets?.['voicegroup_frlg_drumset']).toBe(36)
+  })
+
+  it('exporta todas as 7 salas da Battle Tower em public/maps/interiors/ com atlases, MB_COUNTER e scripts resolvidos', () => {
+    const entries = Object.entries(INTERIOR_MAP_URLS)
+    expect(entries).toHaveLength(7)
+
+    for (const [mapId, publicUrl] of entries) {
+      const jsonPath = resolve('public', publicUrl.replace(/^\//, ''))
+      expect(existsSync(jsonPath), `missing interior JSON ${jsonPath}`).toBe(true)
+
+      const raw = JSON.parse(readFileSync(jsonPath, 'utf8')) as InteriorMapJson
+      expect(isInteriorMapJson(raw), `invalid InteriorMapJson for ${mapId}`).toBe(true)
+      expect(raw.id).toBe(mapId)
+      expect(raw.kind).toBe('interior')
+      expect(raw.musicTrack).toBe('mus_b_tower')
+
+      const groundPng = resolve('public', raw.atlas.groundUrl.replace(/^\//, ''))
+      const overheadPng = resolve('public', raw.atlas.overheadUrl.replace(/^\//, ''))
+      expect(existsSync(groundPng), `missing ${groundPng}`).toBe(true)
+      expect(existsSync(overheadPng), `missing ${overheadPng}`).toBe(true)
+
+      const parsed = parseInteriorMap(raw)
+      expect(parsed.kind).toBe('interior')
+      expect(parsed.width).toBeGreaterThan(0)
+      expect(parsed.height).toBeGreaterThan(0)
+    }
+
+    // BattleTowerLobby specific structural assertions
+    const lobbyPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY.replace(/^\//, ''),
+    )
+    const lobby = JSON.parse(readFileSync(lobbyPath, 'utf8')) as InteriorMapJson
+    expect(lobby.width).toBe(25)
+    expect(lobby.height).toBe(10)
+    expect(lobby.npcs).toHaveLength(9)
+    expect(lobby.signs).toHaveLength(5)
+    expect(lobby.warps).toHaveLength(3)
+    expect(lobby.behaviorConstants.MB_COUNTER).toBe(0x80)
+    expect(lobby.behaviors.includes(lobby.behaviorConstants.MB_COUNTER!)).toBe(true)
+
+    for (const npc of lobby.npcs) {
+      const rt = createNpcRuntimeState(npc, () => 0.5)
+      const steps = buildInteractionSteps({ kind: 'npc', npc: rt }, lobby.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `Lobby NPC ${npc.id} (${npc.scriptId}) must resolve steps`).toBeGreaterThan(0)
+    }
+    for (const sign of lobby.signs) {
+      const steps = buildInteractionSteps({ kind: 'sign', sign }, lobby.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `Lobby sign ${sign.id} (${sign.scriptId}) must resolve steps`).toBeGreaterThan(0)
+    }
+
+    // MultiPartnerRoom — 1 attendant + 8 partners must all resolve steps
+    const salonPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM.replace(/^\//, ''),
+    )
+    const salon = JSON.parse(readFileSync(salonPath, 'utf8')) as InteriorMapJson
+    expect(salon.npcs).toHaveLength(9)
+    for (const npc of salon.npcs) {
+      const rt = createNpcRuntimeState(npc, () => 0.5)
+      const steps = buildInteractionSteps({ kind: 'npc', npc: rt }, salon.dialogues, {}, 'BRENDAN')
+      expect(steps.length, `Salon NPC ${npc.id} (${npc.scriptId}) must resolve steps`).toBeGreaterThan(0)
+    }
   })
 })

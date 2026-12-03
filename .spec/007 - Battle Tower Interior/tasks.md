@@ -211,7 +211,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 6 — Integridade, Suíte E2E Completa no Chrome & Documentação (`feat/tower-tests-docs`)
 
-- [ ] **6.1 Expandir `src/logic/frontierIntegrity.test.ts` para validar os 7 interiores da Battle Tower e os 5 novos SFX**
+- [x] **6.1 Expandir `src/logic/frontierIntegrity.test.ts` para validar os 7 interiores da Battle Tower e os 5 novos SFX**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`:
     - validar existência e estrutura de todos os **7 arquivos JSON** e seus respectivos `ground-atlas.png` / `overhead-atlas.png` em `public/maps/interiors/`;
     - validar que o `BattleTowerLobby` possui 9 NPCs, 5 `signs`, 3 warps e tiles com `MB_COUNTER`;
