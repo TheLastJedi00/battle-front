@@ -296,7 +296,7 @@ Spec: [context.md](./context.md)
       7. **Zero erros de console** durante toda a execução.
   - **Como verificar:** `npm run e2e` passa 100%.
 
-- [ ] **6.3 Atualizar documentação (`AGENTS.md` / `CLAUDE.md`) e validação final completa**
+- [x] **6.3 Atualizar documentação (`AGENTS.md` / `CLAUDE.md`) e validação final completa**
   - **Alterar** `AGENTS.md` (e `CLAUDE.md`, se presente):
     - documentar o novo pipeline de extração de scripts/diálogos/placas (`scripts/pokeemerald/extractScripts.ts`), motor puro de NPCs (`src/logic/npcMovement.ts`, `src/logic/npcScripts.ts`), stores (`npcStore.ts`, `interactionStore.ts`), áudio GBA (`src/audio/gbaSfx.ts`), indicador flutuante (`InteractionPrompt.tsx`) e caixa de diálogo (`src/ui/DialogueBox.tsx`).
   - **Rodar validação final:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e`, além de inspeção final no Chrome em `http://localhost:4200`.
