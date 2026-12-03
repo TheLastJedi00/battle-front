@@ -99,7 +99,7 @@ Spec: [context.md](./context.md)
     - exportar classe `M4aSequencer` com timer de lookahead (`intervalMs = 35`, `lookaheadSec = 0.14`) agendando eventos exatos no `AudioContext.currentTime`, tratando loop perfeito `intro → [ loopStartSec .. loopEndSec ]` para BGM e término automático (`onEnded`) para SFX one-shot.
   - **Como verificar:** `npx vitest run src/audio/m4aSequencer.test.ts` passa 100%.
 
-- [ ] **3.3 Implementar `src/audio/audioEngine.ts` e `src/state/audioStore.ts`**
+- [x] **3.3 Implementar `src/audio/audioEngine.ts` e `src/state/audioStore.ts`**
   - **Criar** `src/audio/audioEngine.ts`:
     - singleton `audioEngine` gerenciando:
       - carregamento assíncrono e cache de `/audio/pokeemerald/audio-manifest.json` + decodificação lazy/cacheada de `AudioBuffer` dos `.wav` usados por cada música/SFX/cry;
