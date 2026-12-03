@@ -127,7 +127,7 @@ Spec: [context.md](./context.md)
     - manter as assinaturas `playGbaSfx`, `setGbaSfxEnabled`, `isGbaSfxEnabled` delegando ao `audioEngine` / `audioStore` (usando os `.mid` originais e cries `.wav` reais do `pokeemerald-expansion` quando carregados, com fallback silencioso seguro se ainda não desbloqueado).
   - **Como verificar:** `npx vitest run src/logic/npcScripts.test.ts` e `npm test` passam.
 
-- [ ] **4.2 Conectar `ledge`, `wall-hit` (com cooldown), desbloqueio no 1º gesto e sincronização com `interactionStore`**
+- [x] **4.2 Conectar `ledge`, `wall-hit` (com cooldown), desbloqueio no 1º gesto e sincronização com `interactionStore`**
   - **Alterar** `src/state/interactionStore.ts`:
     - delegar `soundEnabled` / `toggleSound()` / `setSoundEnabled()` ao `useAudioStore` (mantendo compatibilidade total com callers existentes).
   - **Alterar** `src/player/Player.tsx`:

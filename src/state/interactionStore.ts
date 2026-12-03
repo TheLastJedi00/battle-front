@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { playGbaSfx, setGbaSfxEnabled } from '../audio/gbaSfx'
+import { playGbaSfx } from '../audio/gbaSfx'
 import {
   buildInteractionSteps,
   findInteractionTarget,
@@ -8,6 +8,7 @@ import {
   type ScriptStep,
 } from '../logic/npcScripts'
 import type { Direction, MapData, TilePos } from '../logic/types'
+import { useAudioStore } from './audioStore'
 import { useNpcStore } from './npcStore'
 
 export type InteractionMode = 'idle' | 'message' | 'choice' | 'busy'
@@ -333,13 +334,12 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
     },
 
     toggleSound() {
-      const next = !get().soundEnabled
-      setGbaSfxEnabled(next)
-      set({ soundEnabled: next })
+      useAudioStore.getState().toggleMuted()
+      set({ soundEnabled: !useAudioStore.getState().muted })
     },
 
     setSoundEnabled(enabled) {
-      setGbaSfxEnabled(enabled)
+      useAudioStore.getState().setMuted(!enabled)
       set({ soundEnabled: enabled })
     },
 
