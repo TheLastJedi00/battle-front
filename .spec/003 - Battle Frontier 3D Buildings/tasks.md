@@ -362,7 +362,7 @@ Spec: [context.md](./context.md)
     - registrar `'battle-palace': BattlePalace3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **7.2 Verificar visualmente o Battle Palace no Chrome**
+- [x] **7.2 Verificar visualmente o Battle Palace no Chrome**
   - Teleportar via `window.__game.teleport(101, 59)` e `(101, 49)`, validar silhueta do pagode duplo, brilho quente das lanternas/janelas, sombras no jardim e caminho norte desobstruído.
 
 ---
