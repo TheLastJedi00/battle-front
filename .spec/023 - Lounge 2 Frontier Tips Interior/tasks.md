@@ -18,7 +18,7 @@ Spec: [context.md](./context.md)
 - [x] **1.2 Testes TDD e implementação de `src/logic/lounge2Scripts.ts`**
   - Testar `FrontierManiac` (dicas das instalações com escolha de tópico + textos originais), `Maniac1`, `Maniac2`, `Maniac3` e `TriathleteF`.
 
-- [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge2.spec.ts` e atualizar docs**
+- [x] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge2.spec.ts` e atualizar docs**
   - Testar no Chrome entrada/saída `(45,44)` ↔ `(45,45)` e interação com os 5 NPCs; consolidar em `release/023-lounge2-frontier-tips`.
   - **Como verificar:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e` passam 100%.
 
