@@ -355,7 +355,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(101, 59)`, o Battle Palace deve transmitir imediatamente a serenidade e grandiosidade de um santuário oriental: telhado duplo escalonado com beirais largos, colunas marcantes, lanternas brilhando com o Bloom e porta alinhada a `(101, 56)`.
 
-- [ ] **7.1 Implementar componente 3D `BattlePalace3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **7.1 Implementar componente 3D `BattlePalace3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/BattlePalace3D.tsx`:
     - modelar plataforma de pedra, 1º pavimento com colunas, 1º telhado pagode com beirais arrebitados, 2º pavimento com janelas *shoji*, 2º telhado pagode com ornamentos de cumeeira, pórtico de entrada em `(101, 56)` com recorte original e par de lanternas emissivas.
   - **Alterar** `src/world/buildings/registry.ts`:
