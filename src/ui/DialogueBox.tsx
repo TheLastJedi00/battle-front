@@ -50,7 +50,7 @@ export function DialogueBox() {
         }
       `}</style>
 
-      {/* Discrete GBA audio toggle (bottom-right, clear of Perf and Leva) */}
+      {/* Discrete GBA audio toggle (bottom-left, clear of Perf top-left and Leva right) */}
       <button
         type="button"
         data-testid="sound-toggle"
@@ -60,8 +60,8 @@ export function DialogueBox() {
         style={{
           position: 'fixed',
           bottom: 16,
-          right: 16,
-          zIndex: 40,
+          left: 16,
+          zIndex: 60,
           background: 'rgba(20, 34, 48, 0.82)',
           color: '#f5f8fc',
           border: '2px solid #7fa0bc',

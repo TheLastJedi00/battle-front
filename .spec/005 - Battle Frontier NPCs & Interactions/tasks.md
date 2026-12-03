@@ -284,7 +284,7 @@ Spec: [context.md](./context.md)
       - dicionário `dialogues.texts` e `dialogues.scripts` resolvendo 100% dos 49 NPCs interagíveis (incluindo `BattleFrontier_OutsideWest_EventScript_Man3`, `FerryAttendant`, `Sudowoodo`, `OldWoman`) e 100% das 13 placas sem labels faltando.
   - **Como verificar:** `npx vitest run src/logic/frontierIntegrity.test.ts` passa.
 
-- [ ] **6.2 Adicionar suíte E2E de NPCs vivos e interações em `e2e/battle-frontier.spec.ts`**
+- [x] **6.2 Adicionar suíte E2E de NPCs vivos e interações em `e2e/battle-frontier.spec.ts`**
   - **Alterar** `e2e/battle-frontier.spec.ts`:
     - testar no Chrome (servido em `http://localhost:4200`):
       1. **NPCs se movem de verdade:** registrar posições via `window.__game.npcs()` de NPCs móveis (ex.: Ninja Boy / Cycling Triathlete F / Psychic M), aguardar ~1.5s e verificar que mudaram de tile/posição mantendo-se dentro do seu `movementRange`;
@@ -306,3 +306,4 @@ Spec: [context.md](./context.md)
 ## Registro de alterações
 
 - **Fase 3 (Task 3.3):** Ajustado `e2e/battle-frontier.spec.ts` para selecionar um NPC estático (`MOVEMENT_TYPE_FACE_*`) via `window.__game.npcs()` no teste de colisão (já que `npcs[0]` agora caminha livremente conforme `MOVEMENT_TYPE_WANDER_AROUND`) e usar `waitForFunction` ao caminhar sob o arco da Battle Arena.
+- **Fase 6 (Task 6.2):** Reposicionado o botão discreto de áudio (`data-testid="sound-toggle"`) em `src/ui/DialogueBox.tsx` de `bottom: 16, right: 16` para `bottom: 16, left: 16` (`zIndex: 60`) para não ficar sob o painel expandido do Leva no canto direito em DEV.
