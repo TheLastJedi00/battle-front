@@ -21,7 +21,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Pool de Rental Pokémon, Scripts TDD & Terminal UI (`feat/factory-scripts-ui`)
 
-- [ ] **2.1 Testes TDD em `src/logic/battleFactoryScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/battleFactoryScripts.test.ts` (falhando)**
   - Testar `drawRentalDraft(levelMode, seed)` (6 Pokémon distintos com golpes/itens/naturezas válidos) e `buildOpponentStyleHint(pool)`;
   - Testar Lobby (`SinglesAttendant`, `DoublesAttendant`, `ShowSinglesResults`, `ShowDoublesResults`, `RulesBoard`, 4 visitantes), `PreBattleRoom` `onEnter` (dica do cientista + passo `showRentalTerminal` + confirmação dos 3 Pokémon + warp para `BattleRoom`) e `BattleRoom` (entrada com 6 cientistas + retorno ao Lobby).
 
