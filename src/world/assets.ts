@@ -47,6 +47,22 @@ function configurePixelTexture(tex: THREE.Texture): THREE.Texture {
   return tex
 }
 
+/**
+ * Troca a imagem de uma textura já enviada à GPU. O three aloca o armazenamento
+ * imutável (`texStorage2D`) no primeiro upload; se a nova imagem tiver outro
+ * tamanho, ela seria gravada num canto da alocação antiga e o `repeat`/`offset`
+ * amostraria pixels errados (ex.: dois quadros da spritesheet). `dispose()`
+ * força a realocação no próximo uso.
+ */
+export function swapTextureImage(tex: THREE.Texture, img: HTMLImageElement): void {
+  const prev = tex.image as { width?: number; height?: number } | null | undefined
+  if (!prev || prev.width !== img.width || prev.height !== img.height) {
+    tex.dispose()
+  }
+  tex.image = img
+  tex.needsUpdate = true
+}
+
 function loadCachedImage(url: string): Promise<HTMLImageElement> {
   let promise = imagePromiseCache.get(url)
   if (!promise) {
@@ -87,10 +103,7 @@ export function loadExternalSpriteTexture(
   externalTextureCache.set(url, tex)
 
   void loadCachedImage(url)
-    .then((img) => {
-      tex.image = img
-      tex.needsUpdate = true
-    })
+    .then((img) => swapTextureImage(tex, img))
     .catch(() => {
       // keep placeholder fallback image
     })
@@ -110,10 +123,7 @@ export function createExternalSpriteSheetTexture(
   tex.offset.set(0, 1 - 1 / rows)
 
   void loadCachedImage(url)
-    .then((img) => {
-      tex.image = img
-      tex.needsUpdate = true
-    })
+    .then((img) => swapTextureImage(tex, img))
     .catch(() => {
       // keep placeholder fallback image
     })
