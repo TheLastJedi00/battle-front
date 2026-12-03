@@ -99,7 +99,7 @@ Spec: [context.md](./context.md)
     - grava `ground-atlas.png` e `overhead-atlas.png` com células de 16×16 + 1 px de padding (extrusão de borda de 1 px para zerar *texture bleeding*), codificados via `encode` do `fast-png`;
     - lê os frames de animação em `data/tilesets/primary/general/anim/` e `secondary/battle_frontier_outside_{west,east}/anim/` (água, flores, bandeiras), identifica quais metatiles do `ground-atlas` contêm sub-tiles animados, compõe os frames alternativos desses metatiles em `anim-atlas.png` e devolve os metadados `animations: AtlasAnimation[]` (`{ atlasIndex, frames: { x, y }[], intervalMs }`).
 
-- [ ] **2.3 Extrator de sprites do protagonista e NPCs**
+- [x] **2.3 Extrator de sprites do protagonista e NPCs**
   - **Criar** `scripts/pokeemerald/extractSprites.ts`:
     - localiza os spritesheets e paletas do protagonista (`brendan` e `may`) em `graphics/object_events/pics/people/` e de cada `graphics_id` (`OBJ_EVENT_GFX_*`) presente nos `object_events` de `BattleFrontier_OutsideWest` e `BattleFrontier_OutsideEast` (lendo o mapeamento de tabela em `src/data/object_events/object_event_graphics_info_pointers.h` / `object_event_graphics_info.h` / `object_event_pic_tables.h` ou mapa explícito de fallback);
     - aplica a paleta `.pal` com índice `0` transparente;
