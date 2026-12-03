@@ -169,7 +169,7 @@ Spec: [context.md](./context.md)
     - conectar `RocksAndBoulders3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **4.2 Verificar visualmente pedras e montes rochosos no Chrome**
+- [x] **4.2 Verificar visualmente pedras e montes rochosos no Chrome**
   - Teleportar para Battle Pyramid `(114, 18)`, Scott's House `(43, 7)` e Battle Arena `(92, 34)`, validando encaixe no solo 3D, sombras e ausência de z-fighting.
 
 ---
