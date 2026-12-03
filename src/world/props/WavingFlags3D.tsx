@@ -72,8 +72,12 @@ export function WavingFlags3D({ props, terrainRelief, windUniforms }: PropGroupP
     if (!poleRef.current || !finialRef.current || !clothRef.current) return
 
     flags.forEach((f, i) => {
-      // Anchor pole on the left edge of the 2-tile flag span so cloth waves neatly across the span
-      dummy.position.set(f.x + 0.35, f.baseY * terrainRelief, f.y + 0.5)
+      // Anchor pole on the left edge of the 2-tile flag span so cloth waves neatly across the span.
+      // 'side' flags hang from the canal wall: pole on the wall's east edge, cloth over the plaza.
+      // 'banner' flags (2x2): the pole foot is on the lower tile row.
+      const ax = f.variant === 'side' ? 0.85 : 0.35
+      const az = f.variant === 'banner' ? 1.3 : 0.5
+      dummy.position.set(f.x + ax, f.baseY * terrainRelief, f.y + az)
       dummy.rotation.set(0, -0.12, 0)
       dummy.scale.set(1, 1, 1)
       dummy.updateMatrix()

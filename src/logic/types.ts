@@ -140,6 +140,7 @@ export type PropKind =
   | 'bench'
   | 'entrance-arch'
   | 'arena-arch'
+  | 'fence'
 
 export type PropPlacement = {
   id: string

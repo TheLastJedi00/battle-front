@@ -90,7 +90,8 @@ export const ENTRANCE_ARCH_SPECS: ArchSpec[] = [
     h: 1,
     heightSampleX: 26,
     heightSampleY: 50,
-    overheadClearRect: { x: 24, y: 48, w: 5, h: 3 },
+    // The arch artwork spans the 4 rows above the pillar row (y=46..49), like the other two arches.
+    overheadClearRect: { x: 24, y: 46, w: 5, h: 5 },
     pillarClearTiles: [
       { x: 24, y: 50 },
       { x: 28, y: 50 },
@@ -115,13 +116,57 @@ export const ENTRANCE_ARCH_SPECS: ArchSpec[] = [
   },
 ]
 
+// Raised planters: corners + edges, including the middle edge tiles of long planters (0x209/0x211/0x219).
 const PLANTER_IDS = new Set([
-  0x208, 0x20a, 0x210, 0x212, 0x218, 0x21a,
-  0x408, 0x40a, 0x410, 0x412, 0x418, 0x41a,
+  0x208, 0x209, 0x20a, 0x210, 0x211, 0x212, 0x218, 0x219, 0x21a,
+  0x408, 0x409, 0x40a, 0x410, 0x411, 0x412, 0x418, 0x419, 0x41a,
 ])
 
 const FLAG_LEFT_IDS = new Set([0x39e, 0x59e])
 const FLAG_RIGHT_IDS = new Set([0x39f, 0x59f])
+/** Pole stub drawn on the fence row right under a pennant flag. */
+const FLAG_POLE_STUB_IDS = new Set([0x3fd, 0x5fd])
+/** Flags hung on the side walls of the canals: top (pole + cloth), cloth tip to the east, pole base below. */
+const SIDE_FLAG_TOP_IDS = new Set([0x3f6, 0x5f6])
+const SIDE_FLAG_TIP_IDS = new Set([0x3f7, 0x5f7])
+const SIDE_FLAG_BASE_IDS = new Set([0x3f5, 0x5f5])
+/** 2x2 banner flags along the north shore and the south pier: West (0x3c6..) and East (0x5ea..). */
+const BANNER_FLAG_SETS: [number, number, number][][] = [
+  [
+    [0, 0, 0x3c6],
+    [1, 0, 0x3c7],
+    [0, 1, 0x3ce],
+    [1, 1, 0x3cf],
+  ],
+  [
+    [0, 0, 0x5ea],
+    [1, 0, 0x5eb],
+    [0, 1, 0x5f2],
+    [1, 1, 0x5f3],
+  ],
+]
+
+/**
+ * Hoenn trees are 2 tiles wide: crowns (0x0e|0x0f), trunks (0x0c6|0x0c7), bases (0x016|0x017).
+ * 0x0ce is a crown drawn over a cliff edge, 0x01d a crown over the plaza edge.
+ */
+const TREE_BASE_IDS = new Set([0x016, 0x017])
+const TREE_TRUNK_IDS = new Set([0x0c6, 0x0c7])
+const TREE_CROWN_IDS = new Set([0x00e, 0x00f, 0x01d, 0x0ce])
+
+/** 2x2 boulders: Pyramid desert mounds / Arena boulders (0x0a3..) and garden rocks (0x083..). */
+const ROCK_MOUND_SETS: [number, number, number, number][] = [
+  [0x0a3, 0x0a4, 0x0ab, 0x0ac],
+  [0x083, 0x084, 0x08b, 0x08c],
+]
+
+/** Garden / cliff-top fences: corners, edges and straight runs. */
+const FENCE_IDS = new Set([0x134, 0x138, 0x13a, 0x140, 0x142, 0x148, 0x149, 0x14a])
+
+/** Arch artwork above the pillar row of the entrance arches (painted on the ground layer too). */
+const ARCH_ART_IDS = new Set([
+  0x20b, 0x20c, 0x20d, 0x20e, 0x20f, 0x213, 0x214, 0x215, 0x216, 0x217, 0x21e, 0x23c, 0x23d, 0x23e,
+])
 
 export type DetectPropsResult = {
   props: DetectedProp[]
@@ -193,7 +238,7 @@ export function detectMapProps(
       })
       for (let ty = arch.overheadClearRect.y; ty < arch.overheadClearRect.y + arch.overheadClearRect.h; ty++) {
         for (let tx = arch.overheadClearRect.x; tx < arch.overheadClearRect.x + arch.overheadClearRect.w; tx++) {
-          addClear(tx, ty, false, true)
+          addClear(tx, ty, ARCH_ART_IDS.has(idAt(tx, ty)), true)
         }
       }
       for (const p of arch.pillarClearTiles) {
@@ -205,22 +250,23 @@ export function detectMapProps(
     }
   }
 
-  // 2. Palm trees (1x3 vertical: base 0x016, mid 0x0c6 above, optional top 0x00e above mid)
+  // 2. Palm trees: base (0x016|0x017) absorbs the trunk above (0x0c6|0x0c7) and the crown above
+  //    that, or a crown sitting directly on the base (small 1x2 trees: 0x00f over 0x017).
+  const absorbAbove = (x: number, y: number, ids: Set<number>): boolean => {
+    if (!inBounds(x, y) || consumed[idx(x, y)] || !ids.has(idAt(x, y))) return false
+    consumed[idx(x, y)] = 1
+    addClear(x, y, true, true)
+    return true
+  }
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = idx(x, y)
       if (consumed[i]) continue
-      if (cells[i].metatileId === 0x016) {
+      if (TREE_BASE_IDS.has(cells[i].metatileId)) {
         consumed[i] = 1
         addClear(x, y, true, true)
-        if (inBounds(x, y - 1) && idAt(x, y - 1) === 0x0c6 && !consumed[idx(x, y - 1)]) {
-          consumed[idx(x, y - 1)] = 1
-          addClear(x, y - 1, true, true)
-        }
-        if (inBounds(x, y - 2) && idAt(x, y - 2) === 0x00e && !consumed[idx(x, y - 2)]) {
-          consumed[idx(x, y - 2)] = 1
-          addClear(x, y - 2, true, true)
-        }
+        if (absorbAbove(x, y - 1, TREE_TRUNK_IDS)) absorbAbove(x, y - 2, TREE_CROWN_IDS)
+        else absorbAbove(x, y - 1, TREE_CROWN_IDS)
         props.push({
           id: `palm-tree-${++seq}`,
           kind: 'palm-tree',
@@ -267,17 +313,19 @@ export function detectMapProps(
     }
   }
 
-  // 4. Giant 2x2 Rock Mounds (Battle Pyramid desert mounds & Battle Arena boulders: 0x0a3/0x0a4 + 0x0ab/0x0ac)
+  // 4. Giant 2x2 Rock Mounds (see ROCK_MOUND_SETS)
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = idx(x, y)
       if (consumed[i]) continue
-      if (
-        cells[i].metatileId === 0x0a3 &&
-        idAt(x + 1, y) === 0x0a4 &&
-        idAt(x, y + 1) === 0x0ab &&
-        idAt(x + 1, y + 1) === 0x0ac
-      ) {
+      const isMound = ROCK_MOUND_SETS.some(
+        ([tl, tr, bl, br]) =>
+          cells[i].metatileId === tl &&
+          idAt(x + 1, y) === tr &&
+          idAt(x, y + 1) === bl &&
+          idAt(x + 1, y + 1) === br,
+      )
+      if (isMound) {
         for (let dy = 0; dy < 2; dy++) {
           for (let dx = 0; dx < 2; dx++) {
             consumed[idx(x + dx, y + dy)] = 1
@@ -358,6 +406,7 @@ export function detectMapProps(
           consumed[idx(x + 1, y)] = 1
           addClear(x + 1, y, true, true)
         }
+        absorbAbove(x, y + 1, FLAG_POLE_STUB_IDS)
         props.push({
           id: `flag-${++seq}`,
           kind: 'flag',
@@ -393,6 +442,85 @@ export function detectMapProps(
     }
   }
 
+  // 6b. Wall-side flags (variant 'side') and 2x2 banner flags (variant 'banner')
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = idx(x, y)
+      if (consumed[i]) continue
+      const id = cells[i].metatileId
+      if (SIDE_FLAG_TOP_IDS.has(id)) {
+        consumed[i] = 1
+        addClear(x, y, true, true)
+        absorbAbove(x + 1, y, SIDE_FLAG_TIP_IDS)
+        absorbAbove(x, y + 1, SIDE_FLAG_BASE_IDS)
+        props.push({
+          id: `flag-${++seq}`,
+          kind: 'flag',
+          variant: 'side',
+          x,
+          y,
+          w: 1,
+          h: 1,
+          // The pole stands on the canal wall; sample the plaza the cloth hangs over.
+          heightSampleX: Math.min(width - 1, x + 1),
+          heightSampleY: y,
+        })
+      }
+      const banner = BANNER_FLAG_SETS.find((set) =>
+        set.every(([dx, dy, tid]) => idAt(x + dx, y + dy) === tid && !consumed[idx(x + dx, y + dy)]),
+      )
+      if (banner) {
+        for (const [dx, dy] of banner) {
+          consumed[idx(x + dx, y + dy)] = 1
+          addClear(x + dx, y + dy, true, true)
+        }
+        props.push({
+          id: `flag-${++seq}`,
+          kind: 'flag',
+          variant: 'banner',
+          x,
+          y,
+          w: 1,
+          h: 1,
+          heightSampleX: x,
+          heightSampleY: Math.min(height - 1, y + 1),
+        })
+      }
+    }
+  }
+
+  // 6c. Fences: one post per tile, rails toward fence neighbours (variant = connected sides, "nesw" order)
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = idx(x, y)
+      if (consumed[i] || !FENCE_IDS.has(cells[i].metatileId)) continue
+      const sides = (
+        [
+          ['n', 0, -1],
+          ['e', 1, 0],
+          ['s', 0, 1],
+          ['w', -1, 0],
+        ] as const
+      )
+        .filter(([, dx, dy]) => FENCE_IDS.has(idAt(x + dx, y + dy)))
+        .map(([s]) => s)
+        .join('')
+      consumed[i] = 1
+      addClear(x, y, true, true)
+      props.push({
+        id: `fence-${++seq}`,
+        kind: 'fence',
+        variant: sides,
+        x,
+        y,
+        w: 1,
+        h: 1,
+        heightSampleX: x,
+        heightSampleY: y,
+      })
+    }
+  }
+
   // 7. Single-tile props: hedges, round bushes, potted shrubs, small rocks, flowers, signposts, benches
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -402,9 +530,18 @@ export function detectMapProps(
       let kind: PropKind | null = null
       let variant: string | undefined
 
-      if (id === 0x0c6) {
+      if (TREE_CROWN_IDS.has(id)) {
+        const below = idAt(x, y + 1)
+        if (TREE_TRUNK_IDS.has(below) || TREE_BASE_IDS.has(below)) {
+          // Crown of the trunk/base right below: that tile's 3D prop already represents it.
+          consumed[i] = 1
+          addClear(x, y, true, true)
+          continue
+        }
         kind = 'hedge'
-      } else if (id === 0x402) {
+      } else if (TREE_TRUNK_IDS.has(id)) {
+        kind = 'hedge'
+      } else if (id === 0x402 || id === 0x403) {
         kind = 'round-bush'
       } else if (id === 0x007) {
         kind = 'potted-shrub'

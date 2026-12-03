@@ -84,6 +84,21 @@ Status (branch `release/004-3d-props`):
 8. **Terreno — `src/world/terrainGeometry.ts`, `terrainTextures.ts`:** espelhos de escada mais altos/escuros para leitura de degrau na câmera 3/4; investigar a malha da borda do píer e corrigir o UV esticado.
 9. **Câmera — `src/scene/constants.ts`, `CameraRig.tsx`:** abrir a câmera perto de prédios grandes (afastamento suave de `CAMERA_OFFSET` por proximidade) ou permitir zoom pela roda do mouse com limites.
 
+## Rodada 2 — elementos que ficavam só desenhados no chão
+
+Origem: capturas em `references/` (`arco-chao`, `Bandeiras-*`, `Canteiro-flores-*`, `pedra-cercas-pokecenter`) e as regiões de árvore sem modelo 3D. Causa comum: IDs de metatile que `detectMapProps` (`src/logic/propCatalog.ts`) não reconhecia, então o tile ficava chapado no chão.
+
+- [x] 10 — **Árvores:** a árvore do Hoenn tem 2 tiles de largura (copas `0x0e|0x0f`, troncos `0x0c6|0x0c7`, bases `0x016|0x017`). Só a coluna esquerda era detectada. Agora as bases `0x016/0x017` viram palmeira e absorvem o tronco e a copa acima. Troncos soltos (`0x0c6/0x0c7`) viram cerca viva. Copas (`0x0e`, `0x0f`, `0x0ce` sobre penhasco, `0x01d` sobre a borda da praça) são absorvidas pelo tile de baixo.
+- [x] 11 — **Canteiros:** as bordas do meio (`0x209/0x211/0x219` e `0x409/0x411/0x419`) entraram em `PLANTER_IDS`. Cada canteiro vira um único volume.
+- [x] 12 — **Bandeiras:** as laterais das muretas (`0x3f6+0x3f7/0x3f5`, `0x5f6..`) ganharam `variant: 'side'`. Os estandartes 2×2 do norte e do píer (`0x3c6..0x3cf`, `0x5ea..0x5f3`) ganharam `variant: 'banner'`. O toco de mastro sob as bandeiras comuns (`0x3fd/0x5fd`) é limpo. `WavingFlags3D` ancora cada variante. A textura da bandeira continua sendo recortada só das bandeiras de par horizontal (sem `variant`).
+- [x] 13 — **Arco no chão:** o desenho do arco ocupa as 4 linhas acima dos pilares. A arcada norte passou a limpar `y=46..50` (antes `48..50`), e os IDs do desenho (`ARCH_ART_IDS`) são limpos também na camada de chão.
+- [x] 14 — **Jardim do Pokémon Center:**
+  - Novo `kind: 'fence'` (`0x134..0x14a`, `variant` = lados conectados em ordem `nesw`), renderizado por `Fences3D.tsx` (poste + meio-trilho por lado).
+  - Pedra 2×2 `0x083/0x084/0x08b/0x08c` vira `rock-mound`; também cobre as pedras ao lado da Arena.
+  - Arbusto `0x403` vira `round-bush`.
+
+Resultado: 597 → 773 props. Cena com ~480k triângulos e ~120 FPS na aba de teste. **É preciso rodar `npm run map:import`.**
+
 ## Validação
 
 - Chrome em `http://localhost:4200`: jogador com um único sprite em todas as direções e durante a caminhada; revisitar cada instalação listada acima e comparar com o estado descrito em "Problemas identificados".

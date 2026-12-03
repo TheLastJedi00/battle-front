@@ -164,7 +164,7 @@ export function extractAllFrontierProps(opts: ExtractFrontierPropsOptions): Prop
   let signTextureUrl: string | undefined
 
   const sampleFlag = detected.props.find(
-    (p) => p.kind === 'flag' && p.x + 1 < opts.gridWidth,
+    (p) => p.kind === 'flag' && !p.variant && p.x + 1 < opts.gridWidth,
   )
   if (sampleFlag) {
     const flagCrop = cropCompositeRegionRgba(
