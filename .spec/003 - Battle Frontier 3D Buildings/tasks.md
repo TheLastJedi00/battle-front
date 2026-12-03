@@ -673,13 +673,13 @@ Spec: [context.md](./context.md)
 
 ## Release (`release/003-3d-buildings`)
 
-- [ ] **R.1 Merge de todas as branches de fase em `release/003-3d-buildings`**
+- [x] **R.1 Merge de todas as branches de fase em `release/003-3d-buildings`**
   - Criar `release/003-3d-buildings` a partir da base consolidada e fazer merge `--no-ff` das 14 branches em ordem (`feat/bldg-foundation` até `feat/bldg-e2e-docs`).
 
-- [ ] **R.2 Validação completa da suíte (import, lint, unit, build, E2E)**
+- [x] **R.2 Validação completa da suíte (import, lint, unit, build, E2E)**
   - Rodar `npm run map:import`, `npm run lint`, `npm test`, `npm run build` e `npm run e2e` sem falhas.
 
-- [ ] **R.3 Tour visual completo no Chrome (`http://localhost:4200`)**
+- [x] **R.3 Tour visual completo no Chrome (`http://localhost:4200`)**
   - Subir o servidor na porta `4200` e inspecionar todas as 7 instalações icônicas + Reception Gate + Pokémon Center + Poké Mart + Ranking Hall + Exchange Service Corner + Scott's House + Lounges + Artisan Cave, confirmando:
     - fidelidade de cada construção ao seu Prompt Arquitetônico;
     - assentamento limpo nos terraços (`0.00`, `+0.83`, `+0.85`, `+0.89` e barranco `-0.24`);
