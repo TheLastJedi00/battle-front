@@ -197,7 +197,7 @@ Spec: [context.md](./context.md)
     - conectar `FlowerBeds3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **5.2 Verificar visualmente canteiros e flores no Chrome**
+- [x] **5.2 Verificar visualmente canteiros e flores no Chrome**
   - Teleportar para Battle Factory `(11, 41)`, Battle Palace `(101, 59)` e Reception Gate `(26, 57)`, confirmando volume dos canteiros, cores vibrantes e que o jogador caminha normalmente sobre flores caminháveis.
 
 ---
