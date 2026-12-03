@@ -141,7 +141,7 @@ Spec: [context.md](./context.md)
     - conectar `BushesAndHedges3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **3.2 Verificar visualmente arbustos, sebes e vasos no Chrome**
+- [x] **3.2 Verificar visualmente arbustos, sebes e vasos no Chrome**
   - Teleportar para Battle Pike `(42, 30)`, Pokémon Center `(59, 53)` e Battle Tower `(72, 18)`, validando alinhamento exato sobre os tiles bloqueados e continuidade das sebes.
 
 ---
