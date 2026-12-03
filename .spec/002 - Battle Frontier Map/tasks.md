@@ -197,7 +197,7 @@ Spec: [context.md](./context.md)
       - no `useFrame`, acompanhar `elapsedTime * 1000`; quando o frame de alguma entrada de `map.atlas.animations` mudar (ex.: água/flores/bandeiras a cada ~266 ms), copiar o retângulo do frame atual do `animUrl` para a célula correspondente no `<canvas>` (incluindo padding de 1 px) e marcar `texture.needsUpdate = true`;
       - descartar geometria e textura no unmount.
 
-- [ ] **4.3 Criar camada superior `OverheadLayer.tsx`**
+- [x] **4.3 Criar camada superior `OverheadLayer.tsx`**
   - **Criar** `src/world/OverheadLayer.tsx`:
     - se `!map.atlas || !map.overhead`, retorna `null`;
     - constrói a geometria de `map.overhead` via `buildAtlasLayerGeometry` em `y = 1.65` (acima da cabeça do jogador de 1×2 tiles, ajustado para projeção 3/4) — ou `y = 0.04` com `renderOrder` adequado para peças que passam sobre o personagem;
