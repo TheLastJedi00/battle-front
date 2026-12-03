@@ -235,7 +235,8 @@ export const BATTLE_FRONTIER_BUILDINGS: BuildingManifestSpec[] = [
     h: 7,
     doorX: 42,
     doorY: 27,
-    floorFillSample: { x: 42, y: 28 },
+    floorFillSample: { x: 40, y: 29 },
+    heightSample: { x: 42, y: 28 },
     facadeRect: { x: 39, y: 21, w: 7, h: 7 },
     doorRect: { x: 41, y: 26, w: 3, h: 2 },
     fallbackPalette: {
