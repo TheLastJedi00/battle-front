@@ -12,6 +12,7 @@ import { WorldObjects } from '../world/WorldObjects'
 import { CameraRig } from './CameraRig'
 import { Effects } from './Effects'
 import { Lights } from './Lights'
+import { SceneEnvironment } from './SceneEnvironment'
 import { Dust } from './particles/Dust'
 
 type GameCanvasProps = {
@@ -34,6 +35,7 @@ export function GameCanvas({ map }: GameCanvasProps) {
       <Canvas shadows gl={{ antialias: false }} dpr={[1, 2]}>
         {import.meta.env.DEV && <Perf position="top-left" />}
         <SceneFog />
+        <SceneEnvironment />
         <Lights map={map} />
         <CameraRig />
         <Ground map={map} />

@@ -60,6 +60,14 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
   const frontZ = 5.4
 
   const floorYs = [2.45, 3.35, 4.25, 5.15, 6.05]
+  // Reflective curtain-wall glass: picks up SceneEnvironment, emissive keeps it reading blue.
+  const curtainGlass = {
+    color: '#6f9fd8',
+    emissive: '#2f62a6',
+    emissiveIntensity: 0.55,
+    metalness: 0.6,
+    roughness: 0.12,
+  } as const
 
   return (
     <group>
@@ -176,16 +184,16 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
           {/* Center wide panoramic glass bay */}
           <mesh position={[0, 0, 0.02]}>
             <boxGeometry args={[4.6, 0.64, 0.04]} />
-            <meshBasicMaterial color={dayGlow([0.38, 0.84, 1.48])} toneMapped={false} />
+            <meshStandardMaterial {...curtainGlass} />
           </mesh>
           {/* Outer left & right angled glass bays */}
           <mesh position={[-4.5, 0, 0.02]} rotation={[0, 0.14, 0]}>
             <boxGeometry args={[1.65, 0.64, 0.04]} />
-            <meshBasicMaterial color={dayGlow([0.32, 0.76, 1.38])} toneMapped={false} />
+            <meshStandardMaterial {...curtainGlass} />
           </mesh>
           <mesh position={[4.5, 0, 0.02]} rotation={[0, -0.14, 0]}>
             <boxGeometry args={[1.65, 0.64, 0.04]} />
-            <meshBasicMaterial color={dayGlow([0.32, 0.76, 1.38])} toneMapped={false} />
+            <meshStandardMaterial {...curtainGlass} />
           </mesh>
           {/* Vertical mullions in front of the glass */}
           {[-5.3, -3.7, -2.3, -1.15, 0, 1.15, 2.3, 3.7, 5.3].map((mx) => (

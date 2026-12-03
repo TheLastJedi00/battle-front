@@ -70,9 +70,9 @@ export function BattlePyramid3D({ building, normalStrength }: BuildingModelProps
         <meshStandardMaterial
           color={goldApex}
           emissive="#e0a830"
-          emissiveIntensity={0.35}
-          metalness={0.35}
-          roughness={0.38}
+          emissiveIntensity={0.2}
+          metalness={0.75}
+          roughness={0.28}
         />
       </mesh>
       <mesh position={[0, 6.55, -0.35]}>

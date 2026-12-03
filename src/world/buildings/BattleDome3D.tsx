@@ -115,8 +115,8 @@ export function BattleDome3D({ building, normalStrength }: BuildingModelProps) {
           normalMap={whiteRibTex.normalMap}
           normalScale={nScale}
           color="#f4f8ff"
-          roughness={0.38}
-          metalness={0.18}
+          roughness={0.26}
+          metalness={0.32}
         />
       </mesh>
 
@@ -130,7 +130,7 @@ export function BattleDome3D({ building, normalStrength }: BuildingModelProps) {
           castShadow
         >
           <torusGeometry args={[4.28 - Math.abs(rx) * 0.22, 0.16, 6, 20, Math.PI]} />
-          <meshStandardMaterial color="#cfdbe8" roughness={0.42} metalness={0.28} />
+          <meshStandardMaterial color="#cfdbe8" roughness={0.3} metalness={0.55} />
         </mesh>
       ))}
 
