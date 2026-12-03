@@ -40,7 +40,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Scripts TDD, Cutscenes & Tournament Tree UI (`feat/dome-scripts-ui`)
 
-- [ ] **3.1 Testes TDD em `src/logic/battleDomeScripts.test.ts` (falhando)**
+- [x] **3.1 Testes TDD em `src/logic/battleDomeScripts.test.ts` (falhando)**
   - **Criar** `src/logic/battleDomeScripts.test.ts` cobrindo:
     - Singles/Doubles attendants no Lobby (`CHALLENGE` → `LV. 50`/`OPEN LEVEL` → `domeSession` + warp para `BattleDomeCorridor`; `INFO`; `CANCEL`);
     - `ShowSinglesResults`, `ShowDoublesResults`, `ShowPrevTourneyTree` (emite passo `showTourneyTree`), `RulesBoard` multi-tópico e os 4 visitantes (`Man`, `Lass`, `FatMan`, `Maniac`);
