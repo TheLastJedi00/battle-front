@@ -86,7 +86,7 @@ Spec: [context.md](./context.md)
     - `resolveVoiceForNote(voicegroups, vgName, program, note)` resolve corretamente `directsound`, `square`, `wave`, `noise`, `keysplit` (escolhendo o sub-voice pela faixa de nota) e `drumset` (`keysplit_all`, usando a nota como índice no drumset);
     - `M4aSequencer` (com relógio e sink mockados) dispara eventos na janela de lookahead, respeita `loop: true` retornando de `loopEndSec` para `loopStartSec` mantendo o `intro` tocado 1 única vez, e para ao final quando `loop: false` (SFX).
 
-- [ ] **3.2 Implementar `src/audio/m4aSynth.ts` e `src/audio/m4aSequencer.ts`**
+- [x] **3.2 Implementar `src/audio/m4aSynth.ts` e `src/audio/m4aSequencer.ts`**
   - **Criar** `src/audio/m4aSynth.ts`:
     - exportar `midiNoteToFreq`, `computePlaybackRate`, `gbaEnvelopeToSeconds`, `resolveVoiceForNote` e classe `M4aSynthVoicePool`;
     - suportar reprodução em Web Audio de:
