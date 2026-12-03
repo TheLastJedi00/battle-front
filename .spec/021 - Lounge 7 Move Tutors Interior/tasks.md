@@ -15,7 +15,7 @@ Spec: [context.md](./context.md)
 - [x] **1.1 Adicionar `BattleFrontier_Lounge7` ao extrator e registrar warp `(5, 20)` ↔ `(5, 21)`**
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`, `scripts/import-battle-frontier.ts` e `src/logic/interiorMap.ts`.
 
-- [ ] **1.2 Testes TDD e implementação de `src/logic/lounge7Scripts.ts`**
+- [x] **1.2 Testes TDD e implementação de `src/logic/lounge7Scripts.ts`**
   - Testar os 10 golpes + custos BP do `LeftMoveTutor`, os 10 golpes + custos BP do `RightMoveTutor`, flags de primeira visita (`Intro` vs `WelcomeBack`) e os visitantes (`Sailor`, `Gentleman`).
 
 - [ ] **1.3 Criar `LoungeProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/lounge7.spec.ts`**
