@@ -66,11 +66,12 @@ export function BattlePike3D({ building, normalStrength }: BuildingModelProps) {
         />
       </mesh>
 
-      {/* 3 Iconic Bright-Yellow Hexagonal Spine Scales along Seviper's back & crown */}
+      {/* 3 Iconic Bright-Yellow Hexagonal Spine Scales: thick plates sunk ~40% into the
+          body and tilted to the local surface normal, so they read as part of the crest */}
       {[
-        { z: -2.45, y: 3.25, s: 0.78, rx: -0.22 },
-        { z: -0.75, y: 3.85, s: 0.94, rx: -0.05 },
-        { z: 0.75, y: 3.92, s: 0.84, rx: 0.28 },
+        { z: -2.45, y: 3.08, s: 0.78, rx: -0.36 },
+        { z: -0.75, y: 3.7, s: 0.94, rx: -0.08 },
+        { z: 0.75, y: 3.76, s: 0.84, rx: 0.12 },
       ].map((hex, i) => (
         <mesh
           key={`hex-${i}`}
@@ -78,14 +79,14 @@ export function BattlePike3D({ building, normalStrength }: BuildingModelProps) {
           rotation={[hex.rx, Math.PI / 6, 0]}
           castShadow
         >
-          <cylinderGeometry args={[hex.s, hex.s * 1.06, 0.26, 6]} />
+          <cylinderGeometry args={[hex.s * 0.92, hex.s * 1.06, 0.42, 6]} />
           <meshStandardMaterial color={yellow} roughness={0.42} />
         </mesh>
       ))}
 
-      {/* Asymmetric yellow forehead scar patch (right side, faithful to Emerald sprite) */}
-      <mesh position={[0.78, 3.35, 1.95]} rotation={[0.52, 0.25, -0.2]} castShadow>
-        <boxGeometry args={[0.98, 0.26, 1.02]} />
+      {/* Asymmetric yellow forehead scar patch (right side), a flattened lens lying on the cranium */}
+      <mesh position={[0.78, 3.22, 1.95]} rotation={[0.69, 0, -0.43]} scale={[0.62, 0.14, 0.56]} castShadow>
+        <sphereGeometry args={[1, 12, 8]} />
         <meshStandardMaterial color={yellow} roughness={0.45} />
       </mesh>
 
@@ -121,30 +122,31 @@ export function BattlePike3D({ building, normalStrength }: BuildingModelProps) {
         </group>
       ))}
 
-      {/* Fierce Angled Seviper Eyes clearly visible in 3/4 camera with glowing crimson-orange bloom */}
+      {/* Fierce Seviper eyes seated ON the cranium ellipsoid (surface point at y 2.72, x ±1.32
+          is z ≈ 2.10) and oriented to its normal, instead of floating in front of it */}
       {[-1, 1].map((side) => (
         <group
           key={`eye-${side}`}
-          position={[side * 1.32, 2.72, 2.72]}
-          rotation={[-0.22, side * 0.24, -side * 0.28]}
+          position={[side * 1.32, 2.72, 2.02]}
+          rotation={[-0.42, side * 0.62, -side * 0.3]}
         >
-          {/* Brow ridge */}
-          <mesh position={[0, 0.28, 0.1]} castShadow>
-            <boxGeometry args={[1.15, 0.24, 0.5]} />
+          {/* Rounded brow ridge (horizontal capsule) */}
+          <mesh position={[0, 0.3, 0.06]} rotation={[0, 0, Math.PI / 2]} castShadow>
+            <capsuleGeometry args={[0.13, 0.85, 4, 10]} />
             <meshStandardMaterial color={bodyGray} roughness={0.55} />
           </mesh>
-          {/* Glowing fierce eye */}
-          <mesh position={[0, 0, 0.18]}>
-            <boxGeometry args={[0.92, 0.5, 0.18]} />
+          {/* Glowing almond eye (flattened ellipsoid half-sunk into the head) */}
+          <mesh position={[0, 0, 0.04]} scale={[0.52, 0.27, 0.16]}>
+            <sphereGeometry args={[1, 16, 10]} />
             <meshBasicMaterial color={[2.8, 0.62, 0.22]} toneMapped={false} />
           </mesh>
-          {/* Dark pupil + crisp white glint */}
-          <mesh position={[-side * 0.06, -0.02, 0.29]}>
-            <boxGeometry args={[0.32, 0.36, 0.05]} />
+          {/* Vertical slit pupil + white glint */}
+          <mesh position={[-side * 0.05, -0.01, 0.17]} scale={[0.08, 0.22, 0.04]}>
+            <sphereGeometry args={[1, 10, 8]} />
             <meshStandardMaterial color="#121626" roughness={0.2} />
           </mesh>
-          <mesh position={[-side * 0.02, 0.08, 0.33]}>
-            <boxGeometry args={[0.12, 0.12, 0.03]} />
+          <mesh position={[-side * 0.16, 0.09, 0.18]}>
+            <sphereGeometry args={[0.05, 8, 6]} />
             <meshBasicMaterial color={[2.1, 2.1, 2.1]} toneMapped={false} />
           </mesh>
         </group>
