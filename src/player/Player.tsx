@@ -214,10 +214,16 @@ export function Player({ map }: PlayerProps) {
     if (!store.moving && !inputLocked) {
       const dir = pickPressedDirection()
       if (dir) {
-        // Exit mat: pressing down on bottom-row exit warp or up on top-row exit warp leaves immediately
+        // Exit mat: pressing down on bottom-row/cave-mouth exit warp or up on top-row exit warp leaves immediately
         if (map.kind === 'interior' && (dir === 'down' || dir === 'up')) {
           const standingWarp = findWarpAt(map, store.grid.pos)
-          const isBottomExit = dir === 'down' && store.grid.pos.y >= map.height - 1
+          const southBlocked =
+            store.grid.pos.y + 1 >= map.height ||
+            Boolean(map.blocked[(store.grid.pos.y + 1) * map.width + store.grid.pos.x])
+          const isBottomExit =
+            dir === 'down' &&
+            (store.grid.pos.y >= map.height - 1 ||
+              (standingWarp && isOutsideMapId(standingWarp.destMap) && southBlocked))
           const isTopExit = dir === 'up' && store.grid.pos.y <= 1
           if (standingWarp && (isBottomExit || isTopExit) && worldState.canWarpTo(standingWarp.destMap)) {
             tryTriggerWarpAt(store.grid.pos)
