@@ -73,7 +73,7 @@ Spec: [context.md](./context.md)
     - chamar `extractAllBuildingAssets` após montar os atlases e calcular `terrainHeights` (mantendo `elevatedObjects: []`), gravar `buildings` no `frontier.json` e logar o total de prédios e texturas extraídas.
   - **Como verificar:** `npx vitest run scripts/pokeemerald/extractBuildingTextures.test.ts` passa e `npm run map:import` gera `public/sprites/pokeemerald/buildings/*.png` + `buildings` (24 entradas) no `frontier.json`.
 
-- [ ] **1.5 Criar sistema de materiais pixel-art híbridos + normal map Sobel para prédios**
+- [x] **1.5 Criar sistema de materiais pixel-art híbridos + normal map Sobel para prédios**
   - **Criar** `src/world/buildings/types.ts`:
     - exportar `BuildingModelProps = { building: BuildingPlacement; normalStrength: number }`.
   - **Criar** `src/world/buildings/buildingMaterials.ts`:
