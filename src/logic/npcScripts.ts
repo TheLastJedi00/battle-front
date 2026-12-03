@@ -18,6 +18,7 @@ import {
 } from './battlePyramidScripts'
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { buildExchangeCornerInteractionSteps } from './exchangeCornerScripts'
+import { buildReceptionGateInteractionSteps } from './receptionGateScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
 import type { DialogueDatabase, Direction, MapData, SignPlacement, TilePos } from './types'
@@ -397,6 +398,13 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_ExchangeServiceCorner')) {
     const exSteps = buildExchangeCornerInteractionSteps(target, dialogues, playerName)
     if (exSteps) return exSteps
+  }
+  if (
+    scriptIdForRoute.startsWith('BattleFrontier_ReceptionGate') ||
+    (target.kind === 'npc' && target.npc.id === 'LOCALID_FRONTIER_RECEPTION_SCOTT')
+  ) {
+    const gateSteps = buildReceptionGateInteractionSteps(target, dialogues, playerName)
+    if (gateSteps) return gateSteps
   }
 
   if (target.kind === 'sign') {
