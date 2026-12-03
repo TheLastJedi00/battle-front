@@ -7,6 +7,7 @@ import { playGbaSfx } from '../audio/gbaSfx'
 import { tileToWorld } from '../logic/coords'
 import { DIRECTION_VECTORS } from '../logic/grid'
 import { findWarpAt, isOutsideMapId } from '../logic/interiorMap'
+import { buildCoordEventSteps } from '../logic/npcScripts'
 import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { Direction, MapData } from '../logic/types'
@@ -280,6 +281,24 @@ export function Player({ map }: PlayerProps) {
           !useInteractionStore.getState().active &&
           !useWorldStore.getState().transitioning &&
           tryTriggerWarpAt(landedPos)
+
+        if (
+          !triggeredWarp &&
+          !useInteractionStore.getState().active &&
+          !useWorldStore.getState().transitioning &&
+          map.coordEvents &&
+          map.coordEvents.length > 0
+        ) {
+          const hitCoord = map.coordEvents.find(
+            (c) => c.x === landedPos.x && c.y === landedPos.y,
+          )
+          if (hitCoord) {
+            const coordSteps = buildCoordEventSteps(hitCoord.scriptId, map.dialogues, playerName)
+            if (coordSteps.length > 0) {
+              useInteractionStore.getState().runSteps(coordSteps, usePlayerStore.getState().grid.facing)
+            }
+          }
+        }
 
         if (!triggeredWarp && !useInteractionStore.getState().active && !useWorldStore.getState().transitioning) {
           const nextDir = pickPressedDirection()

@@ -1,5 +1,9 @@
 import { MB_COUNTER } from './behaviors'
 import { buildBattleDomeInteractionSteps } from './battleDomeScripts'
+import {
+  buildBattlePyramidCoordEventSteps,
+  buildBattlePyramidInteractionSteps,
+} from './battlePyramidScripts'
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
@@ -69,6 +73,15 @@ export type DomeSessionPatch = {
   round?: number
 }
 
+export type PyramidSessionPatch = {
+  levelMode?: 'lv50' | 'open'
+  floor?: number
+  lightRadius?: number
+  lightRadiusDelta?: number
+  itemsCollected?: number
+  itemsCollectedDelta?: number
+}
+
 export type ScriptStep =
   | { type: 'lockNpcs'; npcIds: string[] }
   | { type: 'facePlayer'; npcId: string }
@@ -99,6 +112,7 @@ export type ScriptStep =
     }
   | { type: 'setTowerSession'; patch: TowerSessionPatch }
   | { type: 'setDomeSession'; patch: DomeSessionPatch }
+  | { type: 'setPyramidSession'; patch: PyramidSessionPatch }
   | { type: 'showResults'; card: ResultsCardData }
   | { type: 'showTourneyTree'; data: TourneyTreeData }
   | { type: 'sfx'; sound: GbaSfxId }
@@ -269,6 +283,17 @@ function buildFerrySteps(
   ]
 }
 
+export function buildCoordEventSteps(
+  scriptId: string,
+  dialogues: DialogueDatabase | undefined,
+  playerName: string,
+): ScriptStep[] {
+  if (scriptId.startsWith('BattleFrontier_BattlePyramid')) {
+    return buildBattlePyramidCoordEventSteps(scriptId, dialogues, playerName)
+  }
+  return []
+}
+
 export function buildInteractionSteps(
   target: InteractionTarget,
   dialogues: DialogueDatabase | undefined,
@@ -288,6 +313,13 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_BattleDome') || isDomeLocalNpc) {
     const domeSteps = buildBattleDomeInteractionSteps(target, dialogues, playerName)
     if (domeSteps) return domeSteps
+  }
+  const isPyramidLocalNpc =
+    target.kind === 'npc' &&
+    (target.npc.id.startsWith('LOCALID_PYRAMID_') || target.npc.id === 'LOCALID_BRANDON')
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattlePyramid') || isPyramidLocalNpc) {
+    const pyramidSteps = buildBattlePyramidInteractionSteps(target, dialogues, playerName)
+    if (pyramidSteps) return pyramidSteps
   }
 
   if (target.kind === 'sign') {
