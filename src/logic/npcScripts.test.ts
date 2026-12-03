@@ -265,6 +265,7 @@ describe('npcScripts', () => {
     expect(pailChoice?.options.map((o) => o.label)).toEqual(['Yes', 'No'])
     const yesSteps = pailChoice!.options[0].steps
     expect(yesSteps.some((s) => s.type === 'animate' && s.anim.kind === 'water-splash')).toBe(true)
+    expect(yesSteps.some((s) => s.type === 'sfx' && s.sound === 'sudowoodo-cry')).toBe(true)
     expect(
       yesSteps.some((s) => s.type === 'setFlag' && s.flag === 'FLAG_DEFEATED_SUDOWOODO' && s.value),
     ).toBe(true)
