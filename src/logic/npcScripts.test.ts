@@ -130,6 +130,17 @@ describe('npcScripts', () => {
       kind: 'sign',
       sign: map.signs![0],
     })
+
+    // MB_COUNTER (0x80) at (5,6) lets player at (5,7) facing up talk to NPC behind counter at (5,5)
+    map.behaviors = Array(400).fill(0)
+    map.behaviors[6 * map.width + 5] = 0x80
+    expect(findInteractionTarget(map, { x: 5, y: 7 }, 'up', npcs)).toEqual({
+      kind: 'npc',
+      npc: boy,
+    })
+    // Empty tile behind MB_COUNTER returns null
+    map.behaviors[6 * map.width + 10] = 0x80
+    expect(findInteractionTarget(map, { x: 10, y: 7 }, 'up', npcs)).toBeNull()
   })
 
   it('gera passos fiéis para NPC padrão (MSGBOX_NPC), casal sem faceplayer (MSGBOX_DEFAULT) e placa (MSGBOX_SIGN)', () => {

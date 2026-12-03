@@ -1,3 +1,5 @@
+import { MB_COUNTER } from './behaviors'
+import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
 import type { DialogueDatabase, Direction, MapData, SignPlacement, TilePos } from './types'
@@ -29,6 +31,23 @@ export type ScriptChoiceOption = {
   reopenParentChoice?: boolean
 }
 
+export type TowerSessionPatch = {
+  mode?: 'singles' | 'doubles' | 'multis' | 'link-multis'
+  levelMode?: 'lv50' | 'open'
+  chosenPartnerId?: string | null
+  partnerSpriteKey?: string | null
+  partnerName?: string | null
+  partnerClass?: string | null
+  floor?: number
+  visitedCount?: number
+}
+
+export type ResultsCardData = {
+  title: string
+  modeLabel: string
+  lines: string[]
+}
+
 export type ScriptStep =
   | { type: 'lockNpcs'; npcIds: string[] }
   | { type: 'facePlayer'; npcId: string }
@@ -43,6 +62,22 @@ export type ScriptStep =
       cancelIndex: number
     }
   | { type: 'animate'; npcId: string; anim: { kind: NpcAnimationKind; durationMs: number } }
+  | { type: 'moveNpc'; npcId: string; path: Direction[]; stepMs?: number }
+  | { type: 'movePlayer'; path: Direction[]; stepMs?: number }
+  | { type: 'setNpcVisible'; npcId: string; visible: boolean }
+  | { type: 'setPlayerVisible'; visible: boolean }
+  | { type: 'cameraShake'; intensity: number; durationMs: number }
+  | {
+      type: 'warp'
+      mapId: string
+      warpId?: number
+      x?: number
+      y?: number
+      facing?: Direction
+      sfx?: GbaSfxId
+    }
+  | { type: 'setTowerSession'; patch: TowerSessionPatch }
+  | { type: 'showResults'; card: ResultsCardData }
   | { type: 'sfx'; sound: GbaSfxId }
   | { type: 'delay'; durationMs: number }
   | { type: 'setFlag'; flag: string; value: boolean }
@@ -75,19 +110,41 @@ export function findInteractionTarget(
   const targetX = playerPos.x + delta.x
   const targetY = playerPos.y + delta.y
 
-  for (const npc of npcs) {
-    if (npc.hidden) continue
-    if (npc.x === targetX && npc.y === targetY) {
-      if (!npc.scriptId || npc.scriptId === '0x0') {
-        return null
+  const npcList = Array.isArray(npcs) ? npcs : Array.from(npcs)
+
+  const findNpcAt = (tx: number, ty: number): InteractionTarget | null => {
+    for (const npc of npcList) {
+      if (npc.hidden) continue
+      if (npc.x === tx && npc.y === ty) {
+        if (!npc.scriptId || npc.scriptId === '0x0') {
+          return null
+        }
+        return { kind: 'npc', npc }
       }
-      return { kind: 'npc', npc }
     }
+    return null
   }
+
+  const directNpc = findNpcAt(targetX, targetY)
+  if (directNpc) return directNpc
 
   for (const sign of map.signs ?? []) {
     if (sign.x === targetX && sign.y === targetY && sign.scriptId && sign.scriptId !== '0x0') {
       return { kind: 'sign', sign }
+    }
+  }
+
+  // GBA MB_COUNTER rule: if the tile directly in front is a reception counter, reach 1 tile past it
+  if (
+    map.behaviors &&
+    targetX >= 0 &&
+    targetX < map.width &&
+    targetY >= 0 &&
+    targetY < map.height
+  ) {
+    const mbCounter = map.behaviorConstants?.MB_COUNTER ?? MB_COUNTER
+    if (map.behaviors[targetY * map.width + targetX] === mbCounter) {
+      return findNpcAt(targetX + delta.x, targetY + delta.y)
     }
   }
 
@@ -197,6 +254,12 @@ export function buildInteractionSteps(
   rng: () => number = Math.random,
 ): ScriptStep[] {
   if (!dialogues) return []
+
+  const scriptIdForRoute = target.kind === 'npc' ? target.npc.scriptId : target.sign.scriptId
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattleTower')) {
+    const towerSteps = buildBattleTowerInteractionSteps(target, dialogues, playerName)
+    if (towerSteps) return towerSteps
+  }
 
   if (target.kind === 'sign') {
     const meta = dialogues.scripts[target.sign.scriptId]

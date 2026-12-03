@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { DIRECTION_VECTORS } from '../logic/grid'
 import {
   createNpcRuntimeState,
   isTileOccupiedByNpcs,
@@ -35,6 +36,8 @@ export type NpcStoreState = {
   setNpcLocked: (id: string, locked: boolean) => void
   setNpcFacing: (id: string, facing: Direction) => void
   setNpcAnimation: (id: string, anim: NpcAnimationOverride | null) => void
+  setNpcVisible: (id: string, visible: boolean) => void
+  moveNpcStep: (id: string, dir: Direction, stepDurationMs?: number) => void
   hideNpc: (id: string) => void
   setFlag: (flag: string, value: boolean) => void
   hasFlag: (flag: string) => boolean
@@ -89,6 +92,32 @@ export const useNpcStore = create<NpcStoreState>((set, get) => ({
     if (npc) {
       npc.animOverride = anim
     }
+  },
+
+  setNpcVisible(id: string, visible: boolean) {
+    const npc = get().runtime.get(id)
+    if (npc) {
+      npc.hidden = !visible
+      if (!visible) {
+        npc.moving = false
+        npc.animOverride = null
+      }
+      set((s) => ({ version: s.version + 1 }))
+    }
+  },
+
+  moveNpcStep(id: string, dir: Direction, stepDurationMs = 170) {
+    const npc = get().runtime.get(id)
+    if (!npc) return
+    const delta = DIRECTION_VECTORS[dir]
+    npc.fromX = npc.x
+    npc.fromY = npc.y
+    npc.x = npc.x + delta.x
+    npc.y = npc.y + delta.y
+    npc.facing = dir
+    npc.stepDurationMs = stepDurationMs
+    npc.moving = true
+    npc.moveProgress = 0
   },
 
   hideNpc(id: string) {

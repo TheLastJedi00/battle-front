@@ -139,7 +139,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Regra `MB_COUNTER`, Cutscenes no Motor de Scripts & Scripts do Lobby (`feat/tower-lobby-scripts`)
 
-- [ ] **4.1 Testes TDD de `MB_COUNTER`, passos de cutscene e scripts do `BattleTowerLobby` (falhando)**
+- [x] **4.1 Testes TDD de `MB_COUNTER`, passos de cutscene e scripts do `BattleTowerLobby` (falhando)**
   - **Alterar** `src/logic/npcScripts.test.ts`:
     - adicionar teste garantindo que `findInteractionTarget` alcança uma atendente posicionada 1 tile atrás de um tile com behavior `MB_COUNTER` (`0x80`), e retorna `null` se não houver NPC atrás do balcão.
   - **Criar** `src/logic/battleTowerScripts.test.ts`. Testar que:
@@ -149,7 +149,7 @@ Spec: [context.md](./context.md)
       - **`RulesBoard`:** abre menu multi-tópico (`Battle Tower Basics`, `Pokémon & Items`, `Single / Double / Multi`, `Exit`) com textos oficiais do `pokeemerald-expansion` e opção de voltar ao menu até escolher `Exit`;
       - **`FeelingsMan`, `Woman`, `Boy`, `Reporter` e `Apprentice`:** todos resolvem textos reais e interações completas (incluindo escolha de resposta no `FeelingsMan` e `Reporter` e diálogo do `Apprentice`).
 
-- [ ] **4.2 Implementar `MB_COUNTER`, executor de cutscenes (`interactionStore` + `Player` + `Npcs`) e `ResultsBoard.tsx`**
+- [x] **4.2 Implementar `MB_COUNTER`, executor de cutscenes (`interactionStore` + `Player` + `Npcs`) e `ResultsBoard.tsx`**
   - **Alterar** `src/logic/npcScripts.ts`:
     - atualizar `findInteractionTarget` para estender a busca 1 tile adiante (`pos + 2 * dir`) quando o tile imediatamente à frente tiver behavior igual a `map.behaviorConstants?.MB_COUNTER ?? MB_COUNTER`;
     - adicionar os novos `ScriptStep` declarativos:
@@ -170,7 +170,7 @@ Spec: [context.md](./context.md)
     - cartão de recordes HD-2D estilo Pokémon Emerald (`data-testid="results-board"`) exibindo a modalidade (Singles/Doubles/Multis/Link Multis), nível Lv.50 / Open Level, sequência atual/recorde de sessão e atalho `[E / Space / Esc Fechar]`.
   - **Como verificar:** `npx vitest run src/logic/npcScripts.test.ts` passa e `npm run build` compila limpo.
 
-- [ ] **4.3 Implementar scripts completos do `BattleTowerLobby` em `src/logic/battleTowerScripts.ts`**
+- [x] **4.3 Implementar scripts completos do `BattleTowerLobby` em `src/logic/battleTowerScripts.ts`**
   - **Criar** `src/logic/battleTowerScripts.ts`:
     - conectar em `buildInteractionSteps` (`src/logic/npcScripts.ts`) o roteamento para scripts da Battle Tower (`scriptId.startsWith('BattleFrontier_BattleTower')`);
     - implementar todos os scripts do `BattleTowerLobby`:
