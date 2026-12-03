@@ -21,11 +21,11 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Scripts TDD de Coleta & Cena 3D de Gruta (`feat/cave-scripts-3d`)
 
-- [ ] **2.1 Testes TDD e implementação de `src/logic/artisanCaveScripts.ts`**
+- [x] **2.1 Testes TDD e implementação de `src/logic/artisanCaveScripts.ts`**
   - Testar coleta das 2 Poké Balls (`hideNpc` + `setFlag` + mensagem de item encontrado) e dos 4 `hidden_item` (coletáveis uma única vez por flag na sessão).
   - Implementar e integrar em `src/logic/npcScripts.ts`.
 
-- [ ] **2.2 Criar `src/world/interiors/ArtisanCaveProps3D.tsx` e plugar em `InteriorScene.tsx`**
+- [x] **2.2 Criar `src/world/interiors/ArtisanCaveProps3D.tsx` e plugar em `InteriorScene.tsx`**
   - Iluminação atmosférica de caverna, paredes perimetrais rochosas, estalagmites instanciadas e feixes de luz nas entradas/escadas.
   - **Como verificar:** `npm run lint` e `npm run build` limpos.
 
