@@ -558,5 +558,17 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(lounge3.height).toBe(10)
     expect(lounge3.npcs).toHaveLength(5)
     expect(lounge3.musicTrack).toBe('mus_b_tower_rs')
+
+    // Lounge 2 (Frontier Tips) — 13x8, 5 NPCs, mus_b_tower_rs
+    const lounge2 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE2.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(lounge2.width).toBe(13)
+    expect(lounge2.height).toBe(8)
+    expect(lounge2.npcs).toHaveLength(5)
+    expect(lounge2.musicTrack).toBe('mus_b_tower_rs')
   })
 })
