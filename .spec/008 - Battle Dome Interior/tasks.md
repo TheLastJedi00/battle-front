@@ -47,7 +47,7 @@ Spec: [context.md](./context.md)
     - `buildBattleDomeOnEnterSteps` para `Corridor` (`moveNpc` + `movePlayer` + warp `PreBattleRoom`), `PreBattleRoom` (menu `VIEW TOURNEY TREE` / `ENTER ARENA` / `RETURN TO LOBBY`) e `BattleRoom` (entrada sob `sfx('applause')`, anúncio do locutor + escolha `RETURN TO LOBBY` / `LOOK AROUND`);
     - gerador determinístico da chave de 16 treinadores (`generateDomeBracket`).
 
-- [ ] **3.2 Implementar `battleDomeScripts.ts`, `TourneyTreeOverlay.tsx` e integração com `worldStore`/`interactionStore`**
+- [x] **3.2 Implementar `battleDomeScripts.ts`, `TourneyTreeOverlay.tsx` e integração com `worldStore`/`interactionStore`**
   - **Alterar** `src/logic/npcScripts.ts`, `src/state/interactionStore.ts`, `src/state/worldStore.ts` e `src/App.tsx`:
     - adicionar passo `showTourneyTree` e estado `domeSession` + registro do `onEnter` da Battle Dome.
   - **Criar** `src/logic/battleDomeScripts.ts` e `src/ui/TourneyTreeOverlay.tsx` (`data-testid="tourney-tree"`), montado em `src/App.tsx`.

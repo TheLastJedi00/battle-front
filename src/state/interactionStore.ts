@@ -7,6 +7,7 @@ import {
   type ResultsCardData,
   type ScriptChoiceOption,
   type ScriptStep,
+  type TourneyTreeData,
 } from '../logic/npcScripts'
 import type { Direction, MapData, TilePos } from '../logic/types'
 import { triggerCameraShake } from '../scene/cameraFx'
@@ -15,7 +16,7 @@ import { useNpcStore } from './npcStore'
 import { usePlayerStore } from './playerStore'
 import { useWorldStore } from './worldStore'
 
-export type InteractionMode = 'idle' | 'message' | 'choice' | 'results' | 'busy'
+export type InteractionMode = 'idle' | 'message' | 'choice' | 'results' | 'tourney-tree' | 'busy'
 
 type ChoiceStep = Extract<ScriptStep, { type: 'choice' }>
 
@@ -36,6 +37,7 @@ export type InteractionStoreState = {
   choices: string[]
   selectedChoice: number
   resultsCard: ResultsCardData | null
+  tourneyTree: TourneyTreeData | null
   lockedNpcIds: string[]
   soundEnabled: boolean
   startInteraction: (
@@ -89,6 +91,7 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       choices: [],
       selectedChoice: 0,
       resultsCard: null,
+      tourneyTree: null,
       lockedNpcIds: [],
     })
   }
@@ -179,6 +182,10 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
           useWorldStore.getState().setTowerSession(step.patch)
           break
         }
+        case 'setDomeSession': {
+          useWorldStore.getState().setDomeSession(step.patch)
+          break
+        }
         case 'cameraShake': {
           triggerCameraShake(step.intensity, step.durationMs)
           set({ active: true, mode: 'busy' })
@@ -235,6 +242,18 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
             active: true,
             mode: 'results',
             resultsCard: step.card,
+            tourneyTree: null,
+            pages: [],
+            choices: [],
+          })
+          return
+        }
+        case 'showTourneyTree': {
+          set({
+            active: true,
+            mode: 'tourney-tree',
+            tourneyTree: step.data,
+            resultsCard: null,
             pages: [],
             choices: [],
           })
@@ -310,6 +329,7 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
     choices: [],
     selectedChoice: 0,
     resultsCard: null,
+    tourneyTree: null,
     lockedNpcIds: [],
     soundEnabled: true,
 
@@ -347,9 +367,9 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       const state = get()
       if (!state.active || state.mode === 'busy') return
 
-      if (state.mode === 'results') {
+      if (state.mode === 'results' || state.mode === 'tourney-tree') {
         playGbaSfx('blip')
-        set({ resultsCard: null })
+        set({ resultsCard: null, tourneyTree: null })
         processNextStep()
         return
       }
@@ -386,9 +406,9 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       const state = get()
       if (!state.active) return
 
-      if (state.mode === 'results') {
+      if (state.mode === 'results' || state.mode === 'tourney-tree') {
         playGbaSfx('cancel')
-        set({ resultsCard: null })
+        set({ resultsCard: null, tourneyTree: null })
         processNextStep()
         return
       }
