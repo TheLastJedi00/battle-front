@@ -1,4 +1,5 @@
 import { MB_COUNTER } from './behaviors'
+import { buildArtisanCaveInteractionSteps } from './artisanCaveScripts'
 import { buildBattleArenaInteractionSteps } from './battleArenaScripts'
 import { buildBattleDomeInteractionSteps } from './battleDomeScripts'
 import {
@@ -421,6 +422,14 @@ export function buildInteractionSteps(
   ) {
     const scottSteps = buildScottsHouseInteractionSteps(target, dialogues, flags, playerName)
     if (scottSteps) return scottSteps
+  }
+
+  if (
+    scriptIdForRoute === 'Common_EventScript_FindItem' ||
+    scriptIdForRoute.startsWith('Common_EventScript_HiddenItem_')
+  ) {
+    const caveSteps = buildArtisanCaveInteractionSteps(target, flags, playerName)
+    if (caveSteps) return caveSteps
   }
 
   if (target.kind === 'sign') {
