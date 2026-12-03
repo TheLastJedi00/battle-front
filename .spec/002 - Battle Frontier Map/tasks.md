@@ -209,7 +209,7 @@ Spec: [context.md](./context.md)
     - no `useFrame`, calcular o centro de sombra ancorado em `playerVisual`, arredondado ao tamanho de um texel do shadow map (`texelSize = (2 * 25) / 2048`) para eliminar cintilação (*shadow swimming*);
     - posicionar `target` no ponto snappado `(snapX, 0, snapZ)` e a `directionalLight` em `(snapX + sx, sy, snapZ + sz)`, chamando `target.updateMatrixWorld()`.
 
-- [ ] **4.5 Carregar a Battle Frontier no `App.tsx` e `GameCanvas.tsx`**
+- [x] **4.5 Carregar a Battle Frontier no `App.tsx` e `GameCanvas.tsx`**
   - **Alterar** `src/App.tsx`:
     - carregar `/maps/battle-frontier/frontier.json` por padrão (ou `import.meta.env.VITE_MAP_URL || '/maps/battle-frontier/frontier.json'`);
     - se falhar com 404, exibir mensagem orientando rodar `npm run map:import` no terminal.
