@@ -449,7 +449,7 @@ Spec: [context.md](./context.md)
     - registrar `'battle-factory': BattleFactory3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **9.2 Verificar visualmente a Battle Factory no Chrome**
+- [x] **9.2 Verificar visualmente a Battle Factory no Chrome**
   - Teleportar via `window.__game.teleport(11, 41)` e `(11, 32)`, validar largura completa de `15` tiles, leitura dos tubos/chaminés, bloom ciano-verde e alinhamento exato da porta `(11, 38)`.
 
 ---
