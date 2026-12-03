@@ -387,6 +387,93 @@ function parseIntArg(raw: string, fallback = 0): number {
   return Number.isFinite(n) ? n : fallback
 }
 
+export type DecodedPcmWav = {
+  samples: Float32Array
+  sampleRate: number
+  channels: number
+}
+
+/**
+ * Decodes uncompressed 8-bit unsigned or 16-bit signed PCM WAV files directly from
+ * raw bytes without browser `decodeAudioData` sample-rate limits (GBA samples go down to 1672 Hz).
+ */
+export function decodePcmWav(bytes: Uint8Array): DecodedPcmWav | null {
+  if (bytes.length < 44 || readAscii(bytes, 0, 4) !== 'RIFF' || readAscii(bytes, 8, 4) !== 'WAVE') {
+    return null
+  }
+
+  let audioFormat = 1
+  let channels = 1
+  let sampleRate = 13379
+  let bitsPerSample = 8
+  let dataStart = -1
+  let dataSize = 0
+
+  let off = 12
+  while (off + 8 <= bytes.length) {
+    const id = readAscii(bytes, off, 4)
+    const size = readUint32LE(bytes, off + 4)
+    const payload = off + 8
+
+    if (id === 'fmt ' && size >= 16 && payload + 16 <= bytes.length) {
+      audioFormat = readUint16LE(bytes, payload)
+      channels = readUint16LE(bytes, payload + 2)
+      sampleRate = readUint32LE(bytes, payload + 4)
+      bitsPerSample = readUint16LE(bytes, payload + 14)
+    } else if (id === 'data') {
+      dataStart = payload
+      dataSize = Math.min(size, bytes.length - payload)
+    }
+
+    off = payload + size + (size % 2)
+  }
+
+  if (audioFormat !== 1 || dataStart < 0 || dataSize <= 0 || channels < 1) {
+    return null
+  }
+
+  if (bitsPerSample === 8) {
+    const frameCount = Math.floor(dataSize / channels)
+    const out = new Float32Array(frameCount)
+    for (let i = 0; i < frameCount; i++) {
+      let sum = 0
+      for (let c = 0; c < channels; c++) {
+        sum += (bytes[dataStart + i * channels + c] - 128) / 128
+      }
+      out[i] = sum / channels
+    }
+    return { samples: out, sampleRate, channels: 1 }
+  }
+
+  if (bitsPerSample === 16) {
+    const frameCount = Math.floor(dataSize / (2 * channels))
+    const out = new Float32Array(frameCount)
+    const view = new DataView(bytes.buffer, bytes.byteOffset + dataStart, dataSize)
+    for (let i = 0; i < frameCount; i++) {
+      let sum = 0
+      for (let c = 0; c < channels; c++) {
+        sum += view.getInt16((i * channels + c) * 2, true) / 32768
+      }
+      out[i] = sum / channels
+    }
+    return { samples: out, sampleRate, channels: 1 }
+  }
+
+  return null
+}
+
+export function parseVoicegroupOffsets(source: string): Record<string, number> {
+  const offsets: Record<string, number> = {}
+  for (const rawLine of source.split(/\r?\n/)) {
+    const line = rawLine.replace(/@.*$/, '').trim()
+    const match = /^voice_group\s+([A-Za-z0-9_]+)\s*,\s*(\d+)/.exec(line)
+    if (match) {
+      offsets[`voicegroup_${match[1]}`] = Number.parseInt(match[2], 10)
+    }
+  }
+  return offsets
+}
+
 export function parseVoicegroupInc(source: string): Record<string, M4aVoiceDef[]> {
   const groups: Record<string, M4aVoiceDef[]> = {}
   let currentName: string | null = null

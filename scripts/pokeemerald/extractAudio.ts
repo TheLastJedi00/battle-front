@@ -17,6 +17,7 @@ import {
   parseProgrammableWavePcm,
   parseSmfMidi,
   parseVoicegroupInc,
+  parseVoicegroupOffsets,
   parseWavMeta,
 } from '../../src/logic/pokeemerald/m4aParser'
 
@@ -55,8 +56,12 @@ export type AudioExtractionSummary = {
   manifestPath: string
 }
 
-function loadAllVoicegroups(repoDir: string): Record<string, M4aVoiceDef[]> {
-  const all: Record<string, M4aVoiceDef[]> = {}
+function loadAllVoicegroups(repoDir: string): {
+  groups: Record<string, M4aVoiceDef[]>
+  offsets: Record<string, number>
+} {
+  const groups: Record<string, M4aVoiceDef[]> = {}
+  const offsets: Record<string, number> = {}
   const rootDir = resolve(repoDir, 'sound/voicegroups')
   const scanDir = (dir: string) => {
     if (!existsSync(dir)) return
@@ -65,12 +70,14 @@ function loadAllVoicegroups(repoDir: string): Record<string, M4aVoiceDef[]> {
       if (entry.isDirectory()) {
         scanDir(full)
       } else if (entry.name.endsWith('.inc')) {
-        Object.assign(all, parseVoicegroupInc(readFileSync(full, 'utf8')))
+        const src = readFileSync(full, 'utf8')
+        Object.assign(groups, parseVoicegroupInc(src))
+        Object.assign(offsets, parseVoicegroupOffsets(src))
       }
     }
   }
   scanDir(rootDir)
-  return all
+  return { groups, offsets }
 }
 
 export function extractBattleFrontierAudio(
@@ -85,7 +92,7 @@ export function extractBattleFrontierAudio(
 
   const midiDir = resolve(repoDir, 'sound/songs/midi')
   const midiCfg = parseMidiCfg(readFileSync(resolve(midiDir, 'midi.cfg'), 'utf8'))
-  const allVoicegroups = loadAllVoicegroups(repoDir)
+  const { groups: allVoicegroups, offsets: allVoicegroupOffsets } = loadAllVoicegroups(repoDir)
   const allKeysplits = parseKeysplitTables(
     readFileSync(resolve(repoDir, 'sound/keysplit_tables.inc'), 'utf8'),
   )
@@ -134,6 +141,7 @@ export function extractBattleFrontierAudio(
 
   // Recursively collect voicegroups, keysplits, samples, and programmable waves
   const includedVoicegroups: Record<string, M4aVoiceDef[]> = {}
+  const includedVoicegroupOffsets: Record<string, number> = {}
   const includedKeysplits: Record<string, KeysplitTable> = {}
   const includedSamples: Record<string, M4aSampleMeta> = {}
   const includedWaves: Record<string, number[]> = {}
@@ -182,6 +190,9 @@ export function extractBattleFrontierAudio(
     if (!raw) return
     if (!includedVoicegroups[vgName]) {
       includedVoicegroups[vgName] = raw
+      if (allVoicegroupOffsets[vgName] !== undefined) {
+        includedVoicegroupOffsets[vgName] = allVoicegroupOffsets[vgName]
+      }
     }
     if (programFilter) {
       for (const prog of programFilter) {
@@ -219,6 +230,7 @@ export function extractBattleFrontierAudio(
     sfx,
     cries,
     voicegroups: includedVoicegroups,
+    voicegroupOffsets: includedVoicegroupOffsets,
     keysplits: includedKeysplits,
     samples: includedSamples,
     waves: includedWaves,

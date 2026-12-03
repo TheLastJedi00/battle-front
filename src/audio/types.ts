@@ -116,6 +116,7 @@ export type AudioManifest = {
   sfx: Record<string, ParsedM4aSong>
   cries: Record<string, { url: string; sampleRate: number }>
   voicegroups: Record<string, M4aVoiceDef[]>
+  voicegroupOffsets?: Record<string, number>
   keysplits: Record<string, KeysplitTable>
   samples: Record<string, M4aSampleMeta>
   waves: Record<string, number[]>

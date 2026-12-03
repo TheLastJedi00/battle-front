@@ -2,12 +2,14 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
+  decodePcmWav,
   parseDirectSoundDataInc,
   parseKeysplitTables,
   parseMidiCfg,
   parseProgrammableWavePcm,
   parseSmfMidi,
   parseVoicegroupInc,
+  parseVoicegroupOffsets,
   parseWavMeta,
 } from './m4aParser'
 
@@ -197,5 +199,30 @@ se_wall_hit.mid:               -E -R50 -G_rs_sfx_1 -P2
     expect(wave).toHaveLength(32)
     expect(wave[0]).toBeCloseTo(-1, 3)
     expect(wave[1]).toBeCloseTo(1, 3)
+
+    // Drumset base note offset (e.g. voice_group frlg_drumset, 36)
+    const offsets = parseVoicegroupOffsets(`
+voice_group frlg_drumset, 36
+\tvoice_directsound_no_resample 64, 64, DirectSoundWaveData_kick, 255, 0, 255, 0
+voice_group route110_drumset, 40
+`)
+    expect(offsets).toEqual({
+      voicegroup_frlg_drumset: 36,
+      voicegroup_route110_drumset: 40,
+    })
+
+    // Direct 8-bit PCM WAV decoding (works even for 1672 Hz GBA samples)
+    const wavBytes = makeSyntheticWav()
+    // Fill 8 bytes of data chunk with [128, 255, 0, 128, ...]
+    const dataPos = wavBytes.length - 8
+    wavBytes[dataPos] = 128
+    wavBytes[dataPos + 1] = 255
+    wavBytes[dataPos + 2] = 0
+    const decoded = decodePcmWav(wavBytes)
+    expect(decoded).not.toBeNull()
+    expect(decoded!.sampleRate).toBe(13379)
+    expect(decoded!.samples[0]).toBeCloseTo(0, 3)
+    expect(decoded!.samples[1]).toBeGreaterThan(0.98)
+    expect(decoded!.samples[2]).toBeCloseTo(-1, 3)
   })
 })

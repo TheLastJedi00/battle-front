@@ -180,4 +180,7 @@ Spec: [context.md](./context.md)
 
 ## Registro de alterações
 
-_Nenhuma alteração registrada até o momento._
+- **Fix pós-teste auditivo (estalos / notas mudas):**
+  1. Corrigido o bug de envelope no lookahead em `src/audio/m4aSynth.ts`: `gainNode` inicializado em `0` em `t=0` e `releaseVoice` usando `computeEnvelopeGainAt()` analítico + `linearRampToValueAtTime` em `tOff` (eliminando picos instantâneos para `1.0` em notas mais curtas que o lookahead).
+  2. Adicionado suporte ao offset inicial de drumsets (`voice_group <nome>, <offset>`, ex.: `frlg_drumset, 36`) em `src/logic/pokeemerald/m4aParser.ts`, `scripts/pokeemerald/extractAudio.ts` (`voicegroupOffsets`) e `resolveVoiceForNote`.
+  3. Adicionado decodificador PCM WAV manual (`decodePcmWav`) em `src/logic/pokeemerald/m4aParser.ts` + `src/audio/audioEngine.ts` com escalonamento de taxa segura (`>= 16 kHz`) e compensação exata em `playbackRate`, corrigindo os 13 samples GBA com `sampleRate < 8000 Hz` (`1672–6689 Hz`).

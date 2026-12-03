@@ -10,6 +10,11 @@ import type {
 } from './types'
 import type { M4aEventSink } from './m4aSequencer'
 
+export type DecodedSampleBuffer = {
+  buffer: AudioBuffer
+  rawSampleRate: number
+}
+
 export type ResolvedPlayableVoice =
   | (M4aDirectSoundVoice & { isDrum?: boolean })
   | (M4aSquareVoice & { isDrum?: boolean })
@@ -64,12 +69,44 @@ export function gbaEnvelopeToSeconds(
   return { attackSec, decaySec, sustainLevel, releaseSec }
 }
 
+/**
+ * Analytically computes the exact ADSR envelope gain at `elapsedSec` after noteOn.
+ * Used when scheduling lookahead noteOff releases so we never read stale `gain.value`.
+ */
+export function computeEnvelopeGainAt(
+  elapsedSec: number,
+  peakGain: number,
+  attackSec: number,
+  decaySec: number,
+  sustainLevel: number,
+): number {
+  const floor = 0.0001
+  const peak = Math.max(floor, peakGain)
+  if (elapsedSec <= 0) return floor
+
+  if (elapsedSec < attackSec) {
+    return floor + (peak - floor) * (elapsedSec / Math.max(0.0001, attackSec))
+  }
+
+  if (sustainLevel >= 0.995 || decaySec <= 0) {
+    return peak
+  }
+
+  const sustainGain = Math.max(floor, peak * sustainLevel)
+  const decayElapsed = elapsedSec - attackSec
+  if (decayElapsed >= decaySec) {
+    return sustainGain
+  }
+  return peak * Math.pow(sustainGain / peak, decayElapsed / decaySec)
+}
+
 export function resolveVoiceForNote(
   voicegroups: Record<string, M4aVoiceDef[]>,
   keysplits: Record<string, KeysplitTable>,
   vgName: string,
   program: number,
   note: number,
+  voicegroupOffsets?: Record<string, number>,
 ): ResolvedPlayableVoice | null {
   const group = voicegroups[vgName]
   if (!group || group.length === 0) return null
@@ -98,7 +135,10 @@ export function resolveVoiceForNote(
   if (entry.type === 'drumset') {
     const sub = voicegroups[entry.subGroup]
     if (!sub || sub.length === 0) return null
-    const resolved = sub[note]
+    const baseOffset = voicegroupOffsets?.[entry.subGroup] ?? 0
+    const idx = note - baseOffset
+    if (idx < 0 || idx >= sub.length) return null
+    const resolved = sub[idx]
     if (!resolved || resolved.type === 'keysplit' || resolved.type === 'drumset') return null
     return { ...resolved, isDrum: true }
   }
@@ -121,11 +161,15 @@ type ActiveVoiceHandle = {
   ch: number
   note: number
   baseKey: number
+  rawRateScale: number
   fixedPitch: boolean
   isDrum: boolean
   kind: 'directsound' | 'square' | 'wave' | 'noise'
   source: AudioBufferSourceNode | OscillatorNode
   gain: GainNode
+  noteOnTime: number
+  attackSec: number
+  decaySec: number
   releaseSec: number
   peakGain: number
   sustainLevel: number
@@ -140,7 +184,7 @@ export class M4aSynthVoicePool implements M4aEventSink {
   private manifest: AudioManifest
   private voicegroup: string
   private masterScale: number
-  private sampleBuffers: Map<string, AudioBuffer>
+  private sampleBuffers: Map<string, DecodedSampleBuffer>
   private channels = new Map<number, ChannelState>()
   private activeVoices: ActiveVoiceHandle[] = []
   private squareWaves = new Map<number, PeriodicWave>()
@@ -153,7 +197,7 @@ export class M4aSynthVoicePool implements M4aEventSink {
     manifest: AudioManifest,
     voicegroup: string,
     masterVolume: number,
-    sampleBuffers: Map<string, AudioBuffer>,
+    sampleBuffers: Map<string, DecodedSampleBuffer>,
   ) {
     this.ctx = ctx
     this.destination = destination
@@ -224,7 +268,7 @@ export class M4aSynthVoicePool implements M4aEventSink {
       for (let i = 0; i < length; i++) {
         const bit = (lfsr ^ (lfsr >> 1)) & 1
         lfsr = (lfsr >> 1) | (bit << (key === 1 ? 6 : 14))
-        data[i] = (lfsr & 1) ? 0.65 : -0.65
+        data[i] = lfsr & 1 ? 0.65 : -0.65
       }
       this.noiseBuffers.set(key, buf)
     }
@@ -258,8 +302,8 @@ export class M4aSynthVoicePool implements M4aEventSink {
         for (const v of this.activeVoices) {
           if (v.stopped || v.ch !== ev.ch || v.fixedPitch || v.isDrum) continue
           if (v.kind === 'directsound' && 'playbackRate' in v.source) {
-            const rate = computePlaybackRate(v.note, v.baseKey, bendSemi, false)
-            v.source.playbackRate.setValueAtTime(Math.max(0.05, Math.min(16, rate)), safeWhen)
+            const rate = v.rawRateScale * computePlaybackRate(v.note, v.baseKey, bendSemi, false)
+            v.source.playbackRate.setValueAtTime(Math.max(0.02, Math.min(16, rate)), safeWhen)
           } else if (v.kind === 'square' && 'frequency' in v.source) {
             v.source.frequency.setValueAtTime(midiNoteToFreq(v.note + bendSemi), safeWhen)
           }
@@ -288,6 +332,7 @@ export class M4aSynthVoicePool implements M4aEventSink {
       this.voicegroup,
       ch.program,
       note,
+      this.manifest.voicegroupOffsets,
     )
     if (!voice) return
 
@@ -315,15 +360,16 @@ export class M4aSynthVoicePool implements M4aEventSink {
     const sustainGain = Math.max(0.0001, peakGain * env.sustainLevel)
 
     const gainNode = this.ctx.createGain()
+    // Silence immediately at t=0 so GainNode never starts at default 1.0 during lookahead
+    gainNode.gain.setValueAtTime(0, 0)
     gainNode.gain.setValueAtTime(0.0001, when)
     gainNode.gain.linearRampToValueAtTime(peakGain, when + env.attackSec)
     if (env.sustainLevel < 0.995) {
       gainNode.gain.exponentialRampToValueAtTime(sustainGain, when + env.attackSec + env.decaySec)
     }
 
-    // Pan: voice pan (if >= 128 in GBA means forced pan) otherwise channel pan
     const panVal =
-      voice.pan >= 128 ? Math.max(-1, Math.min(1, ((voice.pan & 0x7f) - 64) / 64)) : ch.pan
+      voice.pan > 0 ? Math.max(-1, Math.min(1, ((voice.pan & 0x7f) - 64) / 64)) : ch.pan
 
     let outNode: AudioNode = gainNode
     if (typeof this.ctx.createStereoPanner === 'function' && Math.abs(panVal) > 0.02) {
@@ -340,25 +386,30 @@ export class M4aSynthVoicePool implements M4aEventSink {
     let source: AudioBufferSourceNode | OscillatorNode | null = null
     let baseKey = voice.baseKey
     let fixedPitch = false
+    let rawRateScale = 1
 
     if (voice.type === 'directsound') {
-      const buffer = this.sampleBuffers.get(voice.sampleId)
+      const decoded = this.sampleBuffers.get(voice.sampleId)
       const meta = this.manifest.samples[voice.sampleId]
-      if (!buffer || !meta) {
+      if (!decoded || !meta) {
         outNode.disconnect()
         return
       }
+      const { buffer, rawSampleRate } = decoded
       baseKey = meta.baseKey || voice.baseKey || 60
       fixedPitch = Boolean(voice.fixedPitch)
+      rawRateScale = rawSampleRate / buffer.sampleRate
+
       const src = this.ctx.createBufferSource()
       src.buffer = buffer
-      if (meta.looped && meta.sampleRate > 0) {
+      if (meta.looped && buffer.sampleRate > 0) {
         src.loop = true
-        src.loopStart = meta.loopStartSample / meta.sampleRate
-        src.loopEnd = Math.min(buffer.duration, meta.loopEndSample / meta.sampleRate)
+        src.loopStart = meta.loopStartSample / buffer.sampleRate
+        src.loopEnd = Math.min(buffer.duration, meta.loopEndSample / buffer.sampleRate)
       }
-      const rate = computePlaybackRate(effectiveNote, baseKey, voice.isDrum ? 0 : bendSemi, fixedPitch)
-      src.playbackRate.setValueAtTime(Math.max(0.05, Math.min(16, rate)), when)
+      const rate =
+        rawRateScale * computePlaybackRate(effectiveNote, baseKey, voice.isDrum ? 0 : bendSemi, fixedPitch)
+      src.playbackRate.setValueAtTime(Math.max(0.02, Math.min(16, rate)), when)
       src.connect(gainNode)
       src.start(when)
       source = src
@@ -367,7 +418,6 @@ export class M4aSynthVoicePool implements M4aEventSink {
       osc.setPeriodicWave(this.getSquareWave(voice.dutyCycle))
       const freq = midiNoteToFreq(effectiveNote + (voice.isDrum ? 0 : bendSemi))
       osc.frequency.setValueAtTime(Math.max(25, Math.min(14000, freq)), when)
-      // Optional GBA sweep pitch slide on Square 1
       if (voice.sweep > 0) {
         const shift = voice.sweep & 0x07
         const negate = (voice.sweep & 0x08) !== 0
@@ -416,11 +466,15 @@ export class M4aSynthVoicePool implements M4aEventSink {
       ch: chIndex,
       note,
       baseKey,
+      rawRateScale,
       fixedPitch,
       isDrum: Boolean(voice.isDrum),
       kind: voice.type,
       source,
       gain: gainNode,
+      noteOnTime: when,
+      attackSec: env.attackSec,
+      decaySec: env.decaySec,
       releaseSec: env.releaseSec,
       peakGain,
       sustainLevel: env.sustainLevel,
@@ -461,11 +515,19 @@ export class M4aSynthVoicePool implements M4aEventSink {
     if (v.stopped) return
     v.stopped = true
     try {
+      const tOff = Math.max(v.noteOnTime + 0.004, when)
       const rel = Math.max(0.015, v.releaseSec)
-      v.gain.gain.cancelScheduledValues(when)
-      v.gain.gain.setValueAtTime(Math.max(0.0001, v.gain.gain.value || v.peakGain * Math.max(0.05, v.sustainLevel)), when)
-      v.gain.gain.exponentialRampToValueAtTime(0.0001, when + rel)
-      v.source.stop(when + rel + 0.02)
+      const levelAtOff = computeEnvelopeGainAt(
+        tOff - v.noteOnTime,
+        v.peakGain,
+        v.attackSec,
+        v.decaySec,
+        v.sustainLevel,
+      )
+      v.gain.gain.cancelScheduledValues(tOff)
+      v.gain.gain.linearRampToValueAtTime(Math.max(0.0001, levelAtOff), tOff)
+      v.gain.gain.exponentialRampToValueAtTime(0.0001, tOff + rel)
+      v.source.stop(tOff + rel + 0.02)
     } catch {
       // ignore already stopped
     }
@@ -475,10 +537,18 @@ export class M4aSynthVoicePool implements M4aEventSink {
     if (v.stopped) return
     v.stopped = true
     try {
-      v.gain.gain.cancelScheduledValues(when)
-      v.gain.gain.setValueAtTime(Math.max(0.0001, v.gain.gain.value), when)
-      v.gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.03)
-      v.source.stop(when + 0.04)
+      const tStop = Math.max(v.noteOnTime + 0.004, when)
+      const levelAtStop = computeEnvelopeGainAt(
+        tStop - v.noteOnTime,
+        v.peakGain,
+        v.attackSec,
+        v.decaySec,
+        v.sustainLevel,
+      )
+      v.gain.gain.cancelScheduledValues(tStop)
+      v.gain.gain.linearRampToValueAtTime(Math.max(0.0001, levelAtStop), tStop)
+      v.gain.gain.exponentialRampToValueAtTime(0.0001, tStop + 0.03)
+      v.source.stop(tStop + 0.04)
     } catch {
       // ignore
     }
@@ -492,10 +562,19 @@ export class M4aSynthVoicePool implements M4aEventSink {
       if (v.stopped) continue
       v.stopped = true
       try {
+        const elapsed = Math.max(0, now - v.noteOnTime)
+        const levelNow = computeEnvelopeGainAt(
+          elapsed,
+          v.peakGain,
+          v.attackSec,
+          v.decaySec,
+          v.sustainLevel,
+        )
+        const fade = Math.max(0.015, fadeSec)
         v.gain.gain.cancelScheduledValues(now)
-        v.gain.gain.setValueAtTime(Math.max(0.0001, v.gain.gain.value), now)
-        v.gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.015, fadeSec))
-        v.source.stop(now + Math.max(0.02, fadeSec) + 0.01)
+        v.gain.gain.setValueAtTime(Math.max(0.0001, levelNow), now)
+        v.gain.gain.exponentialRampToValueAtTime(0.0001, now + fade)
+        v.source.stop(now + fade + 0.015)
       } catch {
         // ignore
       }

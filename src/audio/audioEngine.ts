@@ -1,5 +1,6 @@
+import { decodePcmWav } from '../logic/pokeemerald/m4aParser'
 import { M4aSequencer } from './m4aSequencer'
-import { M4aSynthVoicePool } from './m4aSynth'
+import { M4aSynthVoicePool, type DecodedSampleBuffer } from './m4aSynth'
 import type { AudioManifest, M4aVoiceDef, MusicTrackId, ParsedM4aSong } from './types'
 
 const MANIFEST_URL = '/audio/pokeemerald/audio-manifest.json'
@@ -23,9 +24,9 @@ class GbaAudioEngine {
   private musicGain: GainNode | null = null
   private sfxGain: GainNode | null = null
 
-  private sampleBuffers = new Map<string, AudioBuffer>()
-  private cryBuffers = new Map<string, AudioBuffer>()
-  private pendingDecodes = new Map<string, Promise<AudioBuffer | null>>()
+  private sampleBuffers = new Map<string, DecodedSampleBuffer>()
+  private cryBuffers = new Map<string, DecodedSampleBuffer>()
+  private pendingDecodes = new Map<string, Promise<DecodedSampleBuffer | null>>()
 
   private currentMusicSeq: M4aSequencer | null = null
   private currentTrackId: MusicTrackId | null = null
@@ -121,7 +122,7 @@ class GbaAudioEngine {
     return this.unlocked
   }
 
-  private async decodeAudioUrl(url: string): Promise<AudioBuffer | null> {
+  private async decodeAudioUrl(url: string): Promise<DecodedSampleBuffer | null> {
     const ctx = this.ensureContext()
     if (!ctx || typeof fetch !== 'function') return null
 
@@ -132,7 +133,20 @@ class GbaAudioEngine {
       .then(async (res) => {
         if (!res.ok) return null
         const arr = await res.arrayBuffer()
-        return await ctx.decodeAudioData(arr)
+        // Decode 8-bit/16-bit PCM WAV directly so low GBA sample rates (1672–6689 Hz) never fail
+        const pcm = decodePcmWav(new Uint8Array(arr))
+        if (pcm && pcm.samples.length > 0) {
+          let safeRate = Math.max(1000, pcm.sampleRate)
+          while (safeRate < 16000) {
+            safeRate *= 2
+          }
+          safeRate = Math.min(96000, safeRate)
+          const buffer = ctx.createBuffer(1, pcm.samples.length, safeRate)
+          buffer.copyToChannel(pcm.samples as Float32Array<ArrayBuffer>, 0)
+          return { buffer, rawSampleRate: pcm.sampleRate }
+        }
+        const fallback = await ctx.decodeAudioData(arr)
+        return { buffer: fallback, rawSampleRate: fallback.sampleRate }
       })
       .catch(() => null)
       .finally(() => {
@@ -337,18 +351,22 @@ class GbaAudioEngine {
   }
 
   private async playCryBuffer(cryId: string, url: string): Promise<void> {
-    let buffer = this.cryBuffers.get(cryId)
-    if (!buffer) {
+    let entry = this.cryBuffers.get(cryId)
+    if (!entry) {
       const decoded = await this.decodeAudioUrl(url)
       if (!decoded) return
       this.cryBuffers.set(cryId, decoded)
-      buffer = decoded
+      entry = decoded
     }
     if (this.muted || !this.ctx || !this.sfxGain) return
     try {
       const src = this.ctx.createBufferSource()
       const gain = this.ctx.createGain()
-      src.buffer = buffer
+      src.buffer = entry.buffer
+      src.playbackRate.setValueAtTime(
+        Math.max(0.05, entry.rawSampleRate / entry.buffer.sampleRate),
+        this.ctx.currentTime,
+      )
       gain.gain.setValueAtTime(0.85, this.ctx.currentTime)
       src.connect(gain)
       gain.connect(this.sfxGain)

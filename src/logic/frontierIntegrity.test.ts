@@ -266,5 +266,8 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       const diskPath = resolve('public', sample.url.replace(/^\//, ''))
       expect(existsSync(diskPath), `missing sample file ${diskPath}`).toBe(true)
     }
+
+    // Drumset base note offset must be preserved (e.g. voicegroup_frlg_drumset -> 36)
+    expect(manifest.voicegroupOffsets?.['voicegroup_frlg_drumset']).toBe(36)
   })
 })

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { M4aSequencer, type M4aEventSink } from './m4aSequencer'
 import {
+  computeEnvelopeGainAt,
   computePlaybackRate,
   gbaEnvelopeToSeconds,
   midiNoteToFreq,
@@ -101,6 +102,30 @@ describe('m4aSynth math & voice resolution', () => {
 
     const snare = resolveVoiceForNote(voicegroups, keysplits, 'vg_main', 0, 38)
     expect(snare?.type === 'directsound' && snare.sampleId).toBe('drum_38')
+
+    // Drumset with base note offset (e.g. voice_group frlg_drumset, 36): note 40 -> index 4
+    const offsetSnare = resolveVoiceForNote(voicegroups, keysplits, 'vg_main', 0, 40, {
+      vg_drums: 36,
+    })
+    expect(offsetSnare?.type === 'directsound' && offsetSnare.sampleId).toBe('drum_4')
+    expect(
+      resolveVoiceForNote(voicegroups, keysplits, 'vg_main', 0, 30, { vg_drums: 36 }),
+    ).toBeNull()
+  })
+
+  it('computeEnvelopeGainAt calcula envelope ADSR contínuo sem saltos para release no lookahead', () => {
+    // Before note start -> floor
+    expect(computeEnvelopeGainAt(0, 0.2, 0.01, 0.5, 0.5)).toBeCloseTo(0.0001, 5)
+    // Halfway through attack -> ~0.1
+    expect(computeEnvelopeGainAt(0.005, 0.2, 0.01, 0.5, 0.5)).toBeCloseTo(0.1, 2)
+    // At end of attack -> peak 0.2
+    expect(computeEnvelopeGainAt(0.01, 0.2, 0.01, 0.5, 0.5)).toBeCloseTo(0.2, 4)
+    // Mid decay -> strictly between peak (0.2) and sustain (0.1)
+    const mid = computeEnvelopeGainAt(0.26, 0.2, 0.01, 0.5, 0.5)
+    expect(mid).toBeGreaterThan(0.1)
+    expect(mid).toBeLessThan(0.2)
+    // Past decay -> sustain (0.1)
+    expect(computeEnvelopeGainAt(1.0, 0.2, 0.01, 0.5, 0.5)).toBeCloseTo(0.1, 4)
   })
 })
 
