@@ -16,7 +16,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`, `scripts/pokeemerald/extractAudio.ts`, `src/audio/types.ts`, `scripts/import-battle-frontier.ts` e `src/logic/interiorMap.ts` (retorno `(51, 52)`).
   - **Como verificar:** `npm run map:import` gera `poke-mart.json` (`11×8`) e `mus_poke_mart`.
 
-- [ ] **1.2 Testes TDD e implementação de `src/logic/pokeMartScripts.ts`**
+- [x] **1.2 Testes TDD e implementação de `src/logic/pokeMartScripts.ts`**
   - Testar os 13 itens exatos + preços no `Clerk` (`showShopCatalog` em moeda `'₽'`) e os 3 visitantes (`OldWoman` face down, `OldMan`, `Boy`).
   - **Como verificar:** `npx vitest run src/logic/pokeMartScripts.test.ts` passa 100%.
 

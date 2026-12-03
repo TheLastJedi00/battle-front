@@ -20,6 +20,7 @@ import {
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { buildExchangeCornerInteractionSteps } from './exchangeCornerScripts'
 import { buildPokemonCenterInteractionSteps } from './pokemonCenterScripts'
+import { buildPokeMartInteractionSteps } from './pokeMartScripts'
 import { buildRankingHallInteractionSteps } from './rankingHallScripts'
 import { buildReceptionGateInteractionSteps } from './receptionGateScripts'
 import { buildScottsHouseInteractionSteps } from './scottsHouseScripts'
@@ -436,6 +437,10 @@ export function buildInteractionSteps(
   ) {
     const pcSteps = buildPokemonCenterInteractionSteps(target, dialogues, playerName)
     if (pcSteps) return pcSteps
+  }
+  if (scriptIdForRoute.startsWith('BattleFrontier_Mart')) {
+    const martSteps = buildPokeMartInteractionSteps(target, dialogues, playerName)
+    if (martSteps) return martSteps
   }
   if (
     scriptIdForRoute === 'Common_EventScript_FindItem' ||
