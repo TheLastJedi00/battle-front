@@ -384,5 +384,25 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       const steps = buildInteractionSteps({ kind: 'npc', npc: rt }, pyramidLobby.dialogues, {}, 'BRENDAN')
       expect(steps.length, `Pyramid NPC ${npc.id} must resolve steps`).toBeGreaterThan(0)
     }
+
+    // BattlePike 6 rooms + 23 coord_events
+    const pikeLobbyPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY.replace(/^\//, ''),
+    )
+    const pikeLobby = JSON.parse(readFileSync(pikeLobbyPath, 'utf8')) as InteriorMapJson
+    expect(pikeLobby.npcs).toHaveLength(4)
+    expect(pikeLobby.signs).toHaveLength(2)
+    let pikeCoords = 0
+    for (const key of [
+      'MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM',
+      'MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL',
+      'MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS',
+    ]) {
+      const p = resolve('public', INTERIOR_MAP_URLS[key].replace(/^\//, ''))
+      const raw = JSON.parse(readFileSync(p, 'utf8')) as InteriorMapJson
+      pikeCoords += raw.coordEvents.length
+    }
+    expect(pikeCoords).toBe(23)
   })
 })
