@@ -12,6 +12,11 @@ export type GbaSfxId =
   | 'water'
   | 'zigzagoon-cry'
   | 'sudowoodo-cry'
+  | 'door'
+  | 'exit'
+  | 'sliding-door'
+  | 'elevator'
+  | 'ding-dong'
 
 export type InteractionTarget =
   | { kind: 'npc'; npc: NpcRuntimeState }

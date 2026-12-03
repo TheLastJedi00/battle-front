@@ -11,14 +11,19 @@ import {
 } from './extractAudio'
 
 describe('extractAudio', () => {
-  it('declara exatamente as 8 faixas da Battle Frontier, 7 SFX e 2 cries', () => {
+  it('declara exatamente as 8 faixas da Battle Frontier, 12 SFX (overworld + interiores) e 2 cries', () => {
     expect(FRONTIER_MUSIC_TRACKS).toHaveLength(8)
     expect(FRONTIER_MUSIC_TRACKS[0].id).toBe('mus_b_frontier')
     expect(Object.keys(FRONTIER_SFX_ENTRIES).sort()).toEqual([
       'blip',
       'cancel',
+      'ding-dong',
+      'door',
+      'elevator',
+      'exit',
       'ledge',
       'select',
+      'sliding-door',
       'sudowoodo-shake',
       'wall-hit',
       'water',

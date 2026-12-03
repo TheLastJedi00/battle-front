@@ -40,6 +40,11 @@ export const FRONTIER_SFX_ENTRIES: Record<string, string> = {
   ledge: 'se_ledge.mid',
   'sudowoodo-shake': 'se_sudowoodo_shake.mid',
   water: 'se_m_waterfall.mid',
+  door: 'se_door.mid',
+  exit: 'se_exit.mid',
+  'sliding-door': 'se_sliding_door.mid',
+  elevator: 'se_elevator.mid',
+  'ding-dong': 'se_ding_dong.mid',
 }
 
 export const FRONTIER_CRY_ENTRIES: Record<string, string> = {

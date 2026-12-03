@@ -46,7 +46,7 @@ Spec: [context.md](./context.md)
       - arquivos `ground-atlas.png` e `overhead-atlas.png` criados em disco;
       - textos originais extraídos de `BattleFrontier_BattleTowerLobby/scripts.inc` (incluindo `RulesBoard` e balcões).
 
-- [ ] **1.2 Implementar `buildSingleMapAtlas`, `extractInteriorMap.ts`, SFX de interiores, `.gitignore` e reimportar no `map:import`**
+- [x] **1.2 Implementar `buildSingleMapAtlas`, `extractInteriorMap.ts`, SFX de interiores, `.gitignore` e reimportar no `map:import`**
   - **Alterar** `scripts/pokeemerald/buildAtlas.ts`:
     - exportar `buildSingleMapAtlas(primaryTs, secondaryTs, cells, width, height, outDir, publicBaseUrl)` reutilizando a renderização de metatiles 4bpp/JASC-PAL para gerar `ground-atlas.png` + `overhead-atlas.png` padded e retornar `groundGrid`, `overheadGrid`, `behaviors`, `cols`, `rows`, `tilePx`, `paddingPx`.
   - **Criar** `scripts/pokeemerald/extractInteriorMap.ts`:

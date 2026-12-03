@@ -27,6 +27,7 @@ import {
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
 import { extractBattleFrontierAudio } from './pokeemerald/extractAudio'
 import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
+import { extractAllBattleTowerInteriors } from './pokeemerald/extractInteriorMap'
 import { extractAllFrontierProps } from './pokeemerald/extractProps'
 import { extractBattleFrontierScripts } from './pokeemerald/extractScripts'
 import {
@@ -371,6 +372,7 @@ function main() {
       MB_JUMP_WEST: behaviorDefs.MB_JUMP_WEST ?? 0x39,
       MB_JUMP_NORTH: behaviorDefs.MB_JUMP_NORTH ?? 0x3a,
       MB_JUMP_SOUTH: behaviorDefs.MB_JUMP_SOUTH ?? 0x3b,
+      MB_COUNTER: behaviorDefs.MB_COUNTER ?? 0x80,
     },
     warps: stitched.warps,
     npcs,
@@ -400,6 +402,12 @@ function main() {
     '/audio/pokeemerald',
   )
 
+  const towerInteriors = extractAllBattleTowerInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1
     return acc
@@ -417,6 +425,7 @@ function main() {
       `${Object.keys(dialogues.texts).length} texts / ${Object.keys(dialogues.scripts).length} scripts, ` +
       `${buildings.length} 3D buildings, ${props.length} 3D props (${JSON.stringify(propCounts)}), ` +
       `audio=${audioSummary.trackCount} BGMs/${audioSummary.sfxCount} SFX/${audioSummary.cryCount} cries/${audioSummary.sampleCount} samples, ` +
+      `interiors=${towerInteriors.length} rooms, ` +
       `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
 }
