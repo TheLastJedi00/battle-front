@@ -51,6 +51,7 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_MART: '/maps/interiors/poke-mart.json',
   MAP_BATTLE_FRONTIER_LOUNGE7: '/maps/interiors/lounge-7.json',
   MAP_BATTLE_FRONTIER_LOUNGE3: '/maps/interiors/lounge-3.json',
+  MAP_BATTLE_FRONTIER_LOUNGE2: '/maps/interiors/lounge-2.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
