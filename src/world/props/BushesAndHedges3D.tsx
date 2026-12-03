@@ -5,15 +5,29 @@ import { mergePropGeometries } from './propGeometries'
 import { createPropWindMaterial, getPropSurfaceTextures, propHash } from './propMaterials'
 import type { PropGroupProps } from './types'
 
+/**
+ * One hedge tile: a trimmed box body topped by four overlapping leafy tufts. Adjacent
+ * tiles keep a continuous wall, but the top breaks into rounded lumps instead of a flat
+ * slab (instances are also rotated in 90° steps so the lumps don't repeat in lockstep).
+ */
 function buildHedgeGeometry(): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = []
-  const base = new THREE.BoxGeometry(0.94, 0.78, 0.94)
-  base.translate(0, 0.39, 0)
+  const base = new THREE.BoxGeometry(0.96, 0.66, 0.96)
+  base.translate(0, 0.33, 0)
   parts.push(base)
 
-  const crown = new THREE.BoxGeometry(0.84, 0.28, 0.84)
-  crown.translate(0, 0.88, 0)
-  parts.push(crown)
+  const tufts: [number, number, number, number][] = [
+    [-0.24, 0.7, -0.22, 0.36],
+    [0.25, 0.74, -0.2, 0.33],
+    [-0.2, 0.72, 0.24, 0.34],
+    [0.24, 0.68, 0.25, 0.37],
+  ]
+  for (const [x, y, z, r] of tufts) {
+    const tuft = new THREE.IcosahedronGeometry(r, 1)
+    tuft.scale(1.05, 0.72, 1.05)
+    tuft.translate(x, y, z)
+    parts.push(tuft)
+  }
 
   return mergePropGeometries(parts)
 }
@@ -105,9 +119,10 @@ export function BushesAndHedges3D({
 
     if (hedgeRef.current) {
       hedges.forEach((h, i) => {
-        const sy = 0.94 + propHash(h.x, h.y) * 0.14
+        const v = propHash(h.x, h.y)
+        const sy = 0.94 + v * 0.14
         dummy.position.set(h.x + 0.5, h.baseY * terrainRelief, h.y + 0.5)
-        dummy.rotation.set(0, 0, 0)
+        dummy.rotation.set(0, Math.floor(v * 4) * (Math.PI / 2), 0)
         dummy.scale.set(1, sy, 1)
         dummy.updateMatrix()
         hedgeRef.current!.setMatrixAt(i, dummy.matrix)
