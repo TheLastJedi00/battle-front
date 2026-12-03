@@ -1,4 +1,5 @@
 import { MB_COUNTER } from './behaviors'
+import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
 import type { DialogueDatabase, Direction, MapData, SignPlacement, TilePos } from './types'
@@ -253,6 +254,12 @@ export function buildInteractionSteps(
   rng: () => number = Math.random,
 ): ScriptStep[] {
   if (!dialogues) return []
+
+  const scriptIdForRoute = target.kind === 'npc' ? target.npc.scriptId : target.sign.scriptId
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattleTower')) {
+    const towerSteps = buildBattleTowerInteractionSteps(target, dialogues, playerName)
+    if (towerSteps) return towerSteps
+  }
 
   if (target.kind === 'sign') {
     const meta = dialogues.scripts[target.sign.scriptId]

@@ -170,7 +170,7 @@ Spec: [context.md](./context.md)
     - cartão de recordes HD-2D estilo Pokémon Emerald (`data-testid="results-board"`) exibindo a modalidade (Singles/Doubles/Multis/Link Multis), nível Lv.50 / Open Level, sequência atual/recorde de sessão e atalho `[E / Space / Esc Fechar]`.
   - **Como verificar:** `npx vitest run src/logic/npcScripts.test.ts` passa e `npm run build` compila limpo.
 
-- [ ] **4.3 Implementar scripts completos do `BattleTowerLobby` em `src/logic/battleTowerScripts.ts`**
+- [x] **4.3 Implementar scripts completos do `BattleTowerLobby` em `src/logic/battleTowerScripts.ts`**
   - **Criar** `src/logic/battleTowerScripts.ts`:
     - conectar em `buildInteractionSteps` (`src/logic/npcScripts.ts`) o roteamento para scripts da Battle Tower (`scriptId.startsWith('BattleFrontier_BattleTower')`);
     - implementar todos os scripts do `BattleTowerLobby`:
