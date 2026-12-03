@@ -164,7 +164,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Motor de Scripts, Interações Especiais & Áudio GBA (`feat/npc-interactions-engine`)
 
-- [ ] **4.1 Testes unitários TDD de `npcScripts.ts` cobrindo diálogos padrão, placas e os 9 scripts especiais (falhando)**
+- [x] **4.1 Testes unitários TDD de `npcScripts.ts` cobrindo diálogos padrão, placas e os 9 scripts especiais (falhando)**
   - **Criar** `src/logic/npcScripts.test.ts`. Testar que:
     - `findInteractionTarget(map, playerPos, playerFacing, npcs)` identifica:
       - um NPC visível no tile à frente que possua `scriptId` válido (ignorando `0x0` como `LOCALID_FRONTIER_SS_TIDAL` e ignorando NPCs ocultos);
@@ -188,7 +188,7 @@ Spec: [context.md](./context.md)
           - escolher `Yes` executa `animate('water-splash')` → `sfx('sudowoodo-shake')` + `animate('sudowoodo-shake')` → `message(gText_Sudowoodo_Attacked)` → `setFlag('FLAG_DEFEATED_SUDOWOODO')` → `hideNpc(LOCALID_FRONTIER_SUDOWOODO)`;
           - Old Woman lê `OddTreeHereSeemsToWiggle` quando `FLAG_DEFEATED_SUDOWOODO` é falso e `OnceAnOddTreePastHere` quando verdadeiro.
 
-- [ ] **4.2 Implementar `src/logic/npcScripts.ts`**
+- [x] **4.2 Implementar `src/logic/npcScripts.ts`**
   - **Criar** `src/logic/npcScripts.ts`:
     - definir união discriminada `ScriptStep`:
       - `{ type: 'lockNpcs'; npcIds: string[] }`
@@ -206,7 +206,7 @@ Spec: [context.md](./context.md)
     - implementar `findInteractionTarget`, `formatDialoguePages`, `oppositeDirection` e `buildInteractionSteps` cobrindo 100% dos 49 NPCs interagíveis, os 9 scripts especiais e as 13 placas.
   - **Como verificar:** `npx vitest run src/logic/npcScripts.test.ts` passa 100%.
 
-- [ ] **4.3 Implementar `src/audio/gbaSfx.ts` e `src/state/interactionStore.ts`**
+- [x] **4.3 Implementar `src/audio/gbaSfx.ts` e `src/state/interactionStore.ts`**
   - **Criar** `src/audio/gbaSfx.ts`:
     - exportar `GbaSfxId = 'blip' | 'select' | 'cancel' | 'sudowoodo-shake' | 'water' | 'zigzagoon-cry'`;
     - inicializar `AudioContext` lazy e seguro (try/catch para ambientes headless/sem áudio), respeitando flag global `soundEnabled`;

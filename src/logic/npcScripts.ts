@@ -1,0 +1,421 @@
+import { DIRECTION_VECTORS } from './grid'
+import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
+import type { DialogueDatabase, Direction, MapData, SignPlacement, TilePos } from './types'
+
+export type GbaSfxId =
+  | 'blip'
+  | 'select'
+  | 'cancel'
+  | 'sudowoodo-shake'
+  | 'water'
+  | 'zigzagoon-cry'
+
+export type InteractionTarget =
+  | { kind: 'npc'; npc: NpcRuntimeState }
+  | { kind: 'sign'; sign: SignPlacement }
+
+export type ScriptChoiceOption = {
+  label: string
+  steps: ScriptStep[]
+  /** If true, returns to the previous choice menu after running `steps`. */
+  reopenParentChoice?: boolean
+}
+
+export type ScriptStep =
+  | { type: 'lockNpcs'; npcIds: string[] }
+  | { type: 'facePlayer'; npcId: string }
+  | { type: 'face'; npcId: string; dir: Direction }
+  | { type: 'faceAwayPlayer'; npcId: string }
+  | { type: 'faceOriginal'; npcId: string }
+  | { type: 'message'; pages: string[][] }
+  | {
+      type: 'choice'
+      promptPages?: string[][]
+      options: ScriptChoiceOption[]
+      cancelIndex: number
+    }
+  | { type: 'animate'; npcId: string; anim: { kind: NpcAnimationKind; durationMs: number } }
+  | { type: 'sfx'; sound: GbaSfxId }
+  | { type: 'delay'; durationMs: number }
+  | { type: 'setFlag'; flag: string; value: boolean }
+  | { type: 'hideNpc'; npcId: string }
+
+export function oppositeDirection(dir: Direction): Direction {
+  switch (dir) {
+    case 'up':
+      return 'down'
+    case 'down':
+      return 'up'
+    case 'left':
+      return 'right'
+    case 'right':
+      return 'left'
+  }
+}
+
+export function formatDialoguePages(pages: string[][], playerName: string): string[][] {
+  return pages.map((lines) => lines.map((line) => line.replaceAll('{PLAYER}', playerName)))
+}
+
+export function findInteractionTarget(
+  map: MapData,
+  playerPos: TilePos,
+  playerFacing: Direction,
+  npcs: Iterable<NpcRuntimeState>,
+): InteractionTarget | null {
+  const delta = DIRECTION_VECTORS[playerFacing]
+  const targetX = playerPos.x + delta.x
+  const targetY = playerPos.y + delta.y
+
+  for (const npc of npcs) {
+    if (npc.hidden) continue
+    if (npc.x === targetX && npc.y === targetY) {
+      if (!npc.scriptId || npc.scriptId === '0x0') {
+        return null
+      }
+      return { kind: 'npc', npc }
+    }
+  }
+
+  for (const sign of map.signs ?? []) {
+    if (sign.x === targetX && sign.y === targetY && sign.scriptId && sign.scriptId !== '0x0') {
+      return { kind: 'sign', sign }
+    }
+  }
+
+  return null
+}
+
+function getPages(dialogues: DialogueDatabase, label: string, playerName: string): string[][] {
+  const raw = dialogues.texts[label]
+  if (!raw || raw.length === 0) return [['…']]
+  return formatDialoguePages(raw, playerName)
+}
+
+function buildFerrySteps(
+  npcId: string,
+  dialogues: DialogueDatabase,
+  playerName: string,
+): ScriptStep[] {
+  const cancelSteps: ScriptStep[] = [
+    {
+      type: 'message',
+      pages: getPages(dialogues, 'BattleFrontier_OutsideWest_Text_SailWithUsAnotherTime', playerName),
+    },
+  ]
+
+  const confirmDestination = (confirmLabel: string): ScriptStep[] => [
+    {
+      type: 'choice',
+      promptPages: getPages(dialogues, confirmLabel, playerName),
+      cancelIndex: 1,
+      options: [
+        {
+          label: 'Yes',
+          steps: [
+            {
+              type: 'message',
+              pages: getPages(
+                dialogues,
+                'BattleFrontier_OutsideWest_Text_PleaseBoardFerry',
+                playerName,
+              ),
+            },
+            {
+              type: 'message',
+              pages: [['The S.S. TIDAL is currently docked', 'at the BATTLE FRONTIER.']],
+            },
+          ],
+        },
+        {
+          label: 'No',
+          reopenParentChoice: true,
+          steps: [
+            {
+              type: 'message',
+              pages: getPages(
+                dialogues,
+                'BattleFrontier_OutsideWest_Text_ThenWhereWouldYouLikeToGo',
+                playerName,
+              ),
+            },
+          ],
+        },
+      ],
+    },
+  ]
+
+  return [
+    { type: 'lockNpcs', npcIds: [npcId] },
+    { type: 'facePlayer', npcId },
+    {
+      type: 'message',
+      pages: getPages(dialogues, 'BattleFrontier_OutsideWest_Text_MayISeeYourTicket', playerName),
+    },
+    {
+      type: 'message',
+      pages: getPages(
+        dialogues,
+        'BattleFrontier_OutsideWest_Text_WhereWouldYouLikeToGo',
+        playerName,
+      ),
+    },
+    {
+      type: 'choice',
+      cancelIndex: 2,
+      options: [
+        {
+          label: 'SLATEPORT CITY',
+          steps: confirmDestination('BattleFrontier_OutsideWest_Text_SlateportItIs'),
+        },
+        {
+          label: 'LILYCOVE CITY',
+          steps: confirmDestination('BattleFrontier_OutsideWest_Text_LilycoveItIs'),
+        },
+        {
+          label: 'CANCEL',
+          steps: cancelSteps,
+        },
+      ],
+    },
+  ]
+}
+
+export function buildInteractionSteps(
+  target: InteractionTarget,
+  dialogues: DialogueDatabase | undefined,
+  flags: Record<string, boolean>,
+  playerName: string,
+  rng: () => number = Math.random,
+): ScriptStep[] {
+  if (!dialogues) return []
+
+  if (target.kind === 'sign') {
+    const meta = dialogues.scripts[target.sign.scriptId]
+    const label = meta?.textLabels[0]
+    if (!label) return []
+    return [{ type: 'message', pages: getPages(dialogues, label, playerName) }]
+  }
+
+  const { npc } = target
+  const scriptId = npc.scriptId
+
+  // 1. Maniac 1 & Maniac 2 duo conversation (Battle Factory)
+  if (
+    scriptId === 'BattleFrontier_OutsideWest_EventScript_Maniac1' ||
+    scriptId === 'BattleFrontier_OutsideWest_EventScript_Maniac2'
+  ) {
+    const m1 = 'LOCALID_FRONTIER_MANIAC_1'
+    const m2 = 'LOCALID_FRONTIER_MANIAC_2'
+    return [
+      { type: 'lockNpcs', npcIds: [m1, m2] },
+      { type: 'face', npcId: m1, dir: 'right' },
+      { type: 'animate', npcId: m1, anim: { kind: 'walk-in-place-fast', durationMs: 260 } },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideWest_Text_SureWeCanChallengeWithNoMons',
+          playerName,
+        ),
+      },
+      { type: 'face', npcId: m2, dir: 'left' },
+      { type: 'animate', npcId: m2, anim: { kind: 'walk-in-place-fast', durationMs: 260 } },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideWest_Text_BigGuySaidIllLendYouMons',
+          playerName,
+        ),
+      },
+      { type: 'delay', durationMs: 320 },
+      { type: 'face', npcId: m1, dir: 'up' },
+      { type: 'face', npcId: m2, dir: 'up' },
+    ]
+  }
+
+  // 2. Girl (Battle Pike Seviper shudder)
+  if (scriptId === 'BattleFrontier_OutsideWest_EventScript_Girl') {
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      { type: 'animate', npcId: npc.id, anim: { kind: 'walk-in-place-fast', durationMs: 520 } },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideWest_Text_ScaredOfPikeBecauseSeviper',
+          playerName,
+        ),
+      },
+    ]
+  }
+
+  // 3. Woman 2 (Rock, Paper, Scissors 50/50)
+  if (scriptId === 'BattleFrontier_OutsideWest_EventScript_Woman2') {
+    const won = rng() >= 0.5
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideWest_Text_LetsPlayRockPaperScissors',
+          playerName,
+        ),
+      },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          won
+            ? 'BattleFrontier_OutsideWest_Text_WonIllTakePikeChallenge'
+            : 'BattleFrontier_OutsideWest_Text_LostIllPutOffPikeChallenge',
+          playerName,
+        ),
+      },
+    ]
+  }
+
+  // 4. Fisherman 2 (seasick -> faces away from player)
+  if (scriptId === 'BattleFrontier_OutsideWest_EventScript_Fisherman2') {
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideWest_Text_GotSeasickOnWayHere',
+          playerName,
+        ),
+      },
+      { type: 'faceAwayPlayer', npcId: npc.id },
+    ]
+  }
+
+  // 5. Camper (looks back up toward Battle Factory)
+  if (scriptId === 'BattleFrontier_OutsideWest_EventScript_Camper') {
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      { type: 'delay', durationMs: 280 },
+      { type: 'face', npcId: npc.id, dir: 'up' },
+      { type: 'animate', npcId: npc.id, anim: { kind: 'walk-in-place-fast', durationMs: 260 } },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideWest_Text_WhosRaisingThoseRentalMons',
+          playerName,
+        ),
+      },
+    ]
+  }
+
+  // 6. Man 4 (watches Dome Ace fans, returns to original direction)
+  if (scriptId === 'BattleFrontier_OutsideWest_EventScript_Man4') {
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideWest_Text_FansOverThereUsedToBeTrainers',
+          playerName,
+        ),
+      },
+      { type: 'faceOriginal', npcId: npc.id },
+    ]
+  }
+
+  // 7. Zigzagoon (plays cry + vacant message)
+  if (scriptId === 'BattleFrontier_OutsideEast_EventScript_Zigzagoon') {
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      { type: 'sfx', sound: 'zigzagoon-cry' },
+      {
+        type: 'message',
+        pages: getPages(
+          dialogues,
+          'BattleFrontier_OutsideEast_Text_ZigzagoonLooksVacant',
+          playerName,
+        ),
+      },
+    ]
+  }
+
+  // 8. Ferry Attendant (S.S. Ticket + destination menu)
+  if (scriptId === 'BattleFrontier_OutsideWest_EventScript_FerryAttendant') {
+    return buildFerrySteps(npc.id, dialogues, playerName)
+  }
+
+  // 9a. Sudowoodo (wiggles + Wailmer Pail prompt -> attacks, sets flag, hides)
+  if (scriptId === 'BattleFrontier_OutsideEast_EventScript_Sudowoodo') {
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      { type: 'sfx', sound: 'sudowoodo-shake' },
+      { type: 'animate', npcId: npc.id, anim: { kind: 'sudowoodo-shake', durationMs: 920 } },
+      {
+        type: 'choice',
+        promptPages: [['It is a weird tree that wiggles…', 'Use the WAILMER PAIL?']],
+        cancelIndex: 1,
+        options: [
+          {
+            label: 'Yes',
+            steps: [
+              { type: 'sfx', sound: 'water' },
+              { type: 'animate', npcId: npc.id, anim: { kind: 'water-splash', durationMs: 650 } },
+              { type: 'sfx', sound: 'sudowoodo-shake' },
+              {
+                type: 'animate',
+                npcId: npc.id,
+                anim: { kind: 'sudowoodo-shake', durationMs: 920 },
+              },
+              {
+                type: 'message',
+                pages: getPages(dialogues, 'gText_Sudowoodo_Attacked', playerName),
+              },
+              { type: 'setFlag', flag: 'FLAG_DEFEATED_SUDOWOODO', value: true },
+              { type: 'hideNpc', npcId: npc.id },
+            ],
+          },
+          {
+            label: 'No',
+            steps: [],
+          },
+        ],
+      },
+    ]
+  }
+
+  // 9b. Old Woman (changes dialogue once FLAG_DEFEATED_SUDOWOODO is set)
+  if (scriptId === 'BattleFrontier_OutsideEast_EventScript_OldWoman') {
+    const label = flags['FLAG_DEFEATED_SUDOWOODO']
+      ? 'BattleFrontier_OutsideEast_Text_OnceAnOddTreePastHere'
+      : 'BattleFrontier_OutsideEast_Text_OddTreeHereSeemsToWiggle'
+    return [
+      { type: 'lockNpcs', npcIds: [npc.id] },
+      { type: 'facePlayer', npcId: npc.id },
+      { type: 'message', pages: getPages(dialogues, label, playerName) },
+    ]
+  }
+
+  // Standard NPC dialogue (MSGBOX_NPC vs MSGBOX_DEFAULT)
+  const meta = dialogues.scripts[scriptId]
+  if (!meta || meta.textLabels.length === 0) return []
+
+  const steps: ScriptStep[] = [{ type: 'lockNpcs', npcIds: [npc.id] }]
+  if (meta.facePlayer) {
+    steps.push({ type: 'facePlayer', npcId: npc.id })
+  }
+  for (const label of meta.textLabels) {
+    steps.push({ type: 'message', pages: getPages(dialogues, label, playerName) })
+  }
+  return steps
+}
