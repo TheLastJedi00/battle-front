@@ -56,7 +56,7 @@ Spec: [context.md](./context.md)
     - preservar `props` ao carregar `frontier.json`.
   - **Como verificar:** `npx vitest run src/logic/propCatalog.test.ts` passa.
 
-- [ ] **1.3 Testes unitários do extrator e limpador de props (`extractProps.test.ts`, falhando)**
+- [x] **1.3 Testes unitários do extrator e limpador de props (`extractProps.test.ts`, falhando)**
   - **Criar** `scripts/pokeemerald/extractProps.test.ts`. Testar que:
     - `clearPropTiles(ground, overhead, terrainHeights, terrainKinds, blocked, gridW, gridH, clearTiles, fallbackBaseY)` substitui `ground` de cada tile do prop pelo tile caminhável vizinho mais próximo (do mesmo terraço), zera `overhead` e nivela eventuais buracos `-1.10`, **sem jamais alterar `blocked[]`**;
     - para arcos passáveis (`entrance-arch`, `arena-arch`), zera `overhead` sobre todo o vão caminhável e substitui os tiles de pilares no `ground` pelo pavimento adjacente, preservando os tiles do corredor 100% livres (`blocked === false`) e os pilares bloqueados (`blocked === true`).
