@@ -43,7 +43,7 @@ Spec: [context.md](./context.md)
     - `parseVoicegroupInc(source)` parseia `voice_group`, `voice_directsound`, `voice_directsound_no_resample`, `voice_square_1`, `voice_square_2`, `voice_programmable_wave`, `voice_noise`, `voice_keysplit` e `voice_keysplit_all`;
     - `parseDirectSoundDataInc(source)` e `parseMidiCfg(source)` mapeiam `DirectSoundWaveData_* -> caminho .wav` e `mus_b_frontier.mid -> { voicegroup: 'b_frontier', volume: 94 }`.
 
-- [ ] **1.2 Implementar `src/logic/pokeemerald/m4aParser.ts`**
+- [x] **1.2 Implementar `src/logic/pokeemerald/m4aParser.ts`**
   - **Criar** `src/logic/pokeemerald/m4aParser.ts`:
     - implementar `parseSmfMidi(bytes: Uint8Array, id: string, voicegroup: string, masterVolume: number): ParsedM4aSong` (com suporte completo a VLQ, running status, meta events `0x51` Set Tempo e `0x01`/`0x06` Text/Marker para `[` e `]`, múltiplos tracks mesclados e ordenados cronologicamente);
     - implementar `parseWavMeta(bytes: Uint8Array)` lendo chunks RIFF (`fmt `, `smpl`, `agbp`, `agbl`, `data`);
