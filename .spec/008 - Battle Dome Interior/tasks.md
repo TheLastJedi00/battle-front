@@ -27,7 +27,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Mobiliário 3D HD-2D & Arquibancada (`feat/dome-3d-props`)
 
-- [ ] **2.1 Criar `src/world/interiors/BattleDomeProps3D.tsx` e plugar em `InteriorScene.tsx`**
+- [x] **2.1 Criar `src/world/interiors/BattleDomeProps3D.tsx` e plugar em `InteriorScene.tsx`**
   - **Criar** `src/world/interiors/BattleDomeProps3D.tsx`:
     - `BattleDomeLobby`: balcões duplos de mármore/azul-esportivo (`MB_COUNTER`), moldura 3D do painel do Tournament Tree e `RulesBoard`, colunas laterais e letreiro luminoso superior;
     - `BattleDomeCorridor` (`48×7`): pilastras rítmicas e luminárias de teto ao longo do túnel esportivo;
