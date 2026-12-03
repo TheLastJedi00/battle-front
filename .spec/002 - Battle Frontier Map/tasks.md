@@ -265,7 +265,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `scripts/import-battle-frontier.ts`: chamar `extractElevatedObjects` antes de gravar `frontier.json` e incluir o array `elevatedObjects` no JSON final.
   - **Executar** `npm run map:import` e validar que `frontierIntegrity.test.ts` continua passando.
 
-- [ ] **6.3 Renderizar `elevatedObjects` em `WorldObjects.tsx` com sombras recortadas e bloom**
+- [x] **6.3 Renderizar `elevatedObjects` em `WorldObjects.tsx` com sombras recortadas e bloom**
   - **Alterar** `src/world/WorldObjects.tsx`:
     - renderizar `map.elevatedObjects` (quando presentes) como `<SpriteObject>` usando `loadExternalSpriteTexture(obj.spriteUrl)` posicionado em `footprintAnchor({ ...obj, id: 0, kind: 'building', variant: obj.id })`, com sombra projetada e recortada via `customDepthMaterial`;
     - para cada janela definida em `obj.windows`, renderizar o plano filho emissivo (`z = 0.01`, `meshBasicMaterial` com `toneMapped={false}` e cor `[2.5, 2.0, 1.2]`) para acionar o `Bloom`;
