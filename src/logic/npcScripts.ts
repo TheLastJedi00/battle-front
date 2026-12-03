@@ -23,6 +23,7 @@ import { buildLounge1InteractionSteps } from './lounge1Scripts'
 import { buildLounge2InteractionSteps } from './lounge2Scripts'
 import { buildLounge3InteractionSteps } from './lounge3Scripts'
 import { buildLounge5InteractionSteps } from './lounge5Scripts'
+import { buildLounge6InteractionSteps } from './lounge6Scripts'
 import { buildLounge7InteractionSteps } from './lounge7Scripts'
 import { buildPokemonCenterInteractionSteps } from './pokemonCenterScripts'
 import { buildPokeMartInteractionSteps } from './pokeMartScripts'
@@ -51,6 +52,7 @@ export type GbaSfxId =
   | 'applause'
   | 'heal'
   | 'skitty-cry'
+  | 'meowth-cry'
 
 export type InteractionTarget =
   | { kind: 'npc'; npc: NpcRuntimeState }
@@ -466,6 +468,10 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_Lounge5')) {
     const l5Steps = buildLounge5InteractionSteps(target, dialogues, playerName)
     if (l5Steps) return l5Steps
+  }
+  if (scriptIdForRoute.startsWith('BattleFrontier_Lounge6')) {
+    const l6Steps = buildLounge6InteractionSteps(target, dialogues, flags, playerName)
+    if (l6Steps) return l6Steps
   }
   if (
     scriptIdForRoute === 'Common_EventScript_FindItem' ||
