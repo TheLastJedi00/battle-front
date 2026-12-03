@@ -133,7 +133,7 @@ Spec: [context.md](./context.md)
     - adicionar `npcMovement: true` e `soundEnabled: true` (em uma pasta `NPCs & Áudio` ou dentro de `Relevo 3D` no Leva) e sincronizar `soundEnabled` com o módulo de áudio.
   - **Como verificar:** se `extractSprites.ts` foi ajustado, rodar `npm run map:import`; `npm run lint` e `npm run build` passam.
 
-- [ ] **3.2 Refatorar `src/world/Npcs.tsx` para simulação em `useFrame`, interpolação 3D e animações de script**
+- [x] **3.2 Refatorar `src/world/Npcs.tsx` para simulação em `useFrame`, interpolação 3D e animações de script**
   - **Alterar** `src/world/Npcs.tsx`:
     - inicializar `useNpcStore.getState().init(map.npcs ?? [])` no `useEffect([map])`;
     - manter uma `Map<string, { group: THREE.Group; texture: THREE.Texture }>` (ou ref por `AnimatedNpc`) atualizada por **um único `useFrame`** orquestrador em `Npcs`:
