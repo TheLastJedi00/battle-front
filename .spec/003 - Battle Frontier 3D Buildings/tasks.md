@@ -277,7 +277,7 @@ Spec: [context.md](./context.md)
     - registrar `'battle-tower': BattleTower3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **5.2 Verificar visualmente a Battle Tower no Chrome**
+- [x] **5.2 Verificar visualmente a Battle Tower no Chrome**
   - Teleportar via `window.__game.teleport(72, 17)` e `(72, 22)`, validar que a base assenta perfeitamente no terraço `+0.85` (zero buraco sob `(72, 14)`), que as sombras não têm *shadow acne* e que a torre domina o horizonte norte.
 
 ---

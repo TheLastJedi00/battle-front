@@ -97,7 +97,7 @@ export function BattleTower3D({ building, normalStrength }: BuildingModelProps) 
           <planeGeometry args={[1.42, 1.55]} />
           <meshBasicMaterial color={[0.45, 0.95, 1.58]} toneMapped={false} />
         </mesh>
-        <mesh position={[0, 0.05, 0.1]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh position={[0, 0.05, 0.1]}>
           <torusGeometry args={[0.36, 0.06, 6, 16]} />
           <meshBasicMaterial color={[1.5, 1.55, 1.65]} toneMapped={false} />
         </mesh>
