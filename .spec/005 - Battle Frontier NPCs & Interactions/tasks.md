@@ -123,7 +123,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Renderização Animada de NPCs 3D & Velocidades/Sprites Especiais (`feat/npc-3d-animation`)
 
-- [ ] **3.1 Verificar extração de sprites especiais (`Sudowoodo`, `CyclingTriathleteF`, `Zigzagoon`) e adicionar controles no Leva**
+- [x] **3.1 Verificar extração de sprites especiais (`Sudowoodo`, `CyclingTriathleteF`, `Zigzagoon`) e adicionar controles no Leva**
   - **Inspecionar e alterar (se necessário)** `scripts/pokeemerald/extractSprites.ts`:
     - verificar os PNGs gerados para `sudowoodo.png`, `cycling_triathlete_f.png`, `running_triathlete_m.png` e `zigzagoon_2.png`:
       - garantir que `sudowoodo` tenha frames válidos para o chacoalhar (`face_right`, `face_down`, `face_left` — no decomp `sPicTable_SudowoodoTree` tem 2 frames ou 3 frames, então mapear corretamente para que o shake seja visivelmente nítido na 3×4 ou com oscilação lateral 3D suave no sprite);

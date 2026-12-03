@@ -37,3 +37,8 @@ export const RELIEF_DEFAULTS = {
   props3D: true,
   windStrength: 1.0,
 }
+
+export const NPC_AUDIO_DEFAULTS = {
+  npcMovement: true,
+  soundEnabled: true,
+}
