@@ -25,6 +25,7 @@ export const FRONTIER_MUSIC_TRACKS: MusicTrackMeta[] = [
   { id: 'mus_b_frontier', title: 'Battle Frontier' },
   { id: 'mus_b_tower', title: 'Battle Tower' },
   { id: 'mus_b_dome', title: 'Battle Dome' },
+  { id: 'mus_b_dome_lobby', title: 'Battle Dome Lobby' },
   { id: 'mus_b_palace', title: 'Battle Palace' },
   { id: 'mus_b_arena', title: 'Battle Arena' },
   { id: 'mus_b_factory', title: 'Battle Factory' },
@@ -45,6 +46,7 @@ export const FRONTIER_SFX_ENTRIES: Record<string, string> = {
   'sliding-door': 'se_sliding_door.mid',
   elevator: 'se_elevator.mid',
   'ding-dong': 'se_ding_dong.mid',
+  applause: 'se_applause.mid',
 }
 
 export const FRONTIER_CRY_ENTRIES: Record<string, string> = {

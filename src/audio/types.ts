@@ -2,6 +2,7 @@ export type MusicTrackId =
   | 'mus_b_frontier'
   | 'mus_b_tower'
   | 'mus_b_dome'
+  | 'mus_b_dome_lobby'
   | 'mus_b_palace'
   | 'mus_b_arena'
   | 'mus_b_factory'

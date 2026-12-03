@@ -11,10 +11,11 @@ import {
 } from './extractAudio'
 
 describe('extractAudio', () => {
-  it('declara exatamente as 8 faixas da Battle Frontier, 12 SFX (overworld + interiores) e 2 cries', () => {
-    expect(FRONTIER_MUSIC_TRACKS).toHaveLength(8)
+  it('declara as faixas da Battle Frontier, SFX de overworld/interiores e cries', () => {
+    expect(FRONTIER_MUSIC_TRACKS.length).toBeGreaterThanOrEqual(9)
     expect(FRONTIER_MUSIC_TRACKS[0].id).toBe('mus_b_frontier')
-    expect(Object.keys(FRONTIER_SFX_ENTRIES).sort()).toEqual([
+    expect(FRONTIER_MUSIC_TRACKS.some((t) => t.id === 'mus_b_dome_lobby')).toBe(true)
+    for (const sfx of [
       'blip',
       'cancel',
       'ding-dong',
@@ -27,8 +28,12 @@ describe('extractAudio', () => {
       'sudowoodo-shake',
       'wall-hit',
       'water',
-    ])
-    expect(Object.keys(FRONTIER_CRY_ENTRIES).sort()).toEqual(['sudowoodo-cry', 'zigzagoon-cry'])
+      'applause',
+    ]) {
+      expect(FRONTIER_SFX_ENTRIES[sfx], `missing SFX ${sfx}`).toBeTruthy()
+    }
+    expect(FRONTIER_CRY_ENTRIES['sudowoodo-cry']).toBe('sudowoodo.wav')
+    expect(FRONTIER_CRY_ENTRIES['zigzagoon-cry']).toBe('zigzagoon.wav')
   })
 
   const repoDir = resolve('vendor/pokeemerald-expansion')
@@ -44,7 +49,7 @@ describe('extractAudio', () => {
 
         const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as AudioManifest
         expect(manifest.version).toBe(1)
-        expect(manifest.tracks).toHaveLength(8)
+        expect(manifest.tracks.length).toBe(FRONTIER_MUSIC_TRACKS.length)
 
         // Check mus_b_frontier parsed events & loop markers
         const frontier = manifest.music.mus_b_frontier

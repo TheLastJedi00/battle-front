@@ -13,6 +13,11 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
     '/maps/interiors/battle-tower-multi-corridor.json',
   MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM:
     '/maps/interiors/battle-tower-multi-battle-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY: '/maps/interiors/battle-dome-lobby.json',
+  MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR: '/maps/interiors/battle-dome-corridor.json',
+  MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM:
+    '/maps/interiors/battle-dome-pre-battle-room.json',
+  MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM: '/maps/interiors/battle-dome-battle-room.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
