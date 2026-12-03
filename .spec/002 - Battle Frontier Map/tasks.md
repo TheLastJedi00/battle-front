@@ -220,12 +220,12 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Protagonista de Emerald, pulo em ledges e NPCs estáticos (`feat/frontier-characters`)
 
-- [ ] **5.1 Carregamento dinâmico de sprites importados em `assets.ts`**
+- [x] **5.1 Carregamento dinâmico de sprites importados em `assets.ts`**
   - **Alterar** `src/world/assets.ts`:
     - adicionar `loadExternalSpriteTexture(url: string, fallbackKey?: SpriteKey): THREE.Texture`, com cache por URL, `NearestFilter`, `generateMipmaps = false`, `SRGBColorSpace` e fallback para placeholder se falhar;
     - manter `loadSpriteTexture` e `SPRITES` intactos para compatibilidade.
 
-- [ ] **5.2 Protagonista original (Brendan/May) e arco de pulo em `Player.tsx`**
+- [x] **5.2 Protagonista original (Brendan/May) e arco de pulo em `Player.tsx`**
   - **Alterar** `src/env.d.ts`: adicionar `readonly VITE_PLAYER_SPRITE?: string` e `readonly VITE_MAP_URL?: string`.
   - **Alterar** `src/player/Player.tsx`:
     - carregar `/sprites/pokeemerald/${import.meta.env.VITE_PLAYER_SPRITE || 'brendan'}.png` (com fallback para placeholder `'player'`), clonando com `repeat = (1/3, 1/4)` e renderizando `<SpriteObject>` em `widthTiles={1}` e `heightTiles={2}` (proporção 16×32 do GBA);
@@ -235,14 +235,14 @@ Spec: [context.md](./context.md)
       - aplicar arco vertical `y = Math.sin(Math.PI * t) * 0.75` na posição do sprite (mantendo `playerVisual.y = 0` para a câmera não chacoalhar verticalmente);
       - exibir uma pequena sombra circular no chão (`y = 0.02`, `circleGeometry`) sob o jogador durante o pulo.
 
-- [ ] **5.3 Renderização de NPCs estáticos (`Npcs.tsx`)**
+- [x] **5.3 Renderização de NPCs estáticos (`Npcs.tsx`)**
   - **Criar** `src/world/Npcs.tsx`:
     - para cada NPC em `map.npcs ?? []`, carregar `/sprites/pokeemerald/${npc.spriteKey}.png` (clonando textura com `repeat = (1/3, 1/4)` e `offset` no frame parado da direção `npc.facing` via `frameFor(npc.facing, false, 0)`);
     - renderizar um `<SpriteObject>` de `1×2` tiles na posição `tileToWorld({ x: npc.x, y: npc.y })` com sombra recortada;
     - descartar clones de textura no unmount.
   - **Alterar** `src/scene/GameCanvas.tsx`: renderizar `<Npcs map={map} />`.
 
-- [ ] **5.4 Helpers de depuração para mapa grande (`exposeGameState.ts`)**
+- [x] **5.4 Helpers de depuração para mapa grande (`exposeGameState.ts`)**
   - **Alterar** `src/debug/exposeGameState.ts` e `src/global.d.ts`:
     - adicionar `window.__game.teleport(x: number, y: number, elevation?: number): void` (apenas em DEV), que reposiciona `usePlayerStore` e `playerVisual` diretamente (útil para validar rapidamente ledges, escadas, Battle Tower e fronteira West↔East nos testes E2E e no Chrome).
   - **Como verificar:** `npm run lint`, `npm test` e `npm run build` passam; no navegador o protagonista Brendan anda, pula ledges e os NPCs aparecem parados bloqueando seus tiles.

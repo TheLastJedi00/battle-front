@@ -3,6 +3,8 @@ import { FAKE_FIXTURE } from '../battle/fake/fixture'
 import type { EngineKind } from '../battle/registry'
 import type { BattleEvent, BattleRequest, Choice, Side } from '../battle/types'
 import { createWorkerEngine } from '../battle/worker/createWorkerEngine'
+import { tileToWorld } from '../logic/coords'
+import { playerVisual } from '../player/playerVisual'
 import { useMapStore } from '../state/mapStore'
 import { usePlayerStore } from '../state/playerStore'
 
@@ -59,5 +61,16 @@ export function exposeGameState() {
     player: () => usePlayerStore.getState(),
     map: () => useMapStore.getState().map,
     battleSmoke: (engine?: EngineKind) => runBattleSmoke(engine),
+    teleport: (x: number, y: number, elevation?: number) => {
+      const map = useMapStore.getState().map
+      const resolvedElev =
+        elevation ??
+        (map?.elevation && x >= 0 && x < map.width && y >= 0 && y < map.height
+          ? map.elevation[y * map.width + x]
+          : undefined)
+      usePlayerStore.getState().init({ x, y }, resolvedElev)
+      const [wx, wy, wz] = tileToWorld({ x, y })
+      playerVisual.set(wx, wy, wz)
+    },
   }
 }
