@@ -42,12 +42,12 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Integridade, E2E no Chrome & Documentação (`feat/pike-tests-docs`)
 
-- [ ] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-pike.spec.ts`**
+- [x] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-pike.spec.ts`**
   - Validar os 6 JSONs, 23 `coord_events` e scripts do Lobby em `frontierIntegrity.test.ts`.
   - Criar `e2e/battle-pike.spec.ts` testando no Chrome: entrada/saída `(42, 27)` ↔ `(42, 28)` (`mus_b_pike`), `RulesBoard`, `ShowResults`, fluxo completo `Lobby → Corridor → ThreePathRoom (HintGiver + NoTurningBack + escolha de cortina) → RoomNormal / RoomWildMons → RoomFinal → Lobby`.
   - **Como verificar:** `npm test` e `npm run e2e` passam 100%.
 
-- [ ] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/010-battle-pike-interior`**
+- [x] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/010-battle-pike-interior`**
 
 ---
 
