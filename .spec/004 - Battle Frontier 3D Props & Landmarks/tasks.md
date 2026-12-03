@@ -270,7 +270,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Ao caminhar de `(26, 61)` até `(26, 47)` (passando sob os **3 arcos** da entrada norte) e de `(95, 40)` até `(95, 32)` (passando sob o **arco da Battle Arena**), o jogador deve desaparecer brevemente sob a travessa alta e reaparecer do outro lado sem colisão indevida, com sombra real projetada no chão e zero resto de sprite 2D no `overhead`.
 
-- [ ] **7.1 Implementar `EntranceArches3D.tsx` (3 arcos da entrada norte + arco da Battle Arena)**
+- [x] **7.1 Implementar `EntranceArches3D.tsx` (3 arcos da entrada norte + arco da Battle Arena)**
   - **Criar** `src/world/props/EntranceArches3D.tsx`:
     - implementar `FrontierStoneArch3D` (pedestais escalonados, arco segmentado em aduelas de pedra clara com normal map Sobel, emblema triplo azul-e-branco da Frontier na pedra-chave, vão livre `≥ 2.35`);
     - implementar `BattleArenaGateArch3D` (pilares de madeira dourada sobre bases de pedra, vigas altas, telhado *irimoya* ardósia com remates dourados e brasão do dojo suspenso acima do corredor livre `≥ 2.3`);
