@@ -232,7 +232,7 @@ Spec: [context.md](./context.md)
     - registrar `'poke-mart': PokeMart3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **4.2 Verificar visualmente o Poké Mart e o par Center + Mart no Chrome**
+- [x] **4.2 Verificar visualmente o Poké Mart e o par Center + Mart no Chrome**
   - Teleportar via `window.__game.teleport(51, 53)` e `(55, 53)` para inspecionar o Mart isoladamente e o enquadramento conjunto com o Pokémon Center.
 
 ---
