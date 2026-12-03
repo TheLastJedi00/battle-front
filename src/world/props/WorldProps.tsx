@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import type { PropPlacement } from '../../logic/types'
 import { sharedWindUniforms } from './propMaterials'
+import { TreesAndPalms3D } from './TreesAndPalms3D'
 
 type WorldPropsProps = {
   props: PropPlacement[]
@@ -27,7 +28,16 @@ export function WorldProps({
     sharedWindUniforms.uWindStrength.value = windRef.current
   })
 
-  if (props.length === 0 || terrainRelief < 0 || normalStrength < 0) return null
+  if (props.length === 0) return null
 
-  return <group name="battle-frontier-props-3d" />
+  return (
+    <group name="battle-frontier-props-3d">
+      <TreesAndPalms3D
+        props={props}
+        terrainRelief={terrainRelief}
+        normalStrength={normalStrength}
+        windUniforms={sharedWindUniforms}
+      />
+    </group>
+  )
 }

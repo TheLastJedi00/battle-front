@@ -104,7 +104,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Ao observar o Poké Mart `(51, 53)`, os Lounges `(68, 52)` e a Scott's House `(43, 7)`, as palmeiras e árvores devem ter volume 3D nítido, sombras recortadas sobre a praça e balanço bem suave na brisa — sem nunca invadir portas ou caminhos caminháveis.
 
-- [ ] **2.1 Implementar `TreesAndPalms3D.tsx` com `InstancedMesh` e brisa sutil**
+- [x] **2.1 Implementar `TreesAndPalms3D.tsx` com `InstancedMesh` e brisa sutil**
   - **Criar** `src/world/props/TreesAndPalms3D.tsx`:
     - construir geometrias mescladas low-poly de palmeira (tronco + leque de frondes) e árvore de Hoenn (tronco + copa em 3 camadas) em `useMemo`;
     - renderizar via `InstancedMesh` com `castShadow`/`receiveShadow`, variação orgânica determinística de rotação/escala e shader de brisa suave nas copas.
@@ -112,7 +112,7 @@ Spec: [context.md](./context.md)
     - conectar `TreesAndPalms3D` para `palm-tree` e `round-tree`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **2.2 Verificar visualmente árvores e palmeiras no Chrome**
+- [x] **2.2 Verificar visualmente árvores e palmeiras no Chrome**
   - Teleportar via `window.__game.teleport` para Poké Mart `(51, 53)`, Lounge 8 `(68, 52)` e Scott's House `(43, 7)`, validar sombras, proporção, ausência de sprite duplicado no chão e balanço suave das folhas.
 
 ---
