@@ -167,6 +167,27 @@ function main() {
     outMapDir,
   )
 
+  // Spawn just north of the Reception Gate exit (main Battle Frontier entrance plaza)
+  const receptionNorthWarp = stitched.warps.find(
+    (w) => w.destMap === 'MAP_BATTLE_FRONTIER_RECEPTION_GATE' && w.destWarpId === 1,
+  )
+  let spawn = receptionNorthWarp
+    ? { x: receptionNorthWarp.x, y: receptionNorthWarp.y - 1 }
+    : { x: 26, y: 60 }
+
+  // Ensure spawn tile is walkable
+  if (stitched.cells[spawn.y * stitched.width + spawn.x]?.collision !== 0) {
+    for (let dy = -2; dy <= 2; dy++) {
+      const cy = spawn.y + dy
+      if (stitched.cells[cy * stitched.width + spawn.x]?.collision === 0) {
+        spawn = { x: spawn.x, y: cy }
+        break
+      }
+    }
+  }
+  const spawnCell = stitched.cells[spawn.y * stitched.width + spawn.x]
+  const spawnElevation = spawnCell?.elevation || 3
+
   // Classify each cell's semantic terrain kind & compute 3D terrain heights
   const groundAtlasPng = decode(readFileSync(atlas.groundAtlasPath))
   const stride = atlas.tilePx + atlas.paddingPx * 2
@@ -189,14 +210,23 @@ function main() {
       statsBySlot.set(slot, stats)
     }
     const cell = stitched.cells[i]
-    const kind = classifyTerrainTile(stats, cell.collision !== 0, atlas.behaviors[i], cell.elevation)
+    const kind = classifyTerrainTile(
+      stats,
+      cell.collision !== 0,
+      atlas.behaviors[i],
+      cell.elevation,
+      cell.metatileId,
+    )
     terrainKinds[i] = TERRAIN_KIND_ID[kind]
   }
+  const blockedFlags = stitched.cells.map((c) => c.collision !== 0)
   const terrainHeights = computeTerrainHeights(
     terrainKinds,
     atlas.behaviors,
     stitched.width,
     stitched.height,
+    spawn,
+    blockedFlags,
   )
 
   const spriteMetas = extractFrontierSprites(
@@ -221,27 +251,6 @@ function main() {
       }
     })
     .filter((n): n is NonNullable<typeof n> => n !== null)
-
-  // Spawn just north of the Reception Gate exit (main Battle Frontier entrance plaza)
-  const receptionNorthWarp = stitched.warps.find(
-    (w) => w.destMap === 'MAP_BATTLE_FRONTIER_RECEPTION_GATE' && w.destWarpId === 1,
-  )
-  let spawn = receptionNorthWarp
-    ? { x: receptionNorthWarp.x, y: receptionNorthWarp.y - 1 }
-    : { x: 26, y: 60 }
-
-  // Ensure spawn tile is walkable
-  if (stitched.cells[spawn.y * stitched.width + spawn.x]?.collision !== 0) {
-    for (let dy = -2; dy <= 2; dy++) {
-      const cy = spawn.y + dy
-      if (stitched.cells[cy * stitched.width + spawn.x]?.collision === 0) {
-        spawn = { x: spawn.x, y: cy }
-        break
-      }
-    }
-  }
-  const spawnCell = stitched.cells[spawn.y * stitched.width + spawn.x]
-  const spawnElevation = spawnCell?.elevation || 3
 
   const frontierJson = {
     version: 2,

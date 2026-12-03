@@ -145,39 +145,38 @@ export function drawRecreatedTopTile(
   }
 
   if (kind === 'cliff') {
-    // Hoenn stratified warm brown-mauve cliff rock top
-    ctx.fillStyle = '#92676b'
+    // Hoenn descending barranco / cliff face (horizontal stratified rock ledges going downward)
+    ctx.fillStyle = '#8b6166'
     ctx.fillRect(ox, oy, 16, 16)
 
-    // Chiseled rock facets
-    const facets: [number, number, number, number, string][] = [
-      [0, 0, 8, 7, '#a67a7c'],
-      [8, 0, 8, 8, '#875e63'],
-      [0, 7, 9, 9, '#7c555a'],
-      [9, 8, 7, 8, '#9b7073'],
+    // 3 descending horizontal rock strata bands (lighter at upper crest, deeper shadow toward base)
+    const strata: [number, number, string, string, string][] = [
+      [0, 5, '#b68c8a', '#996e72', '#6c484e'],
+      [5, 6, '#9c7174', '#845b60', '#5b3c42'],
+      [11, 5, '#825a5f', '#6d484e', '#492f35'],
     ]
-    for (const [fx, fy, fw, fh, col] of facets) {
-      ctx.fillStyle = col
-      ctx.fillRect(ox + fx, oy + fy, fw, fh)
+    for (const [sy, sh, hi, mid, lo] of strata) {
+      ctx.fillStyle = hi
+      ctx.fillRect(ox, oy + sy, 16, 1)
+      ctx.fillStyle = mid
+      ctx.fillRect(ox, oy + sy + 1, 16, Math.max(1, sh - 2))
+      ctx.fillStyle = lo
+      ctx.fillRect(ox, oy + sy + sh - 1, 16, 1)
     }
 
-    // Highlights on upper rock edges + dark crevices between boulders
-    ctx.fillStyle = '#bf9694'
-    ctx.fillRect(ox + 1, oy + 1, 6, 1)
-    ctx.fillRect(ox + 10, oy + 9, 5, 1)
-    ctx.fillRect(ox + 1, oy + 8, 7, 1)
-
-    ctx.fillStyle = '#56393f'
-    ctx.fillRect(ox + 7, oy, 1, 8)
-    ctx.fillRect(ox, oy + 7, 16, 1)
-    ctx.fillRect(ox + 9, oy + 7, 1, 9)
-    ctx.fillRect(ox, oy + 15, 16, 1)
+    // Vertical chiseled rock fissures staggered across strata
+    ctx.fillStyle = '#4e3339'
+    ctx.fillRect(ox + 4, oy, 1, 5)
+    ctx.fillRect(ox + 12, oy, 1, 5)
+    ctx.fillRect(ox + 8, oy + 5, 1, 6)
+    ctx.fillRect(ox + 2, oy + 11, 1, 5)
+    ctx.fillRect(ox + 11, oy + 11, 1, 5)
 
     for (let y = 0; y < 16; y++) {
       for (let x = 0; x < 16; x++) {
         const h = hash2d(x, y, 53 + variantSeed)
-        if (h > 0.9) setPx(ctx, ox, oy, x, y, '#c9a19d')
-        else if (h < 0.08) setPx(ctx, ox, oy, x, y, '#4e3339')
+        if (h > 0.9) setPx(ctx, ox, oy, x, y, '#c49b98')
+        else if (h < 0.08) setPx(ctx, ox, oy, x, y, '#4a3036')
       }
     }
     return

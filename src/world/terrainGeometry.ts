@@ -3,6 +3,7 @@ import {
   getEffectiveTileHeight,
   TERRAIN_ID_TO_KIND,
   TERRAIN_KIND_ID,
+  WATER_LEVEL,
 } from '../logic/terrainRelief'
 import type { MapAtlasInfo } from '../logic/types'
 import { SIDE_WALL_SLOT_COUNT, SIDE_WALL_SLOTS } from './terrainTextures'
@@ -16,6 +17,24 @@ type MeshBuilder = {
 
 function createBuilder(): MeshBuilder {
   return { positions: [], normals: [], uvs: [], indices: [] }
+}
+
+function computeQuadNormal(
+  p0: [number, number, number],
+  p1: [number, number, number],
+  p2: [number, number, number],
+): [number, number, number] {
+  const ax = p1[0] - p0[0]
+  const ay = p1[1] - p0[1]
+  const az = p1[2] - p0[2]
+  const bx = p2[0] - p0[0]
+  const by = p2[1] - p0[1]
+  const bz = p2[2] - p0[2]
+  const nx = ay * bz - az * by
+  const ny = az * bx - ax * bz
+  const nz = ax * by - ay * bx
+  const len = Math.hypot(nx, ny, nz) || 1
+  return [nx / len, ny / len, nz / len]
 }
 
 function pushQuad(
@@ -61,7 +80,7 @@ export function buildTerrainReliefGeometries(
   terrainKinds: number[],
   terrainHeights: number[],
   terrainRelief = 1.0,
-  buildingRelief = 0.35,
+  buildingRelief = 0.0,
 ): TerrainReliefMeshes {
   const land = createBuilder()
   const water = createBuilder()
@@ -70,7 +89,12 @@ export function buildTerrainReliefGeometries(
   const stride = atlas.tilePx + atlas.paddingPx * 2
   const atlasW = atlas.cols * stride
   const atlasH = atlas.rows * stride
-  const waterFloor = -0.55 * terrainRelief
+  const waterFloor = WATER_LEVEL * terrainRelief
+
+  const kindAt = (tx: number, ty: number): number => {
+    if (tx < 0 || tx >= width || ty < 0 || ty >= height) return TERRAIN_KIND_ID.water
+    return terrainKinds[ty * width + tx] ?? TERRAIN_KIND_ID.grass
+  }
 
   const hAt = (tx: number, ty: number): number => {
     if (tx < 0 || tx >= width || ty < 0 || ty >= height) {
@@ -85,6 +109,47 @@ export function buildTerrainReliefGeometries(
       terrainRelief,
       buildingRelief,
     )
+  }
+
+  const isPlateauKind = (k: number) =>
+    k === TERRAIN_KIND_ID.grass ||
+    k === TERRAIN_KIND_ID.soil ||
+    k === TERRAIN_KIND_ID.plaza ||
+    k === TERRAIN_KIND_ID.building
+
+  /**
+   * Computes a smooth shared corner height at grid vertex (vx, vz) for sloped cliff (barranco) quads:
+   * - If the corner touches a flat plateau tile, snaps cleanly to that plateau height (zero seam/lip!)
+   * - Else if it touches water, snaps cleanly to WATER_LEVEL (plunges straight into the ocean!)
+   * - Otherwise averages incident cliff/stair tile heights for a continuous descending slope.
+   */
+  const cliffCornerY = (vx: number, vz: number): number => {
+    let plateauSum = 0
+    let plateauCnt = 0
+    let touchesWater = false
+    let allSum = 0
+    let allCnt = 0
+
+    for (let dy = -1; dy <= 0; dy++) {
+      for (let dx = -1; dx <= 0; dx++) {
+        const tx = vx + dx
+        const ty = vz + dy
+        const k = kindAt(tx, ty)
+        const h = hAt(tx, ty)
+        if (isPlateauKind(k)) {
+          plateauSum += h
+          plateauCnt++
+        } else if (k === TERRAIN_KIND_ID.water) {
+          touchesWater = true
+        }
+        allSum += h
+        allCnt++
+      }
+    }
+
+    if (plateauCnt > 0) return plateauSum / plateauCnt
+    if (touchesWater) return waterFloor
+    return allCnt > 0 ? allSum / allCnt : waterFloor
   }
 
   const slotUv = (slot: number) => {
@@ -116,7 +181,6 @@ export function buildTerrainReliefGeometries(
   ) => {
     const { u0, u1, vTop, vBot } = wallUv(wallSlot, yHigh - yLow)
     if (dir === 'south') {
-      // Faces +Z at z + 1
       pushQuad(
         walls,
         [x, yHigh, z + 1],
@@ -130,7 +194,6 @@ export function buildTerrainReliefGeometries(
         [u1, vTop],
       )
     } else if (dir === 'north') {
-      // Faces -Z at z
       pushQuad(
         walls,
         [x + 1, yHigh, z],
@@ -144,7 +207,6 @@ export function buildTerrainReliefGeometries(
         [u1, vTop],
       )
     } else if (dir === 'east') {
-      // Faces +X at x + 1
       pushQuad(
         walls,
         [x + 1, yHigh, z + 1],
@@ -158,7 +220,6 @@ export function buildTerrainReliefGeometries(
         [u1, vTop],
       )
     } else {
-      // Faces -X at x
       pushQuad(
         walls,
         [x, yHigh, z],
@@ -201,20 +262,54 @@ export function buildTerrainReliefGeometries(
         continue
       }
 
+      if (kind === 'cliff') {
+        // Render barranco as a continuous 3D descending slope connecting upper plateau -> ocean/lower plateau!
+        const yNW = cliffCornerY(x, y)
+        const ySW = cliffCornerY(x, y + 1)
+        const ySE = cliffCornerY(x + 1, y + 1)
+        const yNE = cliffCornerY(x + 1, y)
+
+        const p0: [number, number, number] = [x, yNW, y]
+        const p1: [number, number, number] = [x, ySW, y + 1]
+        const p2: [number, number, number] = [x + 1, ySE, y + 1]
+        const p3: [number, number, number] = [x + 1, yNE, y]
+        const n = computeQuadNormal(p0, p1, p2)
+
+        pushQuad(
+          land,
+          p0,
+          p1,
+          p2,
+          p3,
+          n,
+          [uv.u0, uv.vTop],
+          [uv.u0, uv.vBot],
+          [uv.u1, uv.vBot],
+          [uv.u1, uv.vTop],
+        )
+        continue
+      }
+
       if (kind === 'stairs' && terrainRelief > 0.05) {
-        // Build 4 individual 3D stone steps across the tile
+        // Compute exact top (north) and bottom (south) edge heights so multi-tile staircases align seamlessly
+        const kNorth = kindAt(x, y - 1)
+        const kSouth = kindAt(x, y + 1)
+        const hNorth = hAt(x, y - 1)
+        const hSouth = hAt(x, y + 1)
+        const northEdgeY = isPlateauKind(kNorth) ? hNorth : (yH + hNorth) * 0.5
+        const southEdgeY = isPlateauKind(kSouth) ? hSouth : (yH + hSouth) * 0.5
+
         const steps = 4
         const stepDepth = 1 / steps
-        const stepRise = 0.045 * terrainRelief
-        const baseStepY = yH - stepRise * 1.5
         const riserSlot = SIDE_WALL_SLOTS.stairs
 
         for (let s = 0; s < steps; s++) {
-          // Steps ascend toward -Z (north, classic front-facing RPG stairs)
           const z0 = y + s * stepDepth
           const z1 = z0 + stepDepth
-          const treadY = baseStepY + (steps - 1 - s) * stepRise
-          const prevY = s === steps - 1 ? Math.min(treadY - stepRise, hAt(x, y + 1)) : treadY - stepRise
+          const tTop = 1 - s / steps
+          const tBot = 1 - (s + 1) / steps
+          const treadY = southEdgeY + (northEdgeY - southEdgeY) * tTop
+          const nextY = southEdgeY + (northEdgeY - southEdgeY) * tBot
 
           const v0 = uv.vTop + (uv.vBot - uv.vTop) * (s / steps)
           const v1 = uv.vTop + (uv.vBot - uv.vTop) * ((s + 1) / steps)
@@ -232,13 +327,13 @@ export function buildTerrainReliefGeometries(
             [uv.u1, v0],
           )
 
-          if (treadY - prevY > 0.002) {
-            const ruv = wallUv(riserSlot, treadY - prevY)
+          if (treadY - nextY > 0.002) {
+            const ruv = wallUv(riserSlot, treadY - nextY)
             pushQuad(
               walls,
               [x, treadY, z1],
-              [x, prevY, z1],
-              [x + 1, prevY, z1],
+              [x, nextY, z1],
+              [x + 1, nextY, z1],
               [x + 1, treadY, z1],
               [0, 0, 1],
               [ruv.u0, ruv.vTop],
@@ -248,33 +343,38 @@ export function buildTerrainReliefGeometries(
             )
           }
         }
-      } else {
-        // Regular elevated top face
-        pushQuad(
-          land,
-          [x, yH, y],
-          [x, yH, y + 1],
-          [x + 1, yH, y + 1],
-          [x + 1, yH, y],
-          [0, 1, 0],
-          [uv.u0, uv.vTop],
-          [uv.u0, uv.vBot],
-          [uv.u1, uv.vBot],
-          [uv.u1, uv.vTop],
-        )
+        continue
       }
 
-      // Generate vertical 3D side skirts wherever a cardinal neighbor is lower
-      const wallSlot = SIDE_WALL_SLOTS[kind]
-      const nNorth = hAt(x, y - 1)
-      const nSouth = hAt(x, y + 1)
-      const nWest = hAt(x - 1, y)
-      const nEast = hAt(x + 1, y)
+      // Flat plateau tile (grass, soil, plaza, building)
+      pushQuad(
+        land,
+        [x, yH, y],
+        [x, yH, y + 1],
+        [x + 1, yH, y + 1],
+        [x + 1, yH, y],
+        [0, 1, 0],
+        [uv.u0, uv.vTop],
+        [uv.u0, uv.vBot],
+        [uv.u1, uv.vBot],
+        [uv.u1, uv.vTop],
+      )
 
-      if (yH - nSouth > 0.005) pushSideWall('south', x, y, nSouth, yH, wallSlot)
-      if (yH - nNorth > 0.005) pushSideWall('north', x, y, nNorth, yH, wallSlot)
-      if (yH - nWest > 0.005) pushSideWall('west', x, y, nWest, yH, wallSlot)
-      if (yH - nEast > 0.005) pushSideWall('east', x, y, nEast, yH, wallSlot)
+      // Only emit vertical skirts against LOWER non-cliff neighbors (cliffs already connect cleanly via shared corners!)
+      const wallSlot = SIDE_WALL_SLOTS[kind]
+      const checkWall = (dir: 'north' | 'south' | 'west' | 'east', nx: number, ny: number) => {
+        const nk = kindAt(nx, ny)
+        if (nk === TERRAIN_KIND_ID.cliff) return
+        const nh = hAt(nx, ny)
+        if (yH - nh > 0.005) {
+          pushSideWall(dir, x, y, nh, yH, wallSlot)
+        }
+      }
+
+      checkWall('south', x, y + 1)
+      checkWall('north', x, y - 1)
+      checkWall('west', x - 1, y)
+      checkWall('east', x + 1, y)
     }
   }
 

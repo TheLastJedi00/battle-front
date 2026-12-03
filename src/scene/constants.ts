@@ -28,7 +28,7 @@ export const DUST_DEFAULTS = {
 
 export const RELIEF_DEFAULTS = {
   terrainRelief: 1.0,
-  buildingRelief: 0.35,
+  buildingRelief: 0.0,
   normalStrength: 1.4,
   textureMode: 'blended' as 'blended' | 'recreated' | 'original',
   grassTufts: true,
