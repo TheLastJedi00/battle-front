@@ -38,6 +38,7 @@ import {
   extractAllBattleTowerInteriors,
   extractAllExchangeCornerInteriors,
   extractAllPokemonCenterInteriors,
+  extractAllPokeMartInteriors,
   extractAllRankingHallInteriors,
   extractAllReceptionGateInteriors,
   extractAllScottsHouseInteriors,
@@ -481,6 +482,11 @@ function main() {
     resolve('public/maps/interiors'),
     outSpritesDir,
   )
+  const martInteriors = extractAllPokeMartInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
   const totalInteriors =
     towerInteriors.length +
     domeInteriors.length +
@@ -494,7 +500,8 @@ function main() {
     rankingInteriors.length +
     scottInteriors.length +
     caveInteriors.length +
-    pokeCenterInteriors.length
+    pokeCenterInteriors.length +
+    martInteriors.length
 
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1
