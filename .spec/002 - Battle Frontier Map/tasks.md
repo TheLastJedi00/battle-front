@@ -251,7 +251,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 6 — Etapa 2: Elevação 2.5D de prédios e árvores + bloom nas janelas (`feat/frontier-25d`)
 
-- [ ] **6.1 Manifesto e extrator de fachadas 2.5D e janelas emissivas**
+- [x] **6.1 Manifesto e extrator de fachadas 2.5D e janelas emissivas**
   - **Criar** `scripts/pokeemerald/elevatedObjects.ts`:
     - definir o manifesto declarativo das construções principais da Battle Frontier (Battle Tower, Battle Dome, Battle Palace, Battle Arena, Battle Factory, Battle Pike, Battle Pyramid, Pokémon Center, Poké Mart, Battle Lounge / Exchange Service) e dos clusters/modelos de árvores (palmeiras/pinheiros/árvores da ilha) com suas regiões de metatiles e janelas emissivas;
     - implementar `extractElevatedObjects(stitchedMap, tilesets, outSpritesDir)`:
@@ -261,17 +261,17 @@ Spec: [context.md](./context.md)
       - retorna `ElevatedObject[]` com `{ id, spriteUrl, x, y, w, h, heightTiles, windows }`.
   - **Criar** `scripts/pokeemerald/elevatedObjects.test.ts`: teste unitário (com mini-grid sintético) garantindo que o extrator gera dimensões corretas, limpa a camada `overhead` na pegada e retorna coordenadas válidas.
 
-- [ ] **6.2 Integrar extração 2.5D no importador e regenerar a Battle Frontier**
+- [x] **6.2 Integrar extração 2.5D no importador e regenerar a Battle Frontier**
   - **Alterar** `scripts/import-battle-frontier.ts`: chamar `extractElevatedObjects` antes de gravar `frontier.json` e incluir o array `elevatedObjects` no JSON final.
   - **Executar** `npm run map:import` e validar que `frontierIntegrity.test.ts` continua passando.
 
-- [ ] **6.3 Renderizar `elevatedObjects` em `WorldObjects.tsx` com sombras recortadas e bloom**
+- [x] **6.3 Renderizar `elevatedObjects` em `WorldObjects.tsx` com sombras recortadas e bloom**
   - **Alterar** `src/world/WorldObjects.tsx`:
     - renderizar `map.elevatedObjects` (quando presentes) como `<SpriteObject>` usando `loadExternalSpriteTexture(obj.spriteUrl)` posicionado em `footprintAnchor({ ...obj, id: 0, kind: 'building', variant: obj.id })`, com sombra projetada e recortada via `customDepthMaterial`;
     - para cada janela definida em `obj.windows`, renderizar o plano filho emissivo (`z = 0.01`, `meshBasicMaterial` com `toneMapped={false}` e cor `[2.5, 2.0, 1.2]`) para acionar o `Bloom`;
     - manter a renderização legada de `map.objects` para compatibilidade com `hub.json`.
 
-- [ ] **6.4 Calibrar iluminação, névoa, bloom e câmera para a Battle Frontier**
+- [x] **6.4 Calibrar iluminação, névoa, bloom e câmera para a Battle Frontier**
   - **Alterar** `src/scene/constants.ts`: ajustar `CAMERA_OFFSET`, `FOG_COLOR`, `FOG_DENSITY`, `BLOOM_DEFAULTS` e `DOF_DEFAULTS` para harmonizar com a paleta tropical/noturna da Battle Frontier e escala 16×16 px.
   - **Como verificar:** no Chrome (`http://localhost:4200/`), prédios e árvores projetam sombra recortada, janelas brilham com bloom, névoa e DoF mantêm nitidez no jogador e `r3f-perf` fica em ~60 fps.
 
