@@ -318,7 +318,7 @@ Spec: [context.md](./context.md)
     - registrar `'battle-dome': BattleDome3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **6.2 Verificar visualmente o Battle Dome no Chrome**
+- [x] **6.2 Verificar visualmente o Battle Dome no Chrome**
   - Teleportar via `window.__game.teleport(19, 20)` e `(19, 18)`, validar assentamento no terraço `+0.85`, nervuras da cúpula, bloom da claraboia/marquise e alinhamento da porta `(19, 17)`.
 
 ---
