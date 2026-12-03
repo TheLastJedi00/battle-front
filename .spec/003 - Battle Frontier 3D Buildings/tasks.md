@@ -630,7 +630,7 @@ Spec: [context.md](./context.md)
 > - **Artisan Cave East 1F:** `id: 'artisan-cave-east'`, porta `(84, 7)`, footprint `x=83, y=6, w=3, h=2`, `baseY ≈ 0.00` (embutida no paredão rochoso norte — **`clearGround: false`**).
 > - **Silhueta 3D:** arco rochoso low-poly facetado (`w=2.8, d=1.4, h=2.1`) em `'rock-cliff'` com abertura escura profunda no centro (`z = +0.55`) alinhada ao `warp` e pedregulhos laterais integrando o pórtico ao solo do barranco.
 
-- [ ] **13.1 Implementar `LoungesAndCottages3D.tsx` (`ScottsHouse3D`, `LoungeCottage3D` e `ArtisanCaveEntrance3D`)**
+- [x] **13.1 Implementar `LoungesAndCottages3D.tsx` (`ScottsHouse3D`, `LoungeCottage3D` e `ArtisanCaveEntrance3D`)**
   - **Criar** `src/world/buildings/LoungesAndCottages3D.tsx`:
     - exportar `ScottsHouse3D` (chalé com telhado duas águas, chaminé, janelas quentes e porta original em `(44, 5)`);
     - exportar `LoungeCottage3D` adaptando dinamicamente largura `w`, profundidade `h`, posição relativa da porta `doorX`, variações de telhado/chaminé/mansarda e a paleta individual extraída de cada um dos 9 Lounges;
@@ -639,7 +639,7 @@ Spec: [context.md](./context.md)
     - registrar `'scotts-house': ScottsHouse3D`, `'lounge': LoungeCottage3D` e `'artisan-cave': ArtisanCaveEntrance3D` (zero prédios restantes no fallback!).
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **13.2 Verificar visualmente Scott's House, Lounges (1–9) e Artisan Cave no Chrome**
+- [x] **13.2 Verificar visualmente Scott's House, Lounges (1–9) e Artisan Cave no Chrome**
   - Teleportar via `window.__game.teleport` para:
     - Scott's House `(44, 7)` (terraço `+0.85`);
     - Lounge 6 `(61, 10)` (terraço `+0.89`) e avenida dos Lounges `(53, 46)`, `(77, 47)`, `(78, 53)`, `(121, 33)`, `(5, 22)`;
