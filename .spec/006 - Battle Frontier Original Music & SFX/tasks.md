@@ -55,7 +55,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Extrator de Áudio no `map:import` & `.gitignore` (`feat/audio-extractor`)
 
-- [ ] **2.1 Testes unitários TDD do extrator de áudio (`scripts/pokeemerald/extractAudio.test.ts`, falhando)**
+- [x] **2.1 Testes unitários TDD do extrator de áudio (`scripts/pokeemerald/extractAudio.test.ts`, falhando)**
   - **Criar** `scripts/pokeemerald/extractAudio.test.ts`. Testar que:
     - `FRONTIER_MUSIC_TRACKS` lista exatamente as **8 faixas** (`mus_b_frontier` + as 7 instalações) e `FRONTIER_SFX_ENTRIES` lista os **7 SFX** (`se_select`, `se_click`, `se_failure`, `se_wall_hit`, `se_ledge`, `se_sudowoodo_shake`, `se_m_waterfall`) + os **2 cries** (`zigzagoon`, `sudowoodo`);
     - `extractBattleFrontierAudio(repoDir, outDir, publicBaseUrl)` (executado em diretório temporário quando `vendor/pokeemerald-expansion` estiver presente):
@@ -63,7 +63,7 @@ Spec: [context.md](./context.md)
       - resolve 100% dos voicegroups (incluindo `keysplits/*` e `drumsets/*`) e copia apenas os `.wav` referenciados para `outDir/samples/` e os 2 cries para `outDir/cries/`;
       - garante que `mus_b_frontier` possui eventos MIDI (> 500 eventos) e `loopEndSec > loopStartSec`.
 
-- [ ] **2.2 Implementar `scripts/pokeemerald/extractAudio.ts`, integrar no `import-battle-frontier.ts` e atualizar `.gitignore`**
+- [x] **2.2 Implementar `scripts/pokeemerald/extractAudio.ts`, integrar no `import-battle-frontier.ts` e atualizar `.gitignore`**
   - **Criar** `scripts/pokeemerald/extractAudio.ts`:
     - exportar `FRONTIER_MUSIC_TRACKS`, `FRONTIER_SFX_ENTRIES`, `FRONTIER_CRY_ENTRIES` e `extractBattleFrontierAudio(repoDir, outAudioDir, publicBaseUrl)`;
     - carregar todos os voicegroups necessários (recursivamente resolvendo sub-voicegroups referenciados por `voice_keysplit` e `voice_keysplit_all` em `sound/voicegroups/`, `keysplits/` e `drumsets/`);
