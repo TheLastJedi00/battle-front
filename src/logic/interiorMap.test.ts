@@ -143,4 +143,71 @@ describe('interiorMap', () => {
     })
     expect(explicit).toEqual({ pos: { x: 1, y: 2 }, facing: 'right', elevation: 3 })
   })
+
+  it('resolveWarpSpawn conecta Artisan Cave West(39,55) ↔ B1F(8,48) ↔ 1F(6,5) ↔ East(84,7)', () => {
+    const outside: MapData = {
+      id: OUTSIDE_MAP_ID,
+      kind: 'exterior',
+      width: 128,
+      height: 72,
+      ground: Array(128 * 72).fill(1),
+      blocked: Array(128 * 72).fill(false),
+      elevation: Array(128 * 72).fill(3),
+      objects: [],
+      warps: [
+        { x: 39, y: 55, destMap: 'MAP_ARTISAN_CAVE_B1F', destWarpId: 0 },
+        { x: 84, y: 7, destMap: 'MAP_ARTISAN_CAVE_1F', destWarpId: 0 },
+      ],
+      spawn: { x: 26, y: 60 },
+    }
+    const cave1F: MapData = {
+      id: 'MAP_ARTISAN_CAVE_1F',
+      kind: 'interior',
+      width: 21,
+      height: 22,
+      ground: Array(21 * 22).fill(1),
+      blocked: Array(21 * 22).fill(false),
+      elevation: Array(21 * 22).fill(3),
+      objects: [],
+      warps: [
+        { x: 10, y: 17, destMap: 'MAP_BATTLE_FRONTIER_OUTSIDE_EAST', destWarpId: 13 },
+        { x: 6, y: 5, destMap: 'MAP_ARTISAN_CAVE_B1F', destWarpId: 1 },
+      ],
+      spawn: { x: 10, y: 17 },
+    }
+    const caveB1F: MapData = {
+      id: 'MAP_ARTISAN_CAVE_B1F',
+      kind: 'interior',
+      width: 46,
+      height: 54,
+      ground: Array(46 * 54).fill(1),
+      blocked: Array(46 * 54).fill(false),
+      elevation: Array(46 * 54).fill(3),
+      objects: [],
+      warps: [
+        { x: 8, y: 48, destMap: 'MAP_BATTLE_FRONTIER_OUTSIDE_WEST', destWarpId: 10 },
+        { x: 38, y: 5, destMap: 'MAP_ARTISAN_CAVE_1F', destWarpId: 1 },
+      ],
+      spawn: { x: 8, y: 48 },
+    }
+
+    expect(resolveWarpSpawn('MAP_ARTISAN_CAVE_B1F', caveB1F, 0, OUTSIDE_MAP_ID).pos).toEqual({
+      x: 8,
+      y: 48,
+    })
+    expect(resolveWarpSpawn('MAP_ARTISAN_CAVE_1F', cave1F, 1, 'MAP_ARTISAN_CAVE_B1F').pos).toEqual({
+      x: 6,
+      y: 5,
+    })
+    expect(resolveWarpSpawn('MAP_ARTISAN_CAVE_B1F', caveB1F, 1, 'MAP_ARTISAN_CAVE_1F').pos).toEqual({
+      x: 38,
+      y: 5,
+    })
+    expect(
+      resolveWarpSpawn('MAP_BATTLE_FRONTIER_OUTSIDE_EAST', outside, 13, 'MAP_ARTISAN_CAVE_1F'),
+    ).toEqual({ pos: { x: 84, y: 8 }, facing: 'down', elevation: 3 })
+    expect(
+      resolveWarpSpawn('MAP_BATTLE_FRONTIER_OUTSIDE_WEST', outside, 10, 'MAP_ARTISAN_CAVE_B1F'),
+    ).toEqual({ pos: { x: 39, y: 56 }, facing: 'down', elevation: 3 })
+  })
 })

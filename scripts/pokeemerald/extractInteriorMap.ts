@@ -261,6 +261,8 @@ type RawInteriorMapJson = {
     y: number
     elevation?: number
     script?: string
+    item?: string
+    flag?: string
   }[]
   coord_events?: {
     type?: string
@@ -449,12 +451,12 @@ export function extractInteriors(
           .filter((n): n is NpcPlacement => n !== null)
 
     const signs: SignPlacement[] = (raw.bg_events ?? [])
-      .filter((b) => Boolean(b.script))
+      .filter((b) => Boolean(b.script) || (b.type === 'hidden_item' && Boolean(b.item)))
       .map((b, idx) => ({
         id: `${spec.slug}-sign-${idx}`,
         x: b.x,
         y: b.y,
-        scriptId: b.script!,
+        scriptId: b.script ?? `Common_EventScript_HiddenItem_${b.item!}`,
       }))
 
     const coordEvents: CoordEvent[] = (raw.coord_events ?? [])
@@ -967,6 +969,38 @@ export function extractAllScottsHouseInteriors(
   return extractInteriors(
     repoDir,
     SCOTTS_HOUSE_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export const ARTISAN_CAVE_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_ARTISAN_CAVE_1F',
+    mapFolder: 'ArtisanCave_1F',
+    slug: 'artisan-cave-1f',
+    defaultSpawn: { x: 10, y: 17 },
+    musicTrack: 'mus_petalburg_woods',
+  },
+  {
+    mapId: 'MAP_ARTISAN_CAVE_B1F',
+    mapFolder: 'ArtisanCave_B1F',
+    slug: 'artisan-cave-b1f',
+    defaultSpawn: { x: 8, y: 48 },
+    musicTrack: 'mus_petalburg_woods',
+  },
+]
+
+export function extractAllArtisanCaveInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    ARTISAN_CAVE_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,
