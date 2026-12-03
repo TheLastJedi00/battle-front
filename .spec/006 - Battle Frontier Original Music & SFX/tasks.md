@@ -79,14 +79,14 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Sintetizador M4A, Sequenciador Lookahead & Motor de Áudio (`feat/audio-m4a-engine`)
 
-- [ ] **3.1 Testes unitários TDD do sequenciador e utilitários M4A (`src/audio/m4aSequencer.test.ts`, falhando)**
+- [x] **3.1 Testes unitários TDD do sequenciador e utilitários M4A (`src/audio/m4aSequencer.test.ts`, falhando)**
   - **Criar** `src/audio/m4aSequencer.test.ts`. Testar que:
     - `midiNoteToFreq(69)` retorna `440` e `computePlaybackRate(note, baseKey, bendSemitones, sampleRate, nativeSampleRate)` calcula corretamente razão de pitch para DirectSound;
     - `gbaEnvelopeToSeconds(attack, decay, sustain, release)` converte parâmetros `0..255` do GBA M4A para tempos seguros de envelope Web Audio (sem zeros negativos ou divisão por zero);
     - `resolveVoiceForNote(voicegroups, vgName, program, note)` resolve corretamente `directsound`, `square`, `wave`, `noise`, `keysplit` (escolhendo o sub-voice pela faixa de nota) e `drumset` (`keysplit_all`, usando a nota como índice no drumset);
     - `M4aSequencer` (com relógio e sink mockados) dispara eventos na janela de lookahead, respeita `loop: true` retornando de `loopEndSec` para `loopStartSec` mantendo o `intro` tocado 1 única vez, e para ao final quando `loop: false` (SFX).
 
-- [ ] **3.2 Implementar `src/audio/m4aSynth.ts` e `src/audio/m4aSequencer.ts`**
+- [x] **3.2 Implementar `src/audio/m4aSynth.ts` e `src/audio/m4aSequencer.ts`**
   - **Criar** `src/audio/m4aSynth.ts`:
     - exportar `midiNoteToFreq`, `computePlaybackRate`, `gbaEnvelopeToSeconds`, `resolveVoiceForNote` e classe `M4aSynthVoicePool`;
     - suportar reprodução em Web Audio de:
@@ -99,7 +99,7 @@ Spec: [context.md](./context.md)
     - exportar classe `M4aSequencer` com timer de lookahead (`intervalMs = 35`, `lookaheadSec = 0.14`) agendando eventos exatos no `AudioContext.currentTime`, tratando loop perfeito `intro → [ loopStartSec .. loopEndSec ]` para BGM e término automático (`onEnded`) para SFX one-shot.
   - **Como verificar:** `npx vitest run src/audio/m4aSequencer.test.ts` passa 100%.
 
-- [ ] **3.3 Implementar `src/audio/audioEngine.ts` e `src/state/audioStore.ts`**
+- [x] **3.3 Implementar `src/audio/audioEngine.ts` e `src/state/audioStore.ts`**
   - **Criar** `src/audio/audioEngine.ts`:
     - singleton `audioEngine` gerenciando:
       - carregamento assíncrono e cache de `/audio/pokeemerald/audio-manifest.json` + decodificação lazy/cacheada de `AudioBuffer` dos `.wav` usados por cada música/SFX/cry;
