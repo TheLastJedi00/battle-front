@@ -64,6 +64,7 @@ export function useVisualControls() {
           'Battle Frontier': 'mus_b_frontier' as MusicTrackId,
           'Battle Tower': 'mus_b_tower' as MusicTrackId,
           'Battle Dome': 'mus_b_dome' as MusicTrackId,
+          'Battle Dome Lobby': 'mus_b_dome_lobby' as MusicTrackId,
           'Battle Palace': 'mus_b_palace' as MusicTrackId,
           'Battle Arena': 'mus_b_arena' as MusicTrackId,
           'Battle Factory': 'mus_b_factory' as MusicTrackId,

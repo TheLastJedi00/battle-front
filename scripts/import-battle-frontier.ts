@@ -27,7 +27,10 @@ import {
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
 import { extractBattleFrontierAudio } from './pokeemerald/extractAudio'
 import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
-import { extractAllBattleTowerInteriors } from './pokeemerald/extractInteriorMap'
+import {
+  extractAllBattleDomeInteriors,
+  extractAllBattleTowerInteriors,
+} from './pokeemerald/extractInteriorMap'
 import { extractAllFrontierProps } from './pokeemerald/extractProps'
 import { extractBattleFrontierScripts } from './pokeemerald/extractScripts'
 import {
@@ -407,6 +410,12 @@ function main() {
     resolve('public/maps/interiors'),
     outSpritesDir,
   )
+  const domeInteriors = extractAllBattleDomeInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const totalInteriors = towerInteriors.length + domeInteriors.length
 
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1
@@ -425,7 +434,7 @@ function main() {
       `${Object.keys(dialogues.texts).length} texts / ${Object.keys(dialogues.scripts).length} scripts, ` +
       `${buildings.length} 3D buildings, ${props.length} 3D props (${JSON.stringify(propCounts)}), ` +
       `audio=${audioSummary.trackCount} BGMs/${audioSummary.sfxCount} SFX/${audioSummary.cryCount} cries/${audioSummary.sampleCount} samples, ` +
-      `interiors=${towerInteriors.length} rooms, ` +
+      `interiors=${totalInteriors} rooms, ` +
       `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
 }

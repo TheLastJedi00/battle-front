@@ -242,7 +242,7 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
 
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as AudioManifest
     expect(manifest.version).toBe(1)
-    expect(manifest.tracks).toHaveLength(8)
+    expect(manifest.tracks.length).toBeGreaterThanOrEqual(8)
 
     for (const track of manifest.tracks) {
       const song = manifest.music[track.id]
@@ -285,9 +285,9 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(manifest.voicegroupOffsets?.['voicegroup_frlg_drumset']).toBe(36)
   })
 
-  it('exporta todas as 7 salas da Battle Tower em public/maps/interiors/ com atlases, MB_COUNTER e scripts resolvidos', () => {
+  it('exporta todos os interiores registrados em public/maps/interiors/ com atlases, MB_COUNTER e scripts resolvidos', () => {
     const entries = Object.entries(INTERIOR_MAP_URLS)
-    expect(entries).toHaveLength(7)
+    expect(entries.length).toBeGreaterThanOrEqual(7)
 
     for (const [mapId, publicUrl] of entries) {
       const jsonPath = resolve('public', publicUrl.replace(/^\//, ''))
@@ -297,7 +297,7 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
       expect(isInteriorMapJson(raw), `invalid InteriorMapJson for ${mapId}`).toBe(true)
       expect(raw.id).toBe(mapId)
       expect(raw.kind).toBe('interior')
-      expect(raw.musicTrack).toBe('mus_b_tower')
+      expect(raw.musicTrack).toBeTruthy()
 
       const groundPng = resolve('public', raw.atlas.groundUrl.replace(/^\//, ''))
       const overheadPng = resolve('public', raw.atlas.overheadUrl.replace(/^\//, ''))

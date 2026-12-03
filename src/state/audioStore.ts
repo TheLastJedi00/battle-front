@@ -6,6 +6,7 @@ const DEFAULT_TRACKS: MusicTrackMeta[] = [
   { id: 'mus_b_frontier', title: 'Battle Frontier' },
   { id: 'mus_b_tower', title: 'Battle Tower' },
   { id: 'mus_b_dome', title: 'Battle Dome' },
+  { id: 'mus_b_dome_lobby', title: 'Battle Dome Lobby' },
   { id: 'mus_b_palace', title: 'Battle Palace' },
   { id: 'mus_b_arena', title: 'Battle Arena' },
   { id: 'mus_b_factory', title: 'Battle Factory' },

@@ -19,6 +19,7 @@ export type GbaSfxId =
   | 'sliding-door'
   | 'elevator'
   | 'ding-dong'
+  | 'applause'
 
 export type InteractionTarget =
   | { kind: 'npc'; npc: NpcRuntimeState }

@@ -489,6 +489,41 @@ export function extractInteriors(
   return summaries
 }
 
+export const BATTLE_DOME_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY',
+    mapFolder: 'BattleFrontier_BattleDomeLobby',
+    slug: 'battle-dome-lobby',
+    defaultSpawn: { x: 11, y: 16 },
+    musicTrack: 'mus_b_dome_lobby',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR',
+    mapFolder: 'BattleFrontier_BattleDomeCorridor',
+    slug: 'battle-dome-corridor',
+    defaultSpawn: { x: 23, y: 6 },
+    musicTrack: 'mus_b_dome_lobby',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM',
+    mapFolder: 'BattleFrontier_BattleDomePreBattleRoom',
+    slug: 'battle-dome-pre-battle-room',
+    defaultSpawn: { x: 5, y: 7 },
+    musicTrack: 'mus_b_dome',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM',
+    mapFolder: 'BattleFrontier_BattleDomeBattleRoom',
+    slug: 'battle-dome-battle-room',
+    defaultSpawn: { x: 4, y: 9 },
+    musicTrack: 'mus_b_dome',
+    varGraphicsOverrides: {
+      OBJ_EVENT_GFX_VAR_0: 'OBJ_EVENT_GFX_TUCKER',
+      OBJ_EVENT_GFX_VAR_1: 'OBJ_EVENT_GFX_BRENDAN_NORMAL',
+    },
+  },
+]
+
 export function extractAllBattleTowerInteriors(
   repoDir: string,
   outMapsDir: string,
@@ -498,6 +533,21 @@ export function extractAllBattleTowerInteriors(
   return extractInteriors(
     repoDir,
     BATTLE_TOWER_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
+
+export function extractAllBattleDomeInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    BATTLE_DOME_INTERIOR_SPECS,
     outMapsDir,
     outSpritesDir,
     publicMapsBase,
