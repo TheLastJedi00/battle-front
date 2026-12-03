@@ -21,7 +21,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Scripts TDD, Saldo BP & `ShopCatalogOverlay.tsx` (`feat/exchange-scripts-ui`)
 
-- [ ] **2.1 Testes TDD em `src/logic/exchangeCornerScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/exchangeCornerScripts.test.ts` (falhando)**
   - Testar todos os 4 balcões (`DecorClerk1`, `DecorClerk2`, `VitaminClerk`, `HoldItemClerk`) validando os catálogos exatos de preços em BP, descrições reais extraídas do `scripts.inc`, e resolução dos 5 visitantes (`RichBoy`, `PokefanF`, `Sailor`, `Man`, `Girl`).
 
 - [ ] **2.2 Implementar `exchangeCornerScripts.ts`, `ShopCatalogOverlay.tsx` e `battlePoints` no `worldStore.ts`**
