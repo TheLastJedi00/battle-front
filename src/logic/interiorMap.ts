@@ -46,6 +46,8 @@ export const INTERIOR_MAP_URLS: Record<string, string> = {
   MAP_BATTLE_FRONTIER_SCOTTS_HOUSE: '/maps/interiors/scotts-house.json',
   MAP_ARTISAN_CAVE_1F: '/maps/interiors/artisan-cave-1f.json',
   MAP_ARTISAN_CAVE_B1F: '/maps/interiors/artisan-cave-b1f.json',
+  MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F: '/maps/interiors/pokemon-center-1f.json',
+  MAP_BATTLE_FRONTIER_POKEMON_CENTER_2F: '/maps/interiors/pokemon-center-2f.json',
 }
 
 export function isOutsideMapId(mapId: string): boolean {
@@ -205,6 +207,21 @@ export function resolveWarpSpawn(
       pos: { ...destMap.spawn },
       facing: explicit?.facing ?? 'down',
       elevation: elevAt(destMap.spawn),
+    }
+  }
+
+  // Escalator spawn between Pokémon Center 1F & 2F: step off 1 tile east (2, 6) facing right
+  if (
+    (destMapId === 'MAP_BATTLE_FRONTIER_POKEMON_CENTER_2F' &&
+      fromMapId === 'MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F') ||
+    (destMapId === 'MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F' &&
+      fromMapId === 'MAP_BATTLE_FRONTIER_POKEMON_CENTER_2F')
+  ) {
+    const pos: TilePos = { x: 2, y: 6 }
+    return {
+      pos,
+      facing: explicit?.facing ?? 'right',
+      elevation: elevAt(pos),
     }
   }
 

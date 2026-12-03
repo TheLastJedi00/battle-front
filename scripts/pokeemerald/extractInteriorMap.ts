@@ -1006,3 +1006,35 @@ export function extractAllArtisanCaveInteriors(
     publicMapsBase,
   )
 }
+
+export const POKEMON_CENTER_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F',
+    mapFolder: 'BattleFrontier_PokemonCenter_1F',
+    slug: 'pokemon-center-1f',
+    defaultSpawn: { x: 7, y: 8 },
+    musicTrack: 'mus_poke_center',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_POKEMON_CENTER_2F',
+    mapFolder: 'BattleFrontier_PokemonCenter_2F',
+    slug: 'pokemon-center-2f',
+    defaultSpawn: { x: 2, y: 6 },
+    musicTrack: 'mus_poke_center',
+  },
+]
+
+export function extractAllPokemonCenterInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    POKEMON_CENTER_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}

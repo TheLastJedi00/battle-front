@@ -12,6 +12,7 @@ export type MusicTrackId =
   | 'mus_b_tower_rs'
   | 'mus_lilycove_museum'
   | 'mus_petalburg_woods'
+  | 'mus_poke_center'
 
 export type MusicTrackMeta = {
   id: MusicTrackId

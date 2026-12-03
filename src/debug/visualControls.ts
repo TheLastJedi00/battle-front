@@ -74,6 +74,7 @@ export function useVisualControls() {
           'Battle Frontier Lounge': 'mus_b_tower_rs' as MusicTrackId,
           'Ranking Hall': 'mus_lilycove_museum' as MusicTrackId,
           'Artisan Cave': 'mus_petalburg_woods' as MusicTrackId,
+          'Pokémon Center': 'mus_poke_center' as MusicTrackId,
         },
       },
     }),

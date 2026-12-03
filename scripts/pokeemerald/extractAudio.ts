@@ -35,6 +35,7 @@ export const FRONTIER_MUSIC_TRACKS: MusicTrackMeta[] = [
   { id: 'mus_b_tower_rs', title: 'Battle Frontier Lounge' },
   { id: 'mus_lilycove_museum', title: 'Ranking Hall' },
   { id: 'mus_petalburg_woods', title: 'Artisan Cave' },
+  { id: 'mus_poke_center', title: 'Pokémon Center' },
 ]
 
 export const FRONTIER_SFX_ENTRIES: Record<string, string> = {
@@ -51,11 +52,13 @@ export const FRONTIER_SFX_ENTRIES: Record<string, string> = {
   elevator: 'se_elevator.mid',
   'ding-dong': 'se_ding_dong.mid',
   applause: 'se_applause.mid',
+  heal: 'mus_heal.mid',
 }
 
 export const FRONTIER_CRY_ENTRIES: Record<string, string> = {
   'zigzagoon-cry': 'zigzagoon.wav',
   'sudowoodo-cry': 'sudowoodo.wav',
+  'skitty-cry': 'skitty.wav',
 }
 
 export type AudioExtractionSummary = {
