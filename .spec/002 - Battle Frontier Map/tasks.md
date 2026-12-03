@@ -188,7 +188,7 @@ Spec: [context.md](./context.md)
   - **Criar** `src/world/atlasGeometry.ts` implementando `buildAtlasLayerGeometry`.
   - **Como verificar:** `atlasGeometry.test.ts` passa.
 
-- [ ] **4.2 Evoluir `Ground.tsx` para atlas com animações de tiles do GBA**
+- [x] **4.2 Evoluir `Ground.tsx` para atlas com animações de tiles do GBA**
   - **Alterar** `src/world/Ground.tsx`:
     - manter o comportamento legado (`InstancedMesh`) quando `!map.atlas`;
     - quando `map.atlas` estiver presente:
