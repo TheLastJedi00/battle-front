@@ -606,5 +606,44 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(lounge6.height).toBe(10)
     expect(lounge6.npcs).toHaveLength(1)
     expect(lounge6.musicTrack).toBe('mus_b_tower_rs')
+
+    // Lounges 4, 8 & 9 + 100% coverage of all 25 exterior warps (47 total interior rooms!)
+    expect(Object.keys(INTERIOR_MAP_URLS)).toHaveLength(47)
+    expect(data.warps).toHaveLength(25)
+    for (const warp of data.warps) {
+      const url = INTERIOR_MAP_URLS[warp.destMap]
+      expect(url, `100% coverage: exterior warp (${warp.x},${warp.y}) -> ${warp.destMap} must be registered`).toBeTruthy()
+      const diskJson = resolve('public', url.replace(/^\//, ''))
+      expect(existsSync(diskJson), `missing JSON for exterior warp ${warp.destMap}`).toBe(true)
+    }
+
+    const lounge4 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE4.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    const lounge8 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE8.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    const lounge9 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE9.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(lounge4.npcs).toHaveLength(3)
+    expect(lounge8.npcs).toHaveLength(3)
+    expect(lounge9.npcs).toHaveLength(1)
+    const lounge9Steps = buildInteractionSteps(
+      { kind: 'npc', npc: createNpcRuntimeState(lounge9.npcs[0], () => 0.5) },
+      lounge9.dialogues,
+      {},
+      'BRENDAN',
+    )
+    expect(lounge9Steps.length).toBeGreaterThan(0)
   })
 })

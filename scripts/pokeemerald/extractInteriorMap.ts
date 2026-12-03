@@ -1213,3 +1213,42 @@ export function extractAllLounge6Interiors(
     publicMapsBase,
   )
 }
+
+export const LOUNGES_4_8_9_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_LOUNGE4',
+    mapFolder: 'BattleFrontier_Lounge4',
+    slug: 'lounge-4',
+    defaultSpawn: { x: 4, y: 9 },
+    musicTrack: 'mus_b_tower_rs',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_LOUNGE8',
+    mapFolder: 'BattleFrontier_Lounge8',
+    slug: 'lounge-8',
+    defaultSpawn: { x: 4, y: 9 },
+    musicTrack: 'mus_b_tower_rs',
+  },
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_LOUNGE9',
+    mapFolder: 'BattleFrontier_Lounge9',
+    slug: 'lounge-9',
+    defaultSpawn: { x: 1, y: 9 },
+    musicTrack: 'mus_b_tower_rs',
+  },
+]
+
+export function extractAllLounges489Interiors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    LOUNGES_4_8_9_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
