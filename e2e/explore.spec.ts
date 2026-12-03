@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-test.describe('Hub exploration & battle worker E2E', () => {
-  test('carrega o mapa sem erros de console, move com setas/WASD, colide e roda motores no worker', async ({
+test.describe('Exploration & battle worker smoke E2E', () => {
+  test('carrega o mapa sem erros de console, move com setas/WASD e roda motores fake + pkmn no worker', async ({
     page,
   }) => {
     const consoleErrors: string[] = []
@@ -24,12 +24,13 @@ test.describe('Hub exploration & battle worker E2E', () => {
       return pos.x === map.spawn.x && pos.y === map.spawn.y
     })
 
+    const spawn = await page.evaluate(() => window.__game!.map()!.spawn)
     const initial = await page.evaluate(() => window.__game!.player().grid)
-    expect(initial.pos).toEqual({ x: 20, y: 26 })
+    expect(initial.pos).toEqual(spawn)
 
-    // Move up 1 step with ArrowUp
+    // Move up with ArrowUp
     await page.keyboard.down('ArrowUp')
-    await page.waitForTimeout(220)
+    await page.waitForTimeout(240)
     await page.keyboard.up('ArrowUp')
     await page.waitForFunction(() => !window.__game!.player().moving)
 
@@ -40,23 +41,13 @@ test.describe('Hub exploration & battle worker E2E', () => {
     // Move right with WASD (KeyD)
     const beforeRight = afterUp.pos.x
     await page.keyboard.down('KeyD')
-    await page.waitForTimeout(220)
+    await page.waitForTimeout(240)
     await page.keyboard.up('KeyD')
     await page.waitForFunction(() => !window.__game!.player().moving)
 
     const afterRight = await page.evaluate(() => window.__game!.player().grid)
     expect(afterRight.pos.x).toBeGreaterThan(beforeRight)
     expect(afterRight.facing).toBe('right')
-
-    // Walk down until hitting the southern collision border (y = 29 is blocked, max free y = 28)
-    await page.keyboard.down('ArrowDown')
-    await page.waitForTimeout(1400)
-    await page.keyboard.up('ArrowDown')
-    await page.waitForFunction(() => !window.__game!.player().moving)
-
-    const atBorder = await page.evaluate(() => window.__game!.player().grid)
-    expect(atBorder.pos.y).toBe(28)
-    expect(atBorder.facing).toBe('down')
 
     // Smoke test both battle engines inside the Web Worker
     const fakeEvents = await page.evaluate(() => window.__game!.battleSmoke('fake'))

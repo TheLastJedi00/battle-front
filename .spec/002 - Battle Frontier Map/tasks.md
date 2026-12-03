@@ -279,7 +279,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 7 — Testes E2E e documentação (`feat/frontier-e2e`)
 
-- [ ] **7.1 Testes E2E da Battle Frontier no Chrome**
+- [x] **7.1 Testes E2E da Battle Frontier no Chrome**
   - **Criar** `e2e/battle-frontier.spec.ts`:
     - **Console limpo:** abrir `/` e verificar zero `console.error` e zero `pageerror`;
     - **Carregamento e spawn:** confirmar que `window.__game.map()` carrega a Battle Frontier (`width > 80`, `npcs.length > 0`, `warps.length >= 7`) e o jogador inicia no spawn do cais;
@@ -289,7 +289,7 @@ Spec: [context.md](./context.md)
     - **Regressão do motor de batalha:** `await window.__game.battleSmoke('pkmn')` começa com `'start'` e termina com `'end'`.
   - **Alterar** `e2e/explore.spec.ts` (ou consolidar): garantir que os testes E2E passam integralmente com a Battle Frontier como mapa padrão (`npm run e2e`).
 
-- [ ] **7.2 Atualizar documentação (`CLAUDE.md`, `AGENTS.md`, `.env.example`)**
+- [x] **7.2 Atualizar documentação (`CLAUDE.md`, `AGENTS.md`, `.env.example`)**
   - **Alterar** `.env.example`: adicionar comentários opcionais para `POKEEMERALD_DIR` e `VITE_PLAYER_SPRITE=brendan`.
   - **Alterar** `CLAUDE.md` e `AGENTS.md`: documentar:
     - comando `npm run map:import` (clone raso em `vendor/pokeemerald-expansion/` + geração em `public/maps/battle-frontier/` e `public/sprites/pokeemerald/`);
