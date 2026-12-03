@@ -235,7 +235,7 @@ Spec: [context.md](./context.md)
       - aplicar arco vertical `y = Math.sin(Math.PI * t) * 0.75` na posição do sprite (mantendo `playerVisual.y = 0` para a câmera não chacoalhar verticalmente);
       - exibir uma pequena sombra circular no chão (`y = 0.02`, `circleGeometry`) sob o jogador durante o pulo.
 
-- [ ] **5.3 Renderização de NPCs estáticos (`Npcs.tsx`)**
+- [x] **5.3 Renderização de NPCs estáticos (`Npcs.tsx`)**
   - **Criar** `src/world/Npcs.tsx`:
     - para cada NPC em `map.npcs ?? []`, carregar `/sprites/pokeemerald/${npc.spriteKey}.png` (clonando textura com `repeat = (1/3, 1/4)` e `offset` no frame parado da direção `npc.facing` via `frameFor(npc.facing, false, 0)`);
     - renderizar um `<SpriteObject>` de `1×2` tiles na posição `tileToWorld({ x: npc.x, y: npc.y })` com sombra recortada;

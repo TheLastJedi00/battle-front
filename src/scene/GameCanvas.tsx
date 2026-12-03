@@ -6,6 +6,7 @@ import type { MapData } from '../logic/types'
 import { controlsMap } from '../player/controls'
 import { Player } from '../player/Player'
 import { Ground } from '../world/Ground'
+import { Npcs } from '../world/Npcs'
 import { OverheadLayer } from '../world/OverheadLayer'
 import { WorldObjects } from '../world/WorldObjects'
 import { CameraRig } from './CameraRig'
@@ -38,6 +39,7 @@ export function GameCanvas({ map }: GameCanvasProps) {
         <Ground map={map} />
         <OverheadLayer map={map} />
         <WorldObjects map={map} />
+        <Npcs map={map} />
         <Player map={map} />
         <Dust map={map} />
         <Effects />
