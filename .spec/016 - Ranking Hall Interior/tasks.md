@@ -20,7 +20,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Scripts TDD dos 12 Quadros & 3 NPCs (`feat/ranking-scripts`)
 
-- [ ] **2.1 Testes TDD em `src/logic/rankingHallScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/rankingHallScripts.test.ts` (falhando)**
   - Testar resolução dos 10 quadros de recordes (emitem `showResults` com título/modalidade corretos), das 2 placas direcionais e dos 3 NPCs (`Attendant`, `NinjaBoy`, `Boy`).
 
 - [ ] **2.2 Implementar `src/logic/rankingHallScripts.ts` e conectar em `npcScripts.ts`**
