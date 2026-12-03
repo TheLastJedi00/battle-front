@@ -12,6 +12,7 @@ import { BattleTowerProps3D } from './BattleTowerProps3D'
 import { ExchangeProps3D } from './ExchangeProps3D'
 import { RankingHallProps3D } from './RankingHallProps3D'
 import { ReceptionGateProps3D } from './ReceptionGateProps3D'
+import { ScottsHouseProps3D } from './ScottsHouseProps3D'
 
 const INTERIOR_WALL_PALETTE: BuildingPalette = {
   roof: '#2d4766',
@@ -68,6 +69,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const isExchangeCorner = map.id === 'MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER'
   const isReceptionGate = map.id === 'MAP_BATTLE_FRONTIER_RECEPTION_GATE'
   const isRankingHall = map.id === 'MAP_BATTLE_FRONTIER_RANKING_HALL'
+  const isScottsHouse = map.id === 'MAP_BATTLE_FRONTIER_SCOTTS_HOUSE'
   const isPyramidDarkFloor = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR'
   const isPyramidTop = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP'
 
@@ -169,6 +171,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {isExchangeCorner && <ExchangeProps3D map={map} />}
       {isReceptionGate && <ReceptionGateProps3D map={map} />}
       {isRankingHall && <RankingHallProps3D map={map} />}
+      {isScottsHouse && <ScottsHouseProps3D map={map} />}
     </group>
   )
 }
