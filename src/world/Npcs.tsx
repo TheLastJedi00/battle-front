@@ -1,11 +1,19 @@
 import { useEffect, useMemo } from 'react'
+import { useVisualControls } from '../debug/visualControls'
 import { tileToWorld } from '../logic/coords'
 import { frameFor } from '../logic/spriteFrames'
+import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { MapData, NpcPlacement } from '../logic/types'
 import { createExternalSpriteSheetTexture } from './assets'
 import { SpriteObject } from './SpriteObject'
 
-function StaticNpc({ npc }: { npc: NpcPlacement }) {
+function StaticNpc({
+  npc,
+  yHeight,
+}: {
+  npc: NpcPlacement
+  yHeight: number
+}) {
   const texture = useMemo(() => {
     const tex = createExternalSpriteSheetTexture(
       `/sprites/pokeemerald/${npc.spriteKey}.png`,
@@ -24,7 +32,7 @@ function StaticNpc({ npc }: { npc: NpcPlacement }) {
     }
   }, [texture])
 
-  const position = tileToWorld({ x: npc.x, y: npc.y })
+  const [wx, , wz] = tileToWorld({ x: npc.x, y: npc.y })
   const widthTiles = npc.widthTiles ?? 1
   const heightTiles = npc.heightTiles ?? 2
 
@@ -33,7 +41,7 @@ function StaticNpc({ npc }: { npc: NpcPlacement }) {
       texture={texture}
       widthTiles={widthTiles}
       heightTiles={heightTiles}
-      position={position}
+      position={[wx, yHeight, wz]}
     />
   )
 }
@@ -43,12 +51,23 @@ type NpcsProps = {
 }
 
 export function Npcs({ map }: NpcsProps) {
+  const { terrainRelief, buildingRelief } = useVisualControls()
+
   if (!map.npcs || map.npcs.length === 0) return null
   return (
     <group>
-      {map.npcs.map((npc) => (
-        <StaticNpc key={npc.id} npc={npc} />
-      ))}
+      {map.npcs.map((npc) => {
+        const yHeight = getEffectiveTileHeight(
+          map.terrainHeights,
+          map.terrainKinds,
+          map.width,
+          npc.x,
+          npc.y,
+          terrainRelief,
+          buildingRelief,
+        )
+        return <StaticNpc key={npc.id} npc={npc} yHeight={yHeight} />
+      })}
     </group>
   )
 }

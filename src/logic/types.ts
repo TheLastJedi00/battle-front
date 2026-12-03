@@ -85,6 +85,8 @@ export type MapData = {
   blocked: boolean[]
   elevation?: number[]
   behaviors?: number[]
+  terrainKinds?: number[]
+  terrainHeights?: number[]
   behaviorConstants?: BehaviorConstants
   objects: MapObject[]
   warps?: WarpPoint[]

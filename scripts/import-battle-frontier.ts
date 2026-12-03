@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { decode } from 'fast-png'
 import {
   parseBehaviorsHeader,
   parseMapBin,
@@ -11,11 +12,16 @@ import {
   type RawWarpEvent,
 } from '../src/logic/pokeemerald/stitch'
 import {
+  classifyTerrainTile,
+  computeTerrainHeights,
+  computeTileColorStats,
+  TERRAIN_KIND_ID,
+} from '../src/logic/terrainRelief'
+import {
   buildFrontierAtlases,
   loadFrontierAnimations,
   loadTileset,
 } from './pokeemerald/buildAtlas'
-import { extractElevatedObjects } from './pokeemerald/elevatedObjects'
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
 import {
   extractFrontierSprites,
@@ -161,15 +167,36 @@ function main() {
     outMapDir,
   )
 
-  const outObjectsDir = resolve(outSpritesDir, 'objects')
-  const elevatedObjects = extractElevatedObjects(
-    stitched,
-    atlas.groundGrid,
-    atlas.overheadGrid,
-    primaryTs,
-    westTs,
-    eastTs,
-    outObjectsDir,
+  // Classify each cell's semantic terrain kind & compute 3D terrain heights
+  const groundAtlasPng = decode(readFileSync(atlas.groundAtlasPath))
+  const stride = atlas.tilePx + atlas.paddingPx * 2
+  const statsBySlot = new Map<number, ReturnType<typeof computeTileColorStats>>()
+
+  const terrainKinds = new Array<number>(stitched.cells.length)
+  for (let i = 0; i < stitched.cells.length; i++) {
+    const slot = atlas.groundGrid[i]
+    let stats = statsBySlot.get(slot)
+    if (!stats) {
+      const cx = slot % atlas.cols
+      const cy = Math.floor(slot / atlas.cols)
+      stats = computeTileColorStats(
+        groundAtlasPng.data as Uint8Array,
+        groundAtlasPng.width,
+        cx * stride + atlas.paddingPx,
+        cy * stride + atlas.paddingPx,
+        atlas.tilePx,
+      )
+      statsBySlot.set(slot, stats)
+    }
+    const cell = stitched.cells[i]
+    const kind = classifyTerrainTile(stats, cell.collision !== 0, atlas.behaviors[i], cell.elevation)
+    terrainKinds[i] = TERRAIN_KIND_ID[kind]
+  }
+  const terrainHeights = computeTerrainHeights(
+    terrainKinds,
+    atlas.behaviors,
+    stitched.width,
+    stitched.height,
   )
 
   const spriteMetas = extractFrontierSprites(
@@ -230,6 +257,8 @@ function main() {
     blocked: stitched.cells.map((c) => c.collision !== 0),
     elevation: stitched.cells.map((c) => c.elevation),
     behaviors: atlas.behaviors,
+    terrainKinds,
+    terrainHeights,
     behaviorConstants: {
       MB_JUMP_EAST: behaviorDefs.MB_JUMP_EAST ?? 0x38,
       MB_JUMP_WEST: behaviorDefs.MB_JUMP_WEST ?? 0x39,
@@ -248,18 +277,23 @@ function main() {
       paddingPx: atlas.paddingPx,
       animations: atlas.animations,
     },
-    elevatedObjects,
+    elevatedObjects: [],
   }
 
   const outJsonPath = resolve(outMapDir, 'frontier.json')
   writeFileSync(outJsonPath, `${JSON.stringify(frontierJson)}\n`, 'utf8')
 
+  const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
+    acc[k] = (acc[k] ?? 0) + 1
+    return acc
+  }, {})
+
   console.log(
     `Imported Battle Frontier (${stitched.width}x${stitched.height}): ` +
       `${atlas.usedMetatileIds.length} unique metatiles, ` +
       `${atlas.animations.length} animated slots, ` +
-      `${elevatedObjects.length} 2.5D facades, ` +
-      `${stitched.warps.length} warps, ${npcs.length} NPCs -> ${outJsonPath}`,
+      `${stitched.warps.length} warps, ${npcs.length} NPCs, ` +
+      `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
 }
 

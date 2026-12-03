@@ -33,7 +33,8 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
         westWidth: m.westWidth ?? 56,
         warps: m.warps?.length ?? 0,
         npcs: m.npcs?.length ?? 0,
-        facades: m.elevatedObjects?.length ?? 0,
+        terrainKinds: m.terrainKinds?.length ?? 0,
+        terrainHeights: m.terrainHeights?.length ?? 0,
         animations: m.atlas?.animations.length ?? 0,
       }
     })
@@ -41,7 +42,8 @@ test.describe('Battle Frontier E2E (pokeemerald-expansion)', () => {
     expect(meta.height).toBeGreaterThan(50)
     expect(meta.warps).toBeGreaterThanOrEqual(7)
     expect(meta.npcs).toBeGreaterThan(20)
-    expect(meta.facades).toBeGreaterThanOrEqual(10)
+    expect(meta.terrainKinds).toBe(meta.width * meta.height)
+    expect(meta.terrainHeights).toBe(meta.width * meta.height)
     expect(meta.animations).toBeGreaterThan(0)
 
     // 1. Test West -> East stitched seam crossing

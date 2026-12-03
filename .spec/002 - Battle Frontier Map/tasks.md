@@ -330,3 +330,4 @@ Spec: [context.md](./context.md)
 | Data | Fase/Task | Alteração | Motivo |
 |------|-----------|-----------|--------|
 | 2026-12-02 | Criação inicial | Definição das Fases 1 a 7 e Release da Spec 002 (Battle Frontier via `pokeemerald-expansion`). | Comando `Task` após fechamento do `context.md` com as decisões Q1–Q4. |
+| 2026-12-03 | Fix (`fix.md`) | Removidos recortes verticais planos das construções (`elevatedObjects: []`) e adicionado sistema de relevo 3D do solo (`terrainRelief.ts`, `terrainGeometry.ts`, `terrainTextures.ts`, `GrassTufts.tsx`): água rebaixada, penhascos/rochas elevados com paredes verticais estratificadas, 4 degraus 3D em escadas, texturas pixel-art recriadas + normal maps Sobel e controles `Relevo 3D` no Leva (`blended`/`recreated`/`original`). | Feedback do usuário: construções recortadas ficaram estranhas; pedido de fix para testar relevo 3D real no solo, rochas, grama, escadas e construções com texturas recriadas próximas do Emerald. |

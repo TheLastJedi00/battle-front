@@ -22,6 +22,8 @@ export type FrontierMapJson = {
   blocked: boolean[]
   elevation: number[]
   behaviors: number[]
+  terrainKinds?: number[]
+  terrainHeights?: number[]
   behaviorConstants?: BehaviorConstants
   warps: WarpPoint[]
   npcs: NpcPlacement[]
@@ -75,6 +77,8 @@ export function parseFrontierMap(json: FrontierMapJson): MapData {
     blocked,
     elevation: [...json.elevation],
     behaviors: [...json.behaviors],
+    terrainKinds: json.terrainKinds ? [...json.terrainKinds] : undefined,
+    terrainHeights: json.terrainHeights ? [...json.terrainHeights] : undefined,
     behaviorConstants: json.behaviorConstants ? { ...json.behaviorConstants } : undefined,
     objects: [],
     warps: json.warps.map((w) => ({ ...w })),

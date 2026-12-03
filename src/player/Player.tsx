@@ -2,8 +2,10 @@ import { useKeyboardControls } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { useVisualControls } from '../debug/visualControls'
 import { tileToWorld } from '../logic/coords'
 import { frameFor } from '../logic/spriteFrames'
+import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { Direction, MapData } from '../logic/types'
 import { STEP_DURATION_MS } from '../scene/constants'
 import { usePlayerStore } from '../state/playerStore'
@@ -20,6 +22,8 @@ type PlayerProps = {
 }
 
 export function Player({ map }: PlayerProps) {
+  const { terrainRelief, buildingRelief } = useVisualControls()
+  const reliefRef = useRef({ terrainRelief, buildingRelief })
   const groupRef = useRef<THREE.Group | null>(null)
   const spriteGroupRef = useRef<THREE.Group | null>(null)
   const jumpShadowRef = useRef<THREE.Mesh | null>(null)
@@ -31,6 +35,10 @@ export function Player({ map }: PlayerProps) {
   const isFrontier = Boolean(map.atlas)
   const spriteName = import.meta.env.VITE_PLAYER_SPRITE || 'brendan'
   const heightTiles = isFrontier ? 2 : 1
+
+  useEffect(() => {
+    reliefRef.current = { terrainRelief, buildingRelief }
+  }, [terrainRelief, buildingRelief])
 
   const texture = useMemo(() => {
     if (isFrontier) {
@@ -58,7 +66,16 @@ export function Player({ map }: PlayerProps) {
 
   useEffect(() => {
     usePlayerStore.getState().init(map.spawn, map.spawnElevation)
-    const [wx, wy, wz] = tileToWorld(map.spawn)
+    const [wx, , wz] = tileToWorld(map.spawn)
+    const wy = getEffectiveTileHeight(
+      map.terrainHeights,
+      map.terrainKinds,
+      map.width,
+      map.spawn.x,
+      map.spawn.y,
+      reliefRef.current.terrainRelief,
+      reliefRef.current.buildingRelief,
+    )
     playerVisual.set(wx, wy, wz)
     groupRef.current?.position.set(wx, wy, wz)
   }, [map])
@@ -83,6 +100,10 @@ export function Player({ map }: PlayerProps) {
     const nowMs = performance.now()
     const keys = getKeys()
     const store = usePlayerStore.getState()
+    const { terrainRelief: tr, buildingRelief: br } = reliefRef.current
+
+    const heightAtPos = (x: number, y: number) =>
+      getEffectiveTileHeight(map.terrainHeights, map.terrainKinds, map.width, x, y, tr, br)
 
     const pickPressedDirection = (): Direction | null => {
       if (lastDirRef.current && keys[lastDirRef.current]) {
@@ -112,8 +133,10 @@ export function Player({ map }: PlayerProps) {
       const duration = isJumping ? JUMP_DURATION_MS : STEP_DURATION_MS
       const elapsed = nowMs - stepStartRef.current
       const t = Math.min(1, elapsed / duration)
-      const [fx, fy, fz] = tileToWorld(current.from)
-      const [tx, ty, tz] = tileToWorld(current.grid.pos)
+      const [fx, , fz] = tileToWorld(current.from)
+      const [tx, , tz] = tileToWorld(current.grid.pos)
+      const fy = heightAtPos(current.from.x, current.from.y)
+      const ty = heightAtPos(current.grid.pos.x, current.grid.pos.y)
 
       playerVisual.set(
         THREE.MathUtils.lerp(fx, tx, t),
@@ -135,7 +158,8 @@ export function Player({ map }: PlayerProps) {
         }
       }
     } else {
-      const [wx, wy, wz] = tileToWorld(current.grid.pos)
+      const [wx, , wz] = tileToWorld(current.grid.pos)
+      const wy = heightAtPos(current.grid.pos.x, current.grid.pos.y)
       playerVisual.set(wx, wy, wz)
     }
 

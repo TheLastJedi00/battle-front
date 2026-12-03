@@ -6,7 +6,8 @@ export function buildAtlasLayerGeometry(
   width: number,
   height: number,
   atlas: MapAtlasInfo,
-  yHeight = 0,
+  yOffset = 0,
+  heightAt?: (x: number, y: number) => number,
 ): THREE.BufferGeometry {
   let tileCount = 0
   for (let i = 0; i < layer.length; i++) {
@@ -40,6 +41,8 @@ export function buildAtlasLayerGeometry(
       const pBase = vBase * 3
       const uvBase = vBase * 2
       const iBase = quad * 6
+
+      const yHeight = (heightAt ? heightAt(x, y) : 0) + yOffset
 
       // v0: NW (x, yHeight, y)
       positions[pBase] = x

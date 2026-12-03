@@ -25,3 +25,11 @@ export const DUST_DEFAULTS = {
   count: 200,
   speed: 0.35,
 }
+
+export const RELIEF_DEFAULTS = {
+  terrainRelief: 1.0,
+  buildingRelief: 0.35,
+  normalStrength: 1.4,
+  textureMode: 'blended' as 'blended' | 'recreated' | 'original',
+  grassTufts: true,
+}
