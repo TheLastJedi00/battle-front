@@ -225,7 +225,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(55, 54)` (meio da avenida entre Mart e Center), o duo azul/vermelho deve ter leitura imediata, escalas harmoniosas entre si e placas/emblemas nítidos em pixel art.
 
-- [ ] **4.1 Implementar componente 3D `PokeMart3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **4.1 Implementar componente 3D `PokeMart3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/PokeMart3D.tsx`:
     - construir corpo branco com faixa azul de rodapé, telhado curvo-chanfrado azul cobalto com beiral prata, letreiro frontal `MART` saliente com recorte original, toldo sobre `(51, 51)` e vitrines emissivas.
   - **Alterar** `src/world/buildings/registry.ts`:
