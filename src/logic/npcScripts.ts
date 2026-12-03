@@ -5,6 +5,7 @@ import {
   type FactorySessionView,
 } from './battleFactoryScripts'
 import type { RentalPokemonEntry } from './battleFactorySets'
+import { buildBattlePalaceInteractionSteps } from './battlePalaceScripts'
 import {
   buildBattlePikeCoordEventSteps,
   buildBattlePikeInteractionSteps,
@@ -365,6 +366,11 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_BattleFactory') || isFactoryLocalNpc) {
     const factorySteps = buildBattleFactoryInteractionSteps(target, dialogues, playerName)
     if (factorySteps) return factorySteps
+  }
+  const isPalaceLocalNpc = target.kind === 'npc' && target.npc.id.startsWith('LOCALID_PALACE_')
+  if (scriptIdForRoute.startsWith('BattleFrontier_BattlePalace') || isPalaceLocalNpc) {
+    const palaceSteps = buildBattlePalaceInteractionSteps(target, dialogues, playerName)
+    if (palaceSteps) return palaceSteps
   }
 
   if (target.kind === 'sign') {
