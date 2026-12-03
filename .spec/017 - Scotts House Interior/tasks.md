@@ -24,7 +24,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Cena 3D, Integridade, E2E & Documentação (`feat/scott-3d-e2e`)
 
-- [ ] **2.1 Criar `ScottsHouseProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/scotts-house.spec.ts`**
+- [x] **2.1 Criar `ScottsHouseProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/scotts-house.spec.ts`**
   - Modelar mesa, estante, poltrona e iluminação cálida em `src/world/interiors/ScottsHouseProps3D.tsx`.
   - Testar no Chrome entrada/saída `(44, 5)` ↔ `(44, 6)` (`mus_b_tower_rs`) e 1ª + 2ª conversas com Scott.
   - Atualizar `AGENTS.md` / `CLAUDE.md` e consolidar em `release/017-scotts-house`.

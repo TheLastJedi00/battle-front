@@ -465,5 +465,17 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(rank.height).toBe(15)
     expect(rank.signs).toHaveLength(12)
     expect(rank.musicTrack).toBe('mus_lilycove_museum')
+
+    // Scott's House — 6x8, 1 NPC, 17 texts, mus_b_tower_rs
+    const scottPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_SCOTTS_HOUSE.replace(/^\//, ''),
+    )
+    const scottHouse = JSON.parse(readFileSync(scottPath, 'utf8')) as InteriorMapJson
+    expect(scottHouse.width).toBe(6)
+    expect(scottHouse.height).toBe(8)
+    expect(scottHouse.npcs).toHaveLength(1)
+    expect(Object.keys(scottHouse.dialogues.texts)).toHaveLength(17)
+    expect(scottHouse.musicTrack).toBe('mus_b_tower_rs')
   })
 })
