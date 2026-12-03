@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import type { BuildingPalette, MapData } from '../../logic/types'
 import { getBuildingSurfaceTextures } from '../buildings/buildingMaterials'
+import { BattleArenaProps3D } from './BattleArenaProps3D'
 import { BattleDomeProps3D } from './BattleDomeProps3D'
 import { BattleFactoryProps3D } from './BattleFactoryProps3D'
 import { BattlePalaceProps3D } from './BattlePalaceProps3D'
@@ -60,6 +61,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const isBattlePike = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PIKE'))
   const isBattleFactory = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_FACTORY'))
   const isBattlePalace = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE'))
+  const isBattleArena = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_ARENA'))
   const isPyramidDarkFloor = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR'
   const isPyramidTop = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP'
 
@@ -157,6 +159,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {isBattlePike && <BattlePikeProps3D map={map} />}
       {isBattleFactory && <BattleFactoryProps3D map={map} />}
       {isBattlePalace && <BattlePalaceProps3D map={map} />}
+      {isBattleArena && <BattleArenaProps3D map={map} />}
     </group>
   )
 }
