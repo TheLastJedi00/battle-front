@@ -221,7 +221,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Olhando a avenida do Poké Mart / Pokémon Center `(55, 53)` e a entrada norte `(26, 57)`, as bandeiras devem tremular continuamente com fluidez, exibindo o emblema da Battle Frontier legível e respondendo imediatamente ao slider `windStrength` no Leva.
 
-- [ ] **6.1 Implementar `WavingFlags3D.tsx` com mastros instanciados e pano animado por vento**
+- [x] **6.1 Implementar `WavingFlags3D.tsx` com mastros instanciados e pano animado por vento**
   - **Criar** `src/world/props/WavingFlags3D.tsx`:
     - renderizar bases, mastros e ponteiras douradas via `InstancedMesh` (`castShadow`);
     - renderizar os tecidos subdivididos (`8×4`) com `DoubleSide`, textura original `frontier-flag.png` (`NearestFilter`), atributo/fase por bandeira e shader de ondulação de vento acoplado a `uTime` e `windStrength`.
