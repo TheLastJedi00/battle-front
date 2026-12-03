@@ -31,7 +31,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 1 — Infraestrutura de importação e decodificadores GBA com TDD (`feat/frontier-decoders`)
 
-- [ ] **1.1 Configurar `.gitignore`, dependências de importação e scripts npm**
+- [x] **1.1 Configurar `.gitignore`, dependências de importação e scripts npm**
   - **Alterar** `.gitignore`: adicionar:
     - `vendor/`
     - `public/maps/battle-frontier/`
@@ -41,7 +41,7 @@ Spec: [context.md](./context.md)
     - adicionar o script `"map:import": "tsx scripts/import-battle-frontier.ts"`.
   - **Como verificar:** `npm run lint` e `npm test` continuam passando sem erro.
 
-- [ ] **1.2 Testes do parser `JASC-PAL` e leitura de PNG 4bpp (falhando)**
+- [x] **1.2 Testes do parser `JASC-PAL` e leitura de PNG 4bpp (falhando)**
   - **Criar** `src/logic/pokeemerald/palette.test.ts`. Testar que:
     - `parseJascPal(text)` lê cabeçalho `JASC-PAL`, versão `0100`, contagem `16` e devolve 16 entradas `[r, g, b]`;
     - lança erro se o cabeçalho não for `JASC-PAL` ou se faltarem cores;
@@ -50,7 +50,7 @@ Spec: [context.md](./context.md)
       - aplica `flipH` e `flipV` corretamente;
       - torna índice `0` com `alpha = 0` quando `transparentZero: true`, e opaco (`alpha = 255`) quando `false`.
 
-- [ ] **1.3 Implementar parser `JASC-PAL` e decodificador 4bpp**
+- [x] **1.3 Implementar parser `JASC-PAL` e decodificador 4bpp**
   - **Criar** `src/logic/pokeemerald/palette.ts`:
     - exportar `type RgbColor = [number, number, number]` e `type Palette16 = RgbColor[]`;
     - exportar `parseJascPal(text: string): Palette16`;
@@ -58,18 +58,18 @@ Spec: [context.md](./context.md)
     - exportar `blitSubTile8x8(src, tileIndex, palette, dstRgba, dstWidth, dstX, dstY, opts)` com suporte a `flipH`, `flipV` e `transparentZero`.
   - **Como verificar:** os testes da 1.2 passam.
 
-- [ ] **1.4 Testes dos decodificadores de `metatiles.bin`, `metatile_attributes.bin` e `map.bin` (falhando)**
+- [x] **1.4 Testes dos decodificadores de `metatiles.bin`, `metatile_attributes.bin` e `map.bin` (falhando)**
   - **Criar** `src/logic/pokeemerald/metatiles.test.ts` com buffers binários sintéticos (`Uint8Array` little-endian). Testar que:
     - `parseMetatiles(bytes, layersPerMetatile)` extrai corretamente `tileIndex` (bits `0–9`), `flipH` (bit `10`), `flipV` (bit `11`) e `paletteId` (bits `12–14`) para dual-layer (8 sub-tiles) e triple-layer (12 sub-tiles);
     - `parseMetatileAttributes(bytes, metatileCount)` detecta automaticamente formato 16-bit (`bytes.length === metatileCount * 2`) e 32-bit (`bytes.length === metatileCount * 4`), retornando `{ behavior, layerType }` (`0 = Normal`, `1 = Covered`, `2 = Split`);
     - `parseMapBin(bytes, width, height)` decodifica cada `uint16` em `{ metatileId, collision, elevation }` (bits `0–9`, `10–11`, `12–15`) e lança erro se `bytes.length !== width * height * 2`;
     - `parseBehaviorsHeader(cHeaderText)` extrai um mapa `Record<string, number>` de `#define MB_* 0x..` a partir de `metatile_behaviors.h`.
 
-- [ ] **1.5 Implementar decodificadores de metatiles, atributos e `map.bin`**
+- [x] **1.5 Implementar decodificadores de metatiles, atributos e `map.bin`**
   - **Criar** `src/logic/pokeemerald/metatiles.ts` com `parseMetatiles`, `parseMetatileAttributes`, `parseMapBin` e `parseBehaviorsHeader`, em TypeScript puro sem dependências externas.
   - **Como verificar:** os testes da 1.4 passam.
 
-- [ ] **1.6 Testes de costura (`stitch`) West + East e normalização de eventos (falhando)**
+- [x] **1.6 Testes de costura (`stitch`) West + East e normalização de eventos (falhando)**
   - **Criar** `src/logic/pokeemerald/stitch.test.ts`. Testar que:
     - `stitchHorizontalMaps(west, east, eastOffsetY)` alinha dois mapas conectados horizontalmente (`west` à esquerda, `east` à direita deslocado em `eastOffsetY`):
       - calcula corretamente `width = west.width + east.width` e `height` cobrindo o intervalo vertical completo (inclusive quando `eastOffsetY` é negativo ou positivo);
@@ -77,7 +77,7 @@ Spec: [context.md](./context.md)
       - diferencia `metatileId` dos tilesets secundários (`>= 0x200`) de West e East atribuindo um namespace/offset distinto para que não colidam no atlas unificado;
       - ajusta as coordenadas `(x, y)` de `warp_events` e `object_events` de ambos os mapas para o sistema global costurado.
 
-- [ ] **1.7 Implementar costura West + East**
+- [x] **1.7 Implementar costura West + East**
   - **Criar** `src/logic/pokeemerald/stitch.ts` com `stitchHorizontalMaps`, normalização de IDs de metatile (`primary` `0..511`, `secondaryWest` `512..1023`, `secondaryEast` `1024..1535`), preenchimento de bordas e remapeamento de `warps` e `npcs`.
   - **Como verificar:** os testes da 1.6 passam (`npm test` + `npm run lint`).
 
