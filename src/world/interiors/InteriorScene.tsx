@@ -9,6 +9,7 @@ import { BattlePalaceProps3D } from './BattlePalaceProps3D'
 import { BattlePikeProps3D } from './BattlePikeProps3D'
 import { BattlePyramidProps3D } from './BattlePyramidProps3D'
 import { BattleTowerProps3D } from './BattleTowerProps3D'
+import { ExchangeProps3D } from './ExchangeProps3D'
 
 const INTERIOR_WALL_PALETTE: BuildingPalette = {
   roof: '#2d4766',
@@ -62,6 +63,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const isBattleFactory = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_FACTORY'))
   const isBattlePalace = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE'))
   const isBattleArena = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_ARENA'))
+  const isExchangeCorner = map.id === 'MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER'
   const isPyramidDarkFloor = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR'
   const isPyramidTop = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP'
 
@@ -160,6 +162,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {isBattleFactory && <BattleFactoryProps3D map={map} />}
       {isBattlePalace && <BattlePalaceProps3D map={map} />}
       {isBattleArena && <BattleArenaProps3D map={map} />}
+      {isExchangeCorner && <ExchangeProps3D map={map} />}
     </group>
   )
 }

@@ -435,5 +435,14 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(arenaLobby.npcs).toHaveLength(5)
     expect(arenaLobby.signs).toHaveLength(2)
     expect(existsSync(resolve('public/sprites/pokeemerald/greta.png'))).toBe(true)
+
+    // Exchange Service Corner — 9 NPCs
+    const exPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER.replace(/^\//, ''),
+    )
+    const ex = JSON.parse(readFileSync(exPath, 'utf8')) as InteriorMapJson
+    expect(ex.npcs).toHaveLength(9)
+    expect(ex.musicTrack).toBe('mus_b_tower_rs')
   })
 })

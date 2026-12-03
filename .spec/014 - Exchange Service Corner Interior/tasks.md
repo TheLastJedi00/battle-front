@@ -32,7 +32,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D, Integridade, E2E & Documentação (`feat/exchange-3d-e2e`)
 
-- [ ] **3.1 Criar `src/world/interiors/ExchangeProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/exchange-corner.spec.ts`**
+- [x] **3.1 Criar `src/world/interiors/ExchangeProps3D.tsx`, expandir `frontierIntegrity.test.ts` e criar `e2e/exchange-corner.spec.ts`**
   - Modelar os 4 balcões, vitrines iluminadas e estantes 3D em `ExchangeProps3D.tsx`.
   - Testar no Chrome entrada/saída `(66, 28)` ↔ `(66, 29)` (`mus_b_tower_rs`), interação via `MB_COUNTER` com os 4 balcões abrindo `[data-testid="shop-catalog"]`, resgate de item descontando BP e diálogos dos visitantes.
   - Atualizar `AGENTS.md` / `CLAUDE.md` e consolidar em `release/014-exchange-service-corner`.
