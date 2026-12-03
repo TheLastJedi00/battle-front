@@ -164,7 +164,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Motor de Scripts, Interações Especiais & Áudio GBA (`feat/npc-interactions-engine`)
 
-- [ ] **4.1 Testes unitários TDD de `npcScripts.ts` cobrindo diálogos padrão, placas e os 9 scripts especiais (falhando)**
+- [x] **4.1 Testes unitários TDD de `npcScripts.ts` cobrindo diálogos padrão, placas e os 9 scripts especiais (falhando)**
   - **Criar** `src/logic/npcScripts.test.ts`. Testar que:
     - `findInteractionTarget(map, playerPos, playerFacing, npcs)` identifica:
       - um NPC visível no tile à frente que possua `scriptId` válido (ignorando `0x0` como `LOCALID_FRONTIER_SS_TIDAL` e ignorando NPCs ocultos);
