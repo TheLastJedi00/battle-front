@@ -18,7 +18,7 @@ Spec: [context.md](./context.md)
 - [x] **1.2 Testes TDD e implementação de `src/logic/lounge1Scripts.ts`**
   - Testar a fórmula fiel do IV Judge (`sum <= 90` / `<= 120` / `<= 150` / `> 150` e `bestIv <= 15` / `<= 25` / `<= 30` / `=== 31`), menu interativo de escolha de Pokémon para avaliação pelo `Breeder`, e diálogos de `Boy1` e `Boy2`.
 
-- [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge1.spec.ts` e atualizar docs**
+- [x] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge1.spec.ts` e atualizar docs**
   - Testar no Chrome entrada/saída `(60,44)` ↔ `(60,45)`, avaliação de IVs no `Breeder` e diálogos de `Boy1`/`Boy2`; consolidar em `release/024-lounge1-iv-judge`.
   - **Como verificar:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e` passam 100%.
 
