@@ -15,7 +15,7 @@ Spec: [context.md](./context.md)
 - [x] **1.1 Adicionar `BattleFrontier_Lounge6` e cry `'meowth-cry'` ao extrator e registrar warp `(61, 8)` ↔ `(61, 9)`**
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`, `scripts/pokeemerald/extractAudio.ts`, `scripts/import-battle-frontier.ts` e `src/logic/interiorMap.ts`.
 
-- [ ] **1.2 Testes TDD e implementação de `src/logic/lounge6Scripts.ts`**
+- [x] **1.2 Testes TDD e implementação de `src/logic/lounge6Scripts.ts`**
   - Testar proposta de troca `Skitty ↔ Meowth` (sem `{STR_VAR_*}` pendentes), recusa (`NO` → `WellThatsFineToo`), aceite (`YES` → `setFlag('FLAG_BATTLE_FRONTIER_TRADE_DONE')` + cry `meowth-cry` + `PromiseIllBeGoodToIt`) e conversa pós-troca (`SkittySoMuchCuterThanImagined`).
 
 - [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge6.spec.ts` e atualizar docs**
