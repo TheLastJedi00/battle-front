@@ -946,3 +946,29 @@ export function extractAllRankingHallInteriors(
     publicMapsBase,
   )
 }
+
+export const SCOTTS_HOUSE_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_SCOTTS_HOUSE',
+    mapFolder: 'BattleFrontier_ScottsHouse',
+    slug: 'scotts-house',
+    defaultSpawn: { x: 2, y: 7 },
+    musicTrack: 'mus_b_tower_rs',
+    extraGraphics: ['OBJ_EVENT_GFX_SCOTT'],
+  },
+]
+
+export function extractAllScottsHouseInteriors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    SCOTTS_HOUSE_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}
