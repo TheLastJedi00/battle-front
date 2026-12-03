@@ -2,20 +2,21 @@ import { Leva } from 'leva'
 import { useEffect } from 'react'
 import { GameCanvas } from './scene/GameCanvas'
 import { useAudioStore } from './state/audioStore'
-import { useMapStore } from './state/mapStore'
+import { useWorldStore } from './state/worldStore'
 import { AudioControl } from './ui/AudioControl'
 import { DialogueBox } from './ui/DialogueBox'
+import { TransitionOverlay } from './ui/TransitionOverlay'
 
 const DEFAULT_MAP_URL = '/maps/battle-frontier/frontier.json'
 
 export default function App() {
-  const status = useMapStore((s) => s.status)
-  const map = useMapStore((s) => s.map)
-  const error = useMapStore((s) => s.error)
+  const status = useWorldStore((s) => s.status)
+  const map = useWorldStore((s) => s.map)
+  const error = useWorldStore((s) => s.error)
 
   useEffect(() => {
     const mapUrl = import.meta.env.VITE_MAP_URL || DEFAULT_MAP_URL
-    void useMapStore.getState().load(mapUrl)
+    void useWorldStore.getState().loadInitial(mapUrl)
     void useAudioStore.getState().bootstrap()
 
     const handleFirstGesture = () => {
@@ -56,6 +57,7 @@ export default function App() {
       <GameCanvas map={map} />
       <AudioControl />
       <DialogueBox />
+      <TransitionOverlay />
     </div>
   )
 }

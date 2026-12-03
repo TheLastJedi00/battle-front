@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { useVisualControls } from '../debug/visualControls'
 import { playGbaSfx } from '../audio/gbaSfx'
 import { tileToWorld } from '../logic/coords'
+import { findWarpAt, isOutsideMapId } from '../logic/interiorMap'
 import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { Direction, MapData } from '../logic/types'
@@ -13,6 +14,7 @@ import { useAudioStore } from '../state/audioStore'
 import { useInteractionStore } from '../state/interactionStore'
 import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
+import { useWorldStore } from '../state/worldStore'
 import { createExternalSpriteSheetTexture, loadSpriteTexture } from '../world/assets'
 import { SpriteObject } from '../world/SpriteObject'
 import type { ControlAction } from './controls'
@@ -96,14 +98,18 @@ export function Player({ map }: PlayerProps) {
   useEffect(() => {
     useInteractionStore.getState().reset()
     useNpcStore.getState().init(map.npcs ?? [])
-    usePlayerStore.getState().init(map.spawn, map.spawnElevation)
-    const [wx, , wz] = tileToWorld(map.spawn)
+    const pending = useWorldStore.getState().consumePendingSpawn()
+    const spawnPos = pending?.pos ?? map.spawn
+    const spawnElev = pending?.elevation ?? map.spawnElevation
+    const spawnFacing = pending?.facing ?? (map.kind === 'interior' ? 'up' : 'down')
+    usePlayerStore.getState().init(spawnPos, spawnElev, spawnFacing)
+    const [wx, , wz] = tileToWorld(spawnPos)
     const wy = getEffectiveTileHeight(
       map.terrainHeights,
       map.terrainKinds,
       map.width,
-      map.spawn.x,
-      map.spawn.y,
+      spawnPos.x,
+      spawnPos.y,
       reliefRef.current.terrainRelief,
       reliefRef.current.buildingRelief,
     )
@@ -132,6 +138,7 @@ export function Player({ map }: PlayerProps) {
       (state) => state.interact,
       (pressed) => {
         if (!pressed) return
+        if (useWorldStore.getState().transitioning) return
         const interaction = useInteractionStore.getState()
         if (interaction.active) {
           interaction.confirm()
@@ -181,18 +188,40 @@ export function Player({ map }: PlayerProps) {
     }
 
     const interactionActive = useInteractionStore.getState().active
+    const worldState = useWorldStore.getState()
+    const inputLocked = interactionActive || worldState.transitioning
 
-    if (!store.moving && !interactionActive) {
+    const tryTriggerWarpAt = (pos: { x: number; y: number }): boolean => {
+      const warp = findWarpAt(map, pos)
+      if (!warp || !worldState.canWarpTo(warp.destMap)) return false
+      void worldState.warpTo({
+        mapId: warp.destMap,
+        warpId: warp.destWarpId,
+        sfx: isOutsideMapId(warp.destMap) ? 'exit' : 'door',
+      })
+      return true
+    }
+
+    if (!store.moving && !inputLocked) {
       const dir = pickPressedDirection()
       if (dir) {
-        if (store.step(map, dir)) {
-          stepStartRef.current = nowMs
-          if (usePlayerStore.getState().moveKind === 'jump') {
-            playGbaSfx('ledge')
+        // Exit mat: pressing down while standing on a bottom-row interior exit warp leaves immediately
+        if (dir === 'down' && map.kind === 'interior') {
+          const standingWarp = findWarpAt(map, store.grid.pos)
+          if (standingWarp && store.grid.pos.y >= map.height - 1 && worldState.canWarpTo(standingWarp.destMap)) {
+            tryTriggerWarpAt(store.grid.pos)
           }
-        } else if (nowMs - lastWallHitRef.current >= 240) {
-          lastWallHitRef.current = nowMs
-          playGbaSfx('wall-hit')
+        }
+        if (!useWorldStore.getState().transitioning) {
+          if (store.step(map, dir)) {
+            stepStartRef.current = nowMs
+            if (usePlayerStore.getState().moveKind === 'jump') {
+              playGbaSfx('ledge')
+            }
+          } else if (nowMs - lastWallHitRef.current >= 240) {
+            lastWallHitRef.current = nowMs
+            playGbaSfx('wall-hit')
+          }
         }
       }
     }
@@ -225,7 +254,13 @@ export function Player({ map }: PlayerProps) {
         current.finishStep()
         jumpY = 0
         isJumping = false
-        if (!useInteractionStore.getState().active) {
+        const landedPos = usePlayerStore.getState().grid.pos
+        const triggeredWarp =
+          !useInteractionStore.getState().active &&
+          !useWorldStore.getState().transitioning &&
+          tryTriggerWarpAt(landedPos)
+
+        if (!triggeredWarp && !useInteractionStore.getState().active && !useWorldStore.getState().transitioning) {
           const nextDir = pickPressedDirection()
           if (nextDir) {
             if (usePlayerStore.getState().step(map, nextDir)) {

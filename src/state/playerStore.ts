@@ -8,7 +8,7 @@ export type PlayerStoreState = {
   from: TilePos
   moving: boolean
   moveKind: 'walk' | 'jump'
-  init: (spawn: TilePos, elevation?: number) => void
+  init: (spawn: TilePos, elevation?: number, facing?: Direction) => void
   step: (map: MapData, dir: Direction) => boolean
   finishStep: () => void
   isTileOccupiedByPlayer: (pos: TilePos) => boolean
@@ -19,12 +19,12 @@ export const usePlayerStore = create<PlayerStoreState>((set, get) => ({
   from: { x: 0, y: 0 },
   moving: false,
   moveKind: 'walk',
-  init(spawn: TilePos, elevation?: number) {
+  init(spawn: TilePos, elevation?: number, facing: Direction = 'down') {
     set({
       grid:
         elevation !== undefined
-          ? { pos: { ...spawn }, facing: 'down', elevation }
-          : { pos: { ...spawn }, facing: 'down' },
+          ? { pos: { ...spawn }, facing, elevation }
+          : { pos: { ...spawn }, facing },
       from: { ...spawn },
       moving: false,
       moveKind: 'walk',

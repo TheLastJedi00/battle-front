@@ -88,6 +88,10 @@ export function parseFrontierMap(json: FrontierMapJson): MapData {
     : undefined
 
   return {
+    id: 'MAP_BATTLE_FRONTIER_OUTSIDE',
+    name: json.name ?? 'BattleFrontier_Outside',
+    kind: 'exterior',
+    musicTrack: 'mus_b_frontier',
     width: json.width,
     height: json.height,
     tileSize: json.tileSize,

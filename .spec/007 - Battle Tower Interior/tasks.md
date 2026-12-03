@@ -71,7 +71,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Parser de Interiores, Sistema Multi-Mapa / Warps & Transição com Fade (`feat/interior-warp-system`)
 
-- [ ] **2.1 Testes TDD de `src/logic/interiorMap.test.ts` (parsing de interiores e resolução de warps, falhando)**
+- [x] **2.1 Testes TDD de `src/logic/interiorMap.test.ts` (parsing de interiores e resolução de warps, falhando)**
   - **Criar** `src/logic/interiorMap.test.ts`. Testar que:
     - `isInteriorMapJson(json)` e `parseInteriorMap(json)` validam e convertem `InteriorMapJson` em `MapData` com `kind: 'interior'`, `musicTrack`, `warps`, `npcs`, `signs`, `coordEvents`, `dialogues` e `behaviorConstants.MB_COUNTER`;
     - `findWarpAt(map, pos)` retorna o `WarpPoint` correspondente ou `null`;
@@ -80,7 +80,7 @@ Spec: [context.md](./context.md)
       - saída do `BattleTowerLobby` de volta para `MAP_BATTLE_FRONTIER_OUTSIDE_EAST` → `{ pos: { x: 72, y: 15 }, facing: 'down' }` (1 tile abaixo da porta `(72, 14)` para não re-entrar imediatamente);
       - qualquer warp com coordenadas explícitas (`explicitX`, `explicitY`, `explicitFacing`) preserva os valores exatos.
 
-- [ ] **2.2 Implementar `src/logic/interiorMap.ts`, `src/state/worldStore.ts` e `src/ui/TransitionOverlay.tsx`**
+- [x] **2.2 Implementar `src/logic/interiorMap.ts`, `src/state/worldStore.ts` e `src/ui/TransitionOverlay.tsx`**
   - **Criar** `src/logic/interiorMap.ts`:
     - exportar `INTERIOR_MAP_URLS` (mapeando os 7 `MAP_BATTLE_FRONTIER_BATTLE_TOWER_*` para `/maps/interiors/<slug>.json`), `OUTSIDE_MAP_ID = 'MAP_BATTLE_FRONTIER_OUTSIDE'`, `isOutsideMapId(destMap)` (reconhecendo `MAP_BATTLE_FRONTIER_OUTSIDE_WEST` / `MAP_BATTLE_FRONTIER_OUTSIDE_EAST`), `isInteriorMapJson`, `parseInteriorMap`, `findWarpAt` e `resolveWarpSpawn`.
   - **Criar** `src/state/worldStore.ts`:
@@ -96,7 +96,7 @@ Spec: [context.md](./context.md)
     - overlay fullscreen `fixed inset-0` (`zIndex: 80`, `pointerEvents: 'none'`) com opacidade animada suavemente em preto (`transition: opacity 200ms ease`) sincronizada com `worldStore.transitionPhase` + `data-testid="transition-overlay"`.
   - **Como verificar:** `npx vitest run src/logic/interiorMap.test.ts` passa 100%.
 
-- [ ] **2.3 Integrar `worldStore` em `App.tsx`, detecção de warps em `Player.tsx` e debug hooks em `exposeGameState.ts`**
+- [x] **2.3 Integrar `worldStore` em `App.tsx`, detecção de warps em `Player.tsx` e debug hooks em `exposeGameState.ts`**
   - **Alterar** `src/App.tsx`:
     - carregar o mapa inicial via `useWorldStore.getState().loadInitial(...)`, renderizar `<TransitionOverlay />` e passar `map` do `worldStore` para `<GameCanvas map={map} />`.
   - **Alterar** `src/player/Player.tsx`:
