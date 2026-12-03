@@ -279,7 +279,7 @@ Spec: [context.md](./context.md)
     - conectar `EntranceArches3D` para `entrance-arch` e `arena-arch`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **7.2 Verificar visualmente os 3 arcos da entrada e o arco da Battle Arena no Chrome (passando por baixo)**
+- [x] **7.2 Verificar visualmente os 3 arcos da entrada e o arco da Battle Arena no Chrome (passando por baixo)**
   - Teleportar para `(26, 60)` e caminhar com `ArrowUp` passando fisicamente **por baixo dos 3 arcos** até `(26, 48)`;
   - Teleportar para `(95, 39)` e caminhar com `ArrowUp` passando fisicamente **por baixo do arco da Battle Arena** até `(95, 33)`;
   - validar altura do vão, sombras sobre o piso/personagem, colisão preservada nos pilares laterais e zero artefatos do `overhead` antigo.
