@@ -404,7 +404,7 @@ Spec: [context.md](./context.md)
     - registrar `'battle-arena': BattleArena3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **8.2 Verificar visualmente a Battle Arena no Chrome**
+- [x] **8.2 Verificar visualmente a Battle Arena no Chrome**
   - Teleportar via `window.__game.teleport(95, 32)` e `(95, 24)`, validar contraste claro em relação ao Battle Palace, alinhamento da porta `(95, 29)` e encaixe no pátio murado.
 
 ---
