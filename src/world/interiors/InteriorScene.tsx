@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import type { BuildingPalette, MapData } from '../../logic/types'
 import { getBuildingSurfaceTextures } from '../buildings/buildingMaterials'
+import { ArtisanCaveProps3D } from './ArtisanCaveProps3D'
 import { BattleArenaProps3D } from './BattleArenaProps3D'
 import { BattleDomeProps3D } from './BattleDomeProps3D'
 import { BattleFactoryProps3D } from './BattleFactoryProps3D'
@@ -70,12 +71,31 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const isReceptionGate = map.id === 'MAP_BATTLE_FRONTIER_RECEPTION_GATE'
   const isRankingHall = map.id === 'MAP_BATTLE_FRONTIER_RANKING_HALL'
   const isScottsHouse = map.id === 'MAP_BATTLE_FRONTIER_SCOTTS_HOUSE'
+  const isArtisanCave = Boolean(map.id?.startsWith('MAP_ARTISAN_CAVE'))
   const isPyramidDarkFloor = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR'
   const isPyramidTop = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP'
 
-  const bgColor = isPyramidDarkFloor ? '#04060a' : isPyramidTop ? '#1d2742' : '#0d1420'
-  const ambientIntensity = isPyramidDarkFloor ? 0.12 : isPyramidTop ? 0.95 : 0.85
-  const dirIntensity = isPyramidDarkFloor ? 0.08 : isPyramidTop ? 1.55 : 1.35
+  const bgColor = isPyramidDarkFloor
+    ? '#04060a'
+    : isArtisanCave
+      ? '#10131c'
+      : isPyramidTop
+        ? '#1d2742'
+        : '#0d1420'
+  const ambientIntensity = isPyramidDarkFloor
+    ? 0.12
+    : isArtisanCave
+      ? 0.62
+      : isPyramidTop
+        ? 0.95
+        : 0.85
+  const dirIntensity = isPyramidDarkFloor
+    ? 0.08
+    : isArtisanCave
+      ? 0.92
+      : isPyramidTop
+        ? 1.55
+        : 1.35
 
   return (
     <group>
@@ -172,6 +192,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {isReceptionGate && <ReceptionGateProps3D map={map} />}
       {isRankingHall && <RankingHallProps3D map={map} />}
       {isScottsHouse && <ScottsHouseProps3D map={map} />}
+      {isArtisanCave && <ArtisanCaveProps3D map={map} />}
     </group>
   )
 }
