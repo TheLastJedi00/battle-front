@@ -74,6 +74,8 @@ export type WorldStoreState = {
   pyramidSession: PyramidSessionState
   pikeSession: PikeSessionView
   factorySession: FactorySessionView
+  battlePoints: number
+  pokedollars: number
   loadInitial: (url?: string) => Promise<void>
   canWarpTo: (destMapId: string) => boolean
   warpTo: (req: WarpRequest) => Promise<boolean>
@@ -91,6 +93,9 @@ export type WorldStoreState = {
   }) => void
   setPikeSession: (patch: Partial<PikeSessionView>) => void
   setFactorySession: (patch: Partial<FactorySessionView>) => void
+  spendBattlePoints: (amount: number) => void
+  addBattlePoints: (amount: number) => void
+  spendPokedollars: (amount: number) => void
   registerOnEnterHandler: (handler: ((mapId: string, map: MapData) => void) | null) => void
 }
 
@@ -148,6 +153,8 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
     activeRoomType: 'HEAL_FULL',
   },
   factorySession: { mode: 'singles', levelMode: 'lv50', selectedIds: [] },
+  battlePoints: 128,
+  pokedollars: 50000,
 
   async loadInitial(url = DEFAULT_OUTSIDE_URL) {
     outsideUrl = url
@@ -309,6 +316,18 @@ export const useWorldStore = create<WorldStoreState>((set, get) => ({
     set((s) => ({
       factorySession: { ...s.factorySession, ...patch },
     }))
+  },
+
+  spendBattlePoints(amount) {
+    set((s) => ({ battlePoints: Math.max(0, s.battlePoints - amount) }))
+  },
+
+  addBattlePoints(amount) {
+    set((s) => ({ battlePoints: Math.max(0, s.battlePoints + amount) }))
+  },
+
+  spendPokedollars(amount) {
+    set((s) => ({ pokedollars: Math.max(0, s.pokedollars - amount) }))
   },
 
   registerOnEnterHandler(handler) {

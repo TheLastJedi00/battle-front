@@ -17,6 +17,7 @@ import {
   buildBattlePyramidInteractionSteps,
 } from './battlePyramidScripts'
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
+import { buildExchangeCornerInteractionSteps } from './exchangeCornerScripts'
 import { DIRECTION_VECTORS } from './grid'
 import type { NpcAnimationKind, NpcRuntimeState } from './npcMovement'
 import type { DialogueDatabase, Direction, MapData, SignPlacement, TilePos } from './types'
@@ -104,6 +105,19 @@ export type RentalTerminalData = {
   candidates: RentalPokemonEntry[]
 }
 
+export type ShopCatalogItem = {
+  id: string
+  name: string
+  price: number
+  description: string
+}
+
+export type ShopCatalogData = {
+  title: string
+  currency: 'BP' | '₽'
+  items: ShopCatalogItem[]
+}
+
 export type ScriptStep =
   | { type: 'lockNpcs'; npcIds: string[] }
   | { type: 'facePlayer'; npcId: string }
@@ -140,6 +154,8 @@ export type ScriptStep =
   | { type: 'showResults'; card: ResultsCardData }
   | { type: 'showTourneyTree'; data: TourneyTreeData }
   | { type: 'showRentalTerminal'; data: RentalTerminalData }
+  | { type: 'showShopCatalog'; data: ShopCatalogData }
+  | { type: 'adjustBattlePoints'; delta: number }
   | { type: 'sfx'; sound: GbaSfxId }
   | { type: 'delay'; durationMs: number }
   | { type: 'setFlag'; flag: string; value: boolean }
@@ -377,6 +393,10 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_BattleArena') || isArenaLocalNpc) {
     const arenaSteps = buildBattleArenaInteractionSteps(target, dialogues, playerName)
     if (arenaSteps) return arenaSteps
+  }
+  if (scriptIdForRoute.startsWith('BattleFrontier_ExchangeServiceCorner')) {
+    const exSteps = buildExchangeCornerInteractionSteps(target, dialogues, playerName)
+    if (exSteps) return exSteps
   }
 
   if (target.kind === 'sign') {
