@@ -1,3 +1,4 @@
+import { audioEngine } from '../audio/audioEngine'
 import { PKMN_FIXTURE } from '../battle/adapters/pkmn/fixture'
 import { FAKE_FIXTURE } from '../battle/fake/fixture'
 import type { EngineKind } from '../battle/registry'
@@ -5,6 +6,7 @@ import type { BattleEvent, BattleRequest, Choice, Side } from '../battle/types'
 import { createWorkerEngine } from '../battle/worker/createWorkerEngine'
 import { tileToWorld } from '../logic/coords'
 import { playerVisual } from '../player/playerVisual'
+import { useAudioStore } from '../state/audioStore'
 import { useInteractionStore } from '../state/interactionStore'
 import { useMapStore } from '../state/mapStore'
 import { useNpcStore } from '../state/npcStore'
@@ -65,6 +67,10 @@ export function exposeGameState() {
     npcs: () => useNpcStore.getState().getSnapshot(),
     interaction: () => useInteractionStore.getState(),
     flags: () => ({ ...useNpcStore.getState().flags }),
+    audio: () => ({
+      ...useAudioStore.getState(),
+      engine: audioEngine.getDebugState(),
+    }),
     battleSmoke: (engine?: EngineKind) => runBattleSmoke(engine),
     teleport: (x: number, y: number, elevation?: number) => {
       const map = useMapStore.getState().map

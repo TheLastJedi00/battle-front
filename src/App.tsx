@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { GameCanvas } from './scene/GameCanvas'
 import { useAudioStore } from './state/audioStore'
 import { useMapStore } from './state/mapStore'
+import { AudioControl } from './ui/AudioControl'
 import { DialogueBox } from './ui/DialogueBox'
 
 const DEFAULT_MAP_URL = '/maps/battle-frontier/frontier.json'
@@ -53,6 +54,7 @@ export default function App() {
     <div style={{ width: '100%', height: '100%' }}>
       <Leva hidden={!import.meta.env.DEV} />
       <GameCanvas map={map} />
+      <AudioControl />
       <DialogueBox />
     </div>
   )

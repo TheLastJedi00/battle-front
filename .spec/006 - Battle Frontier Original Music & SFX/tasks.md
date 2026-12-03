@@ -143,7 +143,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Jukebox HD-2D, Controles no Leva, E2E no Chrome & Documentação (`feat/audio-ui-e2e`)
 
-- [ ] **5.1 Criar `src/ui/AudioControl.tsx`, atualizar `DialogueBox.tsx`, Leva (`visualControls.ts`) e `window.__game.audio()`**
+- [x] **5.1 Criar `src/ui/AudioControl.tsx`, atualizar `DialogueBox.tsx`, Leva (`visualControls.ts`) e `window.__game.audio()`**
   - **Criar** `src/ui/AudioControl.tsx`:
     - widget compacto HD-2D fixo no canto inferior esquerdo (`bottom: 16, left: 16, zIndex: 60`, totalmente livre do `Perf` e do `Leva`) com `data-testid="audio-control"`:
       - botão de mudo global (`data-testid="sound-toggle"`) exibindo `AUDIO ON` / `AUDIO OFF` (ou ícone de nota/som + rótulo claro);
@@ -159,7 +159,7 @@ Spec: [context.md](./context.md)
     - expor `audio: () => ({ ...useAudioStore.getState(), engine: audioEngine.getDebugState() })` em `window.__game`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **5.2 Expandir `frontierIntegrity.test.ts` e adicionar suíte E2E de áudio/jukebox/SFX no Chrome**
+- [x] **5.2 Expandir `frontierIntegrity.test.ts` e adicionar suíte E2E de áudio/jukebox/SFX no Chrome**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`:
     - validar `public/audio/pokeemerald/audio-manifest.json`:
       - contém todas as **8 faixas** de música (cada uma com eventos MIDI e `loopEndSec > loopStartSec`);
@@ -171,7 +171,7 @@ Spec: [context.md](./context.md)
     - validar que o manifesto carregou (`window.__game.audio().ready === true`), que o áudio desbloqueia no primeiro gesto (`unlocked === true`), que colidir com parede dispara `wall-hit`, pular ledge dispara `ledge`, e zero erros 404 em `/audio/pokeemerald/` e zero erros de console.
   - **Como verificar:** `npm test` e `npm run e2e` passam 100%.
 
-- [ ] **5.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
+- [x] **5.3 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final completa e merge na release**
   - **Alterar** `AGENTS.md` e `CLAUDE.md`:
     - documentar o pipeline de extração de áudio GBA (`scripts/pokeemerald/extractAudio.ts`), parser M4A (`src/logic/pokeemerald/m4aParser.ts`), motor Web Audio (`src/audio/m4aSynth.ts`, `m4aSequencer.ts`, `audioEngine.ts`), store (`src/state/audioStore.ts`) e widget jukebox (`src/ui/AudioControl.tsx`).
   - **Rodar validação final:** `npm run lint`, `npm test`, `npm run build` e `npm run e2e`, além de abrir `http://localhost:4200` no Chrome para conferir auditiva e visualmente a música da Battle Frontier, troca de faixa na jukebox, pulo de ledge, batida em parede, diálogos, Zigzagoon e Sudowoodo!
