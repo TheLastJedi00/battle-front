@@ -541,7 +541,7 @@ Spec: [context.md](./context.md)
     - registrar `'battle-pyramid': BattlePyramid3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **11.2 Verificar visualmente a Battle Pyramid no Chrome**
+- [x] **11.2 Verificar visualmente a Battle Pyramid no Chrome**
   - Teleportar via `window.__game.teleport(114, 17)` e `(114, 21)`, validar assentamento no terraço `+0.83`, definição dos 5 degraus com normal map, brilho quente das tochas e enquadramento junto à Battle Tower.
 
 ---
