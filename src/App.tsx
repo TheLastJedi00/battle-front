@@ -1,6 +1,7 @@
 import { Leva } from 'leva'
 import { useEffect } from 'react'
 import { buildBattleDomeOnEnterSteps } from './logic/battleDomeScripts'
+import { buildBattlePikeOnEnterSteps } from './logic/battlePikeScripts'
 import { buildBattleTowerOnEnterSteps } from './logic/battleTowerScripts'
 import { GameCanvas } from './scene/GameCanvas'
 import { useAudioStore } from './state/audioStore'
@@ -27,7 +28,9 @@ export default function App() {
       const world = useWorldStore.getState()
       const steps = mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_DOME')
         ? buildBattleDomeOnEnterSteps(mapId, enteredMap.dialogues, world.domeSession, playerName)
-        : buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, world.towerSession, playerName)
+        : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PIKE')
+          ? buildBattlePikeOnEnterSteps(mapId, enteredMap.dialogues, world.pikeSession, playerName)
+          : buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, world.towerSession, playerName)
       if (steps.length > 0) {
         useInteractionStore.getState().runSteps(steps)
       }

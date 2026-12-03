@@ -293,7 +293,12 @@ export function Player({ map }: PlayerProps) {
             (c) => c.x === landedPos.x && c.y === landedPos.y,
           )
           if (hitCoord) {
-            const coordSteps = buildCoordEventSteps(hitCoord.scriptId, map.dialogues, playerName)
+            const coordSteps = buildCoordEventSteps(
+              hitCoord.scriptId,
+              map.dialogues,
+              playerName,
+              useWorldStore.getState().pikeSession,
+            )
             if (coordSteps.length > 0) {
               useInteractionStore.getState().runSteps(coordSteps, usePlayerStore.getState().grid.facing)
             }

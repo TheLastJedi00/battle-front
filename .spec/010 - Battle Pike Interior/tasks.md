@@ -25,7 +25,7 @@ Spec: [context.md](./context.md)
   - Testar `rollPikeThreePaths(seed)` e `getHintTextForRoomType(roomType)` (garantindo correspondência entre a dica do `HintGiver` e a cortina anunciada);
   - Testar Lobby (`Attendant`, `Hiker`, `Twin`, `Beauty`, `RulesBoard`, `ShowResults`), `Corridor` `onEnter`, `ThreePathRoom` (`HintGiver`, `Left/Center/RightRoomWarp`, `NoTurningBack`), `RoomNormal` (eventos de cura, StatusMon, NPC e saída), `RoomWildMons` (`NoTurningBack` + saída) e `RoomFinal` (parabéns + retorno ao Lobby).
 
-- [ ] **2.2 Implementar `battlePikeRooms.ts`, `battlePikeScripts.ts` e `pikeSession` em `worldStore.ts`**
+- [x] **2.2 Implementar `battlePikeRooms.ts`, `battlePikeScripts.ts` e `pikeSession` em `worldStore.ts`**
   - Criar `src/logic/battlePikeRooms.ts` e `src/logic/battlePikeScripts.ts`;
   - Adicionar `pikeSession` (`roomIndex`, `totalRooms`, `paths`, `hintedPath`, `activeRoomType`) em `worldStore.ts` e conectar em `npcScripts.ts` e `App.tsx`.
   - **Como verificar:** `npx vitest run src/logic/battlePikeScripts.test.ts`, `npm run lint` e `npm run build` passam.
