@@ -179,7 +179,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Cena 3D Etapa 1: Mapa da Battle Frontier em atlas, overhead, animações e sombras móveis (`feat/frontier-scene-2d`)
 
-- [ ] **4.1 Gerador de `BufferGeometry` por atlas (teste antes)**
+- [x] **4.1 Gerador de `BufferGeometry` por atlas (teste antes)**
   - **Criar** `src/world/atlasGeometry.test.ts`. Testar que `buildAtlasLayerGeometry(layer, width, height, atlas, yHeight)`:
     - ignora tiles com índice `0` (vazios);
     - gera 4 vértices e 6 índices por tile preenchido;
@@ -188,7 +188,7 @@ Spec: [context.md](./context.md)
   - **Criar** `src/world/atlasGeometry.ts` implementando `buildAtlasLayerGeometry`.
   - **Como verificar:** `atlasGeometry.test.ts` passa.
 
-- [ ] **4.2 Evoluir `Ground.tsx` para atlas com animações de tiles do GBA**
+- [x] **4.2 Evoluir `Ground.tsx` para atlas com animações de tiles do GBA**
   - **Alterar** `src/world/Ground.tsx`:
     - manter o comportamento legado (`InstancedMesh`) quando `!map.atlas`;
     - quando `map.atlas` estiver presente:
@@ -197,19 +197,19 @@ Spec: [context.md](./context.md)
       - no `useFrame`, acompanhar `elapsedTime * 1000`; quando o frame de alguma entrada de `map.atlas.animations` mudar (ex.: água/flores/bandeiras a cada ~266 ms), copiar o retângulo do frame atual do `animUrl` para a célula correspondente no `<canvas>` (incluindo padding de 1 px) e marcar `texture.needsUpdate = true`;
       - descartar geometria e textura no unmount.
 
-- [ ] **4.3 Criar camada superior `OverheadLayer.tsx`**
+- [x] **4.3 Criar camada superior `OverheadLayer.tsx`**
   - **Criar** `src/world/OverheadLayer.tsx`:
     - se `!map.atlas || !map.overhead`, retorna `null`;
     - constrói a geometria de `map.overhead` via `buildAtlasLayerGeometry` em `y = 1.65` (acima da cabeça do jogador de 1×2 tiles, ajustado para projeção 3/4) — ou `y = 0.04` com `renderOrder` adequado para peças que passam sobre o personagem;
     - carrega `map.atlas.overheadUrl` com `NearestFilter` e `SRGBColorSpace`, usando `<meshStandardMaterial map={texture} alphaTest={0.5} transparent={false} />` com `castShadow` e `receiveShadow`.
 
-- [ ] **4.4 Câmera de sombra dinâmica acompanhando o jogador em `Lights.tsx`**
+- [x] **4.4 Câmera de sombra dinâmica acompanhando o jogador em `Lights.tsx`**
   - **Alterar** `src/scene/Lights.tsx`:
     - manter ref para a `directionalLight` e seu `target`;
     - no `useFrame`, calcular o centro de sombra ancorado em `playerVisual`, arredondado ao tamanho de um texel do shadow map (`texelSize = (2 * 25) / 2048`) para eliminar cintilação (*shadow swimming*);
     - posicionar `target` no ponto snappado `(snapX, 0, snapZ)` e a `directionalLight` em `(snapX + sx, sy, snapZ + sz)`, chamando `target.updateMatrixWorld()`.
 
-- [ ] **4.5 Carregar a Battle Frontier no `App.tsx` e `GameCanvas.tsx`**
+- [x] **4.5 Carregar a Battle Frontier no `App.tsx` e `GameCanvas.tsx`**
   - **Alterar** `src/App.tsx`:
     - carregar `/maps/battle-frontier/frontier.json` por padrão (ou `import.meta.env.VITE_MAP_URL || '/maps/battle-frontier/frontier.json'`);
     - se falhar com 404, exibir mensagem orientando rodar `npm run map:import` no terminal.

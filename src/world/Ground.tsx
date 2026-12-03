@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { tileToWorld } from '../logic/coords'
-import type { MapData } from '../logic/types'
+import type { MapAtlasInfo, MapData } from '../logic/types'
 import { loadSpriteTexture, type SpriteKey } from './assets'
+import { buildAtlasLayerGeometry } from './atlasGeometry'
+import { useAnimatedAtlasTexture } from './useAnimatedAtlasTexture'
 
 type GroundLayerProps = {
   tileId: number
@@ -10,7 +12,7 @@ type GroundLayerProps = {
   geometry: THREE.PlaneGeometry
 }
 
-function GroundLayer({ tileId, positions, geometry }: GroundLayerProps) {
+function LegacyGroundLayer({ tileId, positions, geometry }: GroundLayerProps) {
   const meshRef = useRef<THREE.InstancedMesh | null>(null)
   const texture = useMemo(() => loadSpriteTexture(`ground-${tileId}` as SpriteKey), [tileId])
 
@@ -34,11 +36,27 @@ function GroundLayer({ tileId, positions, geometry }: GroundLayerProps) {
   )
 }
 
-type GroundProps = {
-  map: MapData
+function AtlasGround({ map, atlas }: { map: MapData; atlas: MapAtlasInfo }) {
+  const geometry = useMemo(
+    () => buildAtlasLayerGeometry(map.ground, map.width, map.height, atlas, 0),
+    [map.ground, map.width, map.height, atlas],
+  )
+  const texture = useAnimatedAtlasTexture(atlas.groundUrl, atlas, 'ground')
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose()
+    }
+  }, [geometry])
+
+  return (
+    <mesh geometry={geometry} receiveShadow>
+      <meshStandardMaterial map={texture} roughness={0.92} metalness={0.0} />
+    </mesh>
+  )
 }
 
-export function Ground({ map }: GroundProps) {
+function LegacyGround({ map }: { map: MapData }) {
   const geometry = useMemo(() => new THREE.PlaneGeometry(1, 1), [])
 
   useEffect(() => {
@@ -67,8 +85,19 @@ export function Ground({ map }: GroundProps) {
   return (
     <group>
       {groups.map(([tileId, positions]) => (
-        <GroundLayer key={tileId} tileId={tileId} positions={positions} geometry={geometry} />
+        <LegacyGroundLayer key={tileId} tileId={tileId} positions={positions} geometry={geometry} />
       ))}
     </group>
   )
+}
+
+type GroundProps = {
+  map: MapData
+}
+
+export function Ground({ map }: GroundProps) {
+  if (map.atlas) {
+    return <AtlasGround map={map} atlas={map.atlas} />
+  }
+  return <LegacyGround map={map} />
 }
