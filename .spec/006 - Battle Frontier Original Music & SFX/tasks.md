@@ -63,7 +63,7 @@ Spec: [context.md](./context.md)
       - resolve 100% dos voicegroups (incluindo `keysplits/*` e `drumsets/*`) e copia apenas os `.wav` referenciados para `outDir/samples/` e os 2 cries para `outDir/cries/`;
       - garante que `mus_b_frontier` possui eventos MIDI (> 500 eventos) e `loopEndSec > loopStartSec`.
 
-- [ ] **2.2 Implementar `scripts/pokeemerald/extractAudio.ts`, integrar no `import-battle-frontier.ts` e atualizar `.gitignore`**
+- [x] **2.2 Implementar `scripts/pokeemerald/extractAudio.ts`, integrar no `import-battle-frontier.ts` e atualizar `.gitignore`**
   - **Criar** `scripts/pokeemerald/extractAudio.ts`:
     - exportar `FRONTIER_MUSIC_TRACKS`, `FRONTIER_SFX_ENTRIES`, `FRONTIER_CRY_ENTRIES` e `extractBattleFrontierAudio(repoDir, outAudioDir, publicBaseUrl)`;
     - carregar todos os voicegroups necessários (recursivamente resolvendo sub-voicegroups referenciados por `voice_keysplit` e `voice_keysplit_all` em `sound/voicegroups/`, `keysplits/` e `drumsets/`);

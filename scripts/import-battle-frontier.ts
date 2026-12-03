@@ -25,6 +25,7 @@ import {
   loadTileset,
 } from './pokeemerald/buildAtlas'
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
+import { extractBattleFrontierAudio } from './pokeemerald/extractAudio'
 import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
 import { extractAllFrontierProps } from './pokeemerald/extractProps'
 import { extractBattleFrontierScripts } from './pokeemerald/extractScripts'
@@ -393,6 +394,12 @@ function main() {
   const outJsonPath = resolve(outMapDir, 'frontier.json')
   writeFileSync(outJsonPath, `${JSON.stringify(frontierJson)}\n`, 'utf8')
 
+  const audioSummary = extractBattleFrontierAudio(
+    repoDir,
+    resolve('public/audio/pokeemerald'),
+    '/audio/pokeemerald',
+  )
+
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1
     return acc
@@ -409,6 +416,7 @@ function main() {
       `${stitched.warps.length} warps, ${npcs.length} NPCs, ${stitched.signs.length} signs, ` +
       `${Object.keys(dialogues.texts).length} texts / ${Object.keys(dialogues.scripts).length} scripts, ` +
       `${buildings.length} 3D buildings, ${props.length} 3D props (${JSON.stringify(propCounts)}), ` +
+      `audio=${audioSummary.trackCount} BGMs/${audioSummary.sfxCount} SFX/${audioSummary.cryCount} cries/${audioSummary.sampleCount} samples, ` +
       `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
 }
