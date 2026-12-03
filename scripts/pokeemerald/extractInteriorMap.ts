@@ -1063,3 +1063,28 @@ export function extractAllPokeMartInteriors(
     publicMapsBase,
   )
 }
+
+export const LOUNGE7_INTERIOR_SPECS: InteriorExtractSpec[] = [
+  {
+    mapId: 'MAP_BATTLE_FRONTIER_LOUNGE7',
+    mapFolder: 'BattleFrontier_Lounge7',
+    slug: 'lounge-7',
+    defaultSpawn: { x: 4, y: 9 },
+    musicTrack: 'mus_b_tower_rs',
+  },
+]
+
+export function extractAllLounge7Interiors(
+  repoDir: string,
+  outMapsDir: string,
+  outSpritesDir: string,
+  publicMapsBase = '/maps/interiors',
+): InteriorExtractSummary[] {
+  return extractInteriors(
+    repoDir,
+    LOUNGE7_INTERIOR_SPECS,
+    outMapsDir,
+    outSpritesDir,
+    publicMapsBase,
+  )
+}

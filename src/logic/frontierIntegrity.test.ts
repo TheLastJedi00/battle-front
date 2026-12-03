@@ -534,5 +534,17 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(mart.npcs).toHaveLength(4)
     expect(mart.musicTrack).toBe('mus_poke_mart')
     expect(existsSync(resolve('public/sprites/pokeemerald/mart_employee.png'))).toBe(true)
+
+    // Lounge 7 (Move Tutors) — 9x10, 4 NPCs, mus_b_tower_rs
+    const lounge7 = JSON.parse(
+      readFileSync(
+        resolve('public', INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_LOUNGE7.replace(/^\//, '')),
+        'utf8',
+      ),
+    ) as InteriorMapJson
+    expect(lounge7.width).toBe(9)
+    expect(lounge7.height).toBe(10)
+    expect(lounge7.npcs).toHaveLength(4)
+    expect(lounge7.musicTrack).toBe('mus_b_tower_rs')
   })
 })
