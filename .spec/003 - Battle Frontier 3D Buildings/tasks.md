@@ -311,14 +311,14 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Visto de `(19, 20)`, o Battle Dome deve ser inconfundivelmente um estádio coberto futurista-esportivo: cúpula azul-prateada com nervuras bem recortadas sob a luz direcional, tambor sólido assentado no terraço `+0.85` e entrada clara alinhada a `(19, 17)`.
 
-- [ ] **6.1 Implementar componente 3D `BattleDome3D.tsx` seguindo o Prompt Arquitetônico**
+- [x] **6.1 Implementar componente 3D `BattleDome3D.tsx` seguindo o Prompt Arquitetônico**
   - **Criar** `src/world/buildings/BattleDome3D.tsx`:
     - modelar tambor poligonal de 16 lados com contrafortes perimetrais, hemisfério achatado da cúpula (`sphereGeometry` com `phiLength = 2π, thetaLength = π/2`), 8 arcos de nervura estrutural, anel/claraboia emissiva no topo, pórtico frontal saliente com recorte original da entrada e estandartes laterais.
   - **Alterar** `src/world/buildings/registry.ts`:
     - registrar `'battle-dome': BattleDome3D`.
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **6.2 Verificar visualmente o Battle Dome no Chrome**
+- [x] **6.2 Verificar visualmente o Battle Dome no Chrome**
   - Teleportar via `window.__game.teleport(19, 20)` e `(19, 18)`, validar assentamento no terraço `+0.85`, nervuras da cúpula, bloom da claraboia/marquise e alinhamento da porta `(19, 17)`.
 
 ---
