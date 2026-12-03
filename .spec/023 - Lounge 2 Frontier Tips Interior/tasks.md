@@ -15,7 +15,7 @@ Spec: [context.md](./context.md)
 - [x] **1.1 Adicionar `BattleFrontier_Lounge2` e `OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F` ao extrator e registrar warp `(45, 44)` ↔ `(45, 45)`**
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`, `scripts/import-battle-frontier.ts` e `src/logic/interiorMap.ts`.
 
-- [ ] **1.2 Testes TDD e implementação de `src/logic/lounge2Scripts.ts`**
+- [x] **1.2 Testes TDD e implementação de `src/logic/lounge2Scripts.ts`**
   - Testar `FrontierManiac` (dicas das instalações com escolha de tópico + textos originais), `Maniac1`, `Maniac2`, `Maniac3` e `TriathleteF`.
 
 - [ ] **1.3 Expandir `frontierIntegrity.test.ts`, criar `e2e/lounge2.spec.ts` e atualizar docs**

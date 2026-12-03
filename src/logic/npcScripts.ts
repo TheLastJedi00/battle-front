@@ -19,6 +19,7 @@ import {
 } from './battlePyramidScripts'
 import { buildBattleTowerInteractionSteps } from './battleTowerScripts'
 import { buildExchangeCornerInteractionSteps } from './exchangeCornerScripts'
+import { buildLounge2InteractionSteps } from './lounge2Scripts'
 import { buildLounge3InteractionSteps } from './lounge3Scripts'
 import { buildLounge7InteractionSteps } from './lounge7Scripts'
 import { buildPokemonCenterInteractionSteps } from './pokemonCenterScripts'
@@ -451,6 +452,10 @@ export function buildInteractionSteps(
   if (scriptIdForRoute.startsWith('BattleFrontier_Lounge3')) {
     const l3Steps = buildLounge3InteractionSteps(target, dialogues, flags, playerName)
     if (l3Steps) return l3Steps
+  }
+  if (scriptIdForRoute.startsWith('BattleFrontier_Lounge2')) {
+    const l2Steps = buildLounge2InteractionSteps(target, dialogues, flags, playerName)
+    if (l2Steps) return l2Steps
   }
   if (
     scriptIdForRoute === 'Common_EventScript_FindItem' ||
