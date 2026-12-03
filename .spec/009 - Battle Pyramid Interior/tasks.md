@@ -47,12 +47,12 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Integridade, E2E no Chrome & Documentação (`feat/pyramid-tests-docs`)
 
-- [ ] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-pyramid.spec.ts`**
+- [x] **4.1 Expandir `frontierIntegrity.test.ts` e criar `e2e/battle-pyramid.spec.ts`**
   - Validar os 3 interiores + `mus_b_pyramid_top` + `brandon.png` em `frontierIntegrity.test.ts`.
   - Criar `e2e/battle-pyramid.spec.ts` testando no Chrome: entrada/saída por `(114, 14)` ↔ `(114, 15)`, `HintGiver`, `RulesBoard`, `ShowResults`, desafio no `BattlePyramidFloor` (aumento do `lightRadius` ao falar com guia / coletar item + warp pelo portal azul), chegada ao `BattlePyramidTop` (`mus_b_pyramid_top` + `coord_event` com Brandon) e retorno ao Lobby.
   - **Como verificar:** `npm test` e `npm run e2e` passam 100%.
 
-- [ ] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/009-battle-pyramid-interior`**
+- [x] **4.2 Atualizar `AGENTS.md` / `CLAUDE.md`, validação final e merge em `release/009-battle-pyramid-interior`**
 
 ---
 
