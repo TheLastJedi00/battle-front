@@ -8,6 +8,7 @@ The application is a Vite + React + TypeScript project using Three.js (`@react-t
 
 - **Dev server:** `npm run dev` (http://localhost:4200)
 - **Build:** `npm run build`
+- **Deploy build (Vercel):** `npm run build:vercel` (`vercel.json`) runs `map:import` before `build`, because the generated map/sprite assets are gitignored. The `pokeemerald-expansion` clone is pinned to `POKEEMERALD_DEFAULT_REF` in `scripts/pokeemerald/ensureRepo.ts` (override with `POKEEMERALD_REF`)
 - **Unit tests:** `npm test` (watch: `npm run test:watch`)
 - **Single unit test:** `npx vitest run src/logic/grid.test.ts` or `npx vitest run -t "<nome>"`
 - **E2E tests:** `npm run e2e`
