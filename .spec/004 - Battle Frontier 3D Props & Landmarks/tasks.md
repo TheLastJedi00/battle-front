@@ -134,7 +134,7 @@ Spec: [context.md](./context.md)
 > **Critério de Fidelidade Visual:**
 > Ao visitar a Battle Pike `(42, 30)`, o Pokémon Center `(59, 53)` e a Battle Tower `(72, 18)`, as fileiras de sebes, os vasos de madeira com 2 arbustinhos e as moitas redondas devem parecer jardinagem 3D impecável de parque temático HD-2D.
 
-- [ ] **3.1 Implementar `BushesAndHedges3D.tsx` com `InstancedMesh`**
+- [x] **3.1 Implementar `BushesAndHedges3D.tsx` com `InstancedMesh`**
   - **Criar** `src/world/props/BushesAndHedges3D.tsx`:
     - implementar `InstancedMesh` para sebes contínuas (`hedge`), arbustos redondos (`round-bush`) e floreiras de madeira escura com 2 arbustinhos (`potted-shrub`), com texturas pixel-art + normal map Sobel e brisa leve.
   - **Alterar** `src/world/props/WorldProps.tsx`:

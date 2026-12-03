@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import type { PropPlacement } from '../../logic/types'
+import { BushesAndHedges3D } from './BushesAndHedges3D'
 import { sharedWindUniforms } from './propMaterials'
 import { TreesAndPalms3D } from './TreesAndPalms3D'
 
@@ -33,6 +34,12 @@ export function WorldProps({
   return (
     <group name="battle-frontier-props-3d">
       <TreesAndPalms3D
+        props={props}
+        terrainRelief={terrainRelief}
+        normalStrength={normalStrength}
+        windUniforms={sharedWindUniforms}
+      />
+      <BushesAndHedges3D
         props={props}
         terrainRelief={terrainRelief}
         normalStrength={normalStrength}
