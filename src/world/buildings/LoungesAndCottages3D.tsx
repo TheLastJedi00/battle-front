@@ -16,7 +16,17 @@ export function ScottsHouse3D({ building, normalStrength }: BuildingModelProps) 
   const { palette, textures, w, h } = building
 
   const wallTex = useMemo(() => getBuildingSurfaceTextures('plaster', palette, false, 2, 1), [palette])
-  const roofTex = useMemo(() => getBuildingSurfaceTextures('plaster', palette, true, 2, 1.2), [palette])
+  const roofTex = useMemo(
+    () =>
+      getBuildingSurfaceTextures(
+        'plaster',
+        { ...palette, roof: '#f5b878', roofLight: '#ffd29e', roofDark: '#d4874e' },
+        true,
+        2,
+        1.2,
+      ),
+    [palette],
+  )
   const doorTex = useMemo(
     () => (textures.doorUrl ? loadBuildingCutoutTexture(textures.doorUrl) : null),
     [textures.doorUrl],
@@ -117,7 +127,14 @@ export function LoungeCottage3D({ building, normalStrength }: BuildingModelProps
     [palette, w],
   )
   const roofTex = useMemo(
-    () => getBuildingSurfaceTextures('plaster', palette, true, Math.max(2, w / 2), 1.5),
+    () =>
+      getBuildingSurfaceTextures(
+        'plaster',
+        { ...palette, roof: '#f5b878', roofLight: '#ffd29e', roofDark: '#d4874e' },
+        true,
+        Math.max(2, w / 2),
+        1.5,
+      ),
     [palette, w],
   )
   const doorTex = useMemo(

@@ -639,7 +639,7 @@ Spec: [context.md](./context.md)
     - registrar `'scotts-house': ScottsHouse3D`, `'lounge': LoungeCottage3D` e `'artisan-cave': ArtisanCaveEntrance3D` (zero prédios restantes no fallback!).
   - **Como verificar:** `npm run lint` e `npm run build` passam.
 
-- [ ] **13.2 Verificar visualmente Scott's House, Lounges (1–9) e Artisan Cave no Chrome**
+- [x] **13.2 Verificar visualmente Scott's House, Lounges (1–9) e Artisan Cave no Chrome**
   - Teleportar via `window.__game.teleport` para:
     - Scott's House `(44, 7)` (terraço `+0.85`);
     - Lounge 6 `(61, 10)` (terraço `+0.89`) e avenida dos Lounges `(53, 46)`, `(77, 47)`, `(78, 53)`, `(121, 33)`, `(5, 22)`;
