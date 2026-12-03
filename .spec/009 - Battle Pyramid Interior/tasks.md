@@ -22,7 +22,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Gerador de Andar Escuro & Scripts TDD (`feat/pyramid-logic-scripts`)
 
-- [ ] **2.1 Testes TDD em `src/logic/battlePyramidScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/battlePyramidScripts.test.ts` (falhando)**
   - Testar `generatePyramidFloorLayout(floorNumber)` (caminho garantido por BFS do spawn até o portal azul, posicionamento de itens e guias, cálculo de direção cardeal para a escada);
   - Testar `buildBattlePyramidInteractionSteps` para Lobby (`Attendant`, `HintGiver`, `Woman`, `FatMan`, `RulesBoard`, `ShowResults`), guias/itens no `Floor` (aumentam `lightRadius`) e `BattlePyramidTop` (`Attendant` + `coord_event` `BattleBrandon`).
 
