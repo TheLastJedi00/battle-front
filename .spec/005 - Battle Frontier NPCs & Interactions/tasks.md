@@ -231,7 +231,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — UI de Diálogo Emerald, Indicador Flutuante & Controles (`feat/npc-dialogue-ui`)
 
-- [ ] **5.1 Estender `src/player/controls.ts` e integrar interação + travamento de movimento em `src/player/Player.tsx`**
+- [x] **5.1 Estender `src/player/controls.ts` e integrar interação + travamento de movimento em `src/player/Player.tsx`**
   - **Alterar** `src/player/controls.ts`:
     - expandir o union de ações (`ControlAction = Direction | 'interact' | 'cancel'`) mantendo `up`/`down`/`left`/`right` e adicionando:
       - `{ name: 'interact', keys: ['Space', 'Enter', 'KeyE', 'KeyZ'] }`

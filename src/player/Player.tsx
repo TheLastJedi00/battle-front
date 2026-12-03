@@ -8,10 +8,12 @@ import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { Direction, MapData } from '../logic/types'
 import { STEP_DURATION_MS } from '../scene/constants'
+import { useInteractionStore } from '../state/interactionStore'
 import { useNpcStore } from '../state/npcStore'
 import { usePlayerStore } from '../state/playerStore'
 import { createExternalSpriteSheetTexture, loadSpriteTexture } from '../world/assets'
 import { SpriteObject } from '../world/SpriteObject'
+import type { ControlAction } from './controls'
 import { playerVisual } from './playerVisual'
 
 const DIRECTION_ORDER: Direction[] = ['up', 'down', 'left', 'right']
@@ -23,7 +25,7 @@ type PlayerProps = {
 }
 
 export function Player({ map }: PlayerProps) {
-  const { terrainRelief, buildingRelief } = useVisualControls()
+  const { terrainRelief, buildingRelief, soundEnabled } = useVisualControls()
   const reliefRef = useRef({ terrainRelief, buildingRelief })
   const groupRef = useRef<THREE.Group | null>(null)
   const spriteGroupRef = useRef<THREE.Group | null>(null)
@@ -31,15 +33,20 @@ export function Player({ map }: PlayerProps) {
   const stepStartRef = useRef(0)
   const lastDirRef = useRef<Direction | null>(null)
   const textureRef = useRef<THREE.Texture | null>(null)
-  const [subscribeKeys, getKeys] = useKeyboardControls<Direction>()
+  const [subscribeKeys, getKeys] = useKeyboardControls<ControlAction>()
 
   const isFrontier = Boolean(map.atlas)
   const spriteName = import.meta.env.VITE_PLAYER_SPRITE || 'brendan'
+  const playerName = spriteName.toLowerCase() === 'may' ? 'MAY' : 'BRENDAN'
   const heightTiles = isFrontier ? 2 : 1
 
   useEffect(() => {
     reliefRef.current = { terrainRelief, buildingRelief }
   }, [terrainRelief, buildingRelief])
+
+  useEffect(() => {
+    useInteractionStore.getState().setSoundEnabled(soundEnabled)
+  }, [soundEnabled])
 
   const texture = useMemo(() => {
     if (isFrontier) {
@@ -66,6 +73,7 @@ export function Player({ map }: PlayerProps) {
   }, [texture])
 
   useEffect(() => {
+    useInteractionStore.getState().reset()
     useNpcStore.getState().init(map.npcs ?? [])
     usePlayerStore.getState().init(map.spawn, map.spawnElevation)
     const [wx, , wz] = tileToWorld(map.spawn)
@@ -87,16 +95,50 @@ export function Player({ map }: PlayerProps) {
       subscribeKeys(
         (state) => state[dir],
         (pressed) => {
-          if (pressed) {
-            lastDirRef.current = dir
+          if (!pressed) return
+          const interaction = useInteractionStore.getState()
+          if (interaction.active && interaction.mode === 'choice') {
+            if (dir === 'up') interaction.moveChoice(-1)
+            else if (dir === 'down') interaction.moveChoice(1)
+            return
           }
+          lastDirRef.current = dir
         },
       ),
     )
+
+    const unsubInteract = subscribeKeys(
+      (state) => state.interact,
+      (pressed) => {
+        if (!pressed) return
+        const interaction = useInteractionStore.getState()
+        if (interaction.active) {
+          interaction.confirm()
+          return
+        }
+        const player = usePlayerStore.getState()
+        if (player.moving) return
+        interaction.startInteraction(map, player.grid.pos, player.grid.facing, playerName)
+      },
+    )
+
+    const unsubCancel = subscribeKeys(
+      (state) => state.cancel,
+      (pressed) => {
+        if (!pressed) return
+        const interaction = useInteractionStore.getState()
+        if (interaction.active) {
+          interaction.cancel()
+        }
+      },
+    )
+
     return () => {
       unsubs.forEach((unsub) => unsub())
+      unsubInteract()
+      unsubCancel()
     }
-  }, [subscribeKeys])
+  }, [subscribeKeys, map, playerName])
 
   useFrame((state) => {
     const nowMs = performance.now()
@@ -117,7 +159,9 @@ export function Player({ map }: PlayerProps) {
       return null
     }
 
-    if (!store.moving) {
+    const interactionActive = useInteractionStore.getState().active
+
+    if (!store.moving && !interactionActive) {
       const dir = pickPressedDirection()
       if (dir) {
         if (store.step(map, dir)) {
@@ -154,9 +198,11 @@ export function Player({ map }: PlayerProps) {
         current.finishStep()
         jumpY = 0
         isJumping = false
-        const nextDir = pickPressedDirection()
-        if (nextDir && usePlayerStore.getState().step(map, nextDir)) {
-          stepStartRef.current = nowMs
+        if (!useInteractionStore.getState().active) {
+          const nextDir = pickPressedDirection()
+          if (nextDir && usePlayerStore.getState().step(map, nextDir)) {
+            stepStartRef.current = nowMs
+          }
         }
       }
     } else {
