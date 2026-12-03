@@ -664,7 +664,7 @@ Spec: [context.md](./context.md)
     - manter a regressão `window.__game.battleSmoke('pkmn')` verde.
   - **Como verificar:** `npm run e2e` passa 100%.
 
-- [ ] **14.3 Atualizar documentação do projeto (`CLAUDE.md` e `AGENTS.md`)**
+- [x] **14.3 Atualizar documentação do projeto (`CLAUDE.md` e `AGENTS.md`)**
   - **Alterar** `CLAUDE.md` e `AGENTS.md`:
     - documentar `src/world/buildings/` (catálogo modular de construções 3D, `BuildingAnchor`, suporte a override `.glb` em `public/models/buildings/<id>.glb`, `buildingMaterials.ts` híbrido com texturas/paletas do `pokeemerald-expansion`) e `scripts/pokeemerald/extractBuildingTextures.ts`.
   - **Como verificar:** revisão dos arquivos + `npm run lint && npm test && npm run build`.
@@ -695,4 +695,5 @@ Spec: [context.md](./context.md)
 
 | Data | Fase / Task | Alteração | Motivo |
 |---|---|---|---|
-| — | — | Nenhuma alteração registrada ainda. | — |
+| 2026-12-03 | Fase 2 / 2.2 | Criado `src/world/buildings/buildingGeometries.ts` (`createHippedRoofGeometry`, `createGableRoofGeometry`, `createBarrelRoofGeometry`, `createChamferedBoxGeometry`). | Evitar cisalhamento (*shear*) de cilindros escalados não-uniformemente em telhados inclinados e padronizar UVs/normais limpos. |
+| 2026-12-03 | Fases 2–13 | Ajustados footprints no `buildingManifest.ts` (`reception-gate`, `pokemon-center`, `poke-mart`, `ranking-hall`, `scotts-house`, `lounge-1/2/5/8/9`) e fidelidade de silhuetas após inspecionar os recortes reais de `public/sprites/pokeemerald/buildings/*-facade.png`. | Preservar 100% das árvores, bancos e canteiros vizinhos intactos e reproduzir fielmente os designs reais de Pokémon Emerald (ex.: Battle Tower de vidro e tijolos, Battle Dome branco nervurado, Battle Factory zigue-zague amarelo/aço, Battle Pike Seviper com presas/olhos e Lounge 9 como canteiro de flores). |
