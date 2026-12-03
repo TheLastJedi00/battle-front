@@ -34,7 +34,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Cena 3D Laboratorial (`feat/factory-3d-props`)
 
-- [ ] **3.1 Criar `src/world/interiors/BattleFactoryProps3D.tsx` e plugar em `InteriorScene.tsx`**
+- [x] **3.1 Criar `src/world/interiors/BattleFactoryProps3D.tsx` e plugar em `InteriorScene.tsx`**
   - Modelar os 2 balcões metálicos, terminais com tela ciano emissiva (`Bloom`), cápsulas laterais na `PreBattleRoom` e a arena industrial cercada pelos 6 postos de cientistas na `BattleRoom`.
   - **Como verificar:** `npm run lint`, `npm run build` e conferência visual no Chrome nas 3 salas.
 
