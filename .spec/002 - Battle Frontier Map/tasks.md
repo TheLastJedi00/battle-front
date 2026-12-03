@@ -136,7 +136,7 @@ Spec: [context.md](./context.md)
     - ampliar `MapData` com `tileSize?: number`, `overhead?: number[]`, `elevation?: number[]`, `behaviors?: number[]`, `warps?: WarpPoint[]`, `npcs?: NpcPlacement[]`, `atlas?: MapAtlasInfo`, `elevatedObjects?: ElevatedObject[]`, `spawnElevation?: number`;
     - ampliar `PlayerGridState` com `elevation?: number`.
 
-- [ ] **3.2 Testes de elevação e ledges unidirecionais (falhando)**
+- [x] **3.2 Testes de elevação e ledges unidirecionais (falhando)**
   - **Alterar** `src/logic/grid.test.ts`: adicionar suítes testando:
     - `canTransitionElevation(fromElev, toElev)`: permite mesma elevação, permite transição entrando/saindo de `0` (escada/rampa) e permite passagem por elevação `15` (ponte/multi-nível); bloqueia salto direto entre `3` e `4`;
     - `tryMove` com `elevation`: impede andar para tile livre de elevação incompatível e atualiza `state.elevation` ao cruzar tile com `elevation !== 0` (mantendo a elevação atual quando pisa em `0` ou `15`, conforme GBA);
