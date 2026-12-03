@@ -4,14 +4,18 @@ import {
   buildInteractionSteps,
   findInteractionTarget,
   oppositeDirection,
+  type ResultsCardData,
   type ScriptChoiceOption,
   type ScriptStep,
 } from '../logic/npcScripts'
 import type { Direction, MapData, TilePos } from '../logic/types'
+import { triggerCameraShake } from '../scene/cameraFx'
 import { useAudioStore } from './audioStore'
 import { useNpcStore } from './npcStore'
+import { usePlayerStore } from './playerStore'
+import { useWorldStore } from './worldStore'
 
-export type InteractionMode = 'idle' | 'message' | 'choice' | 'busy'
+export type InteractionMode = 'idle' | 'message' | 'choice' | 'results' | 'busy'
 
 type ChoiceStep = Extract<ScriptStep, { type: 'choice' }>
 
@@ -31,6 +35,7 @@ export type InteractionStoreState = {
   pageComplete: boolean
   choices: string[]
   selectedChoice: number
+  resultsCard: ResultsCardData | null
   lockedNpcIds: string[]
   soundEnabled: boolean
   startInteraction: (
@@ -39,6 +44,7 @@ export type InteractionStoreState = {
     playerFacing: Direction,
     playerName: string,
   ) => boolean
+  runSteps: (steps: ScriptStep[], playerFacing?: Direction) => void
   confirm: () => void
   cancel: () => void
   moveChoice: (delta: -1 | 1) => void
@@ -82,6 +88,7 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       pageComplete: false,
       choices: [],
       selectedChoice: 0,
+      resultsCard: null,
       lockedNpcIds: [],
     })
   }
@@ -100,14 +107,15 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
         pageComplete: true,
         choices: step.options.map((o) => o.label),
         selectedChoice: 0,
+        resultsCard: null,
       })
     } else {
-      // Keep the previous message visible beneath the choice box (e.g. Ferry Attendant)
       set({
         active: true,
         mode: 'choice',
         choices: step.options.map((o) => o.label),
         selectedChoice: 0,
+        resultsCard: null,
       })
     }
   }
@@ -159,6 +167,79 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
           npcStore.hideNpc(step.npcId)
           break
         }
+        case 'setNpcVisible': {
+          npcStore.setNpcVisible(step.npcId, step.visible)
+          break
+        }
+        case 'setPlayerVisible': {
+          usePlayerStore.getState().setHidden(!step.visible)
+          break
+        }
+        case 'setTowerSession': {
+          useWorldStore.getState().setTowerSession(step.patch)
+          break
+        }
+        case 'cameraShake': {
+          triggerCameraShake(step.intensity, step.durationMs)
+          set({ active: true, mode: 'busy' })
+          pendingTimer = setTimeout(() => {
+            pendingTimer = null
+            processNextStep()
+          }, step.durationMs)
+          return
+        }
+        case 'moveNpc': {
+          if (step.path.length === 0) break
+          const stepMs = step.stepMs ?? 150
+          const [first, ...rest] = step.path
+          npcStore.moveNpcStep(step.npcId, first, stepMs)
+          if (rest.length > 0) {
+            queue.unshift({ type: 'moveNpc', npcId: step.npcId, path: rest, stepMs })
+          }
+          set({ active: true, mode: 'busy' })
+          pendingTimer = setTimeout(() => {
+            pendingTimer = null
+            processNextStep()
+          }, stepMs + 15)
+          return
+        }
+        case 'movePlayer': {
+          if (step.path.length === 0) break
+          const stepMs = step.stepMs ?? 150
+          const [first, ...rest] = step.path
+          usePlayerStore.getState().scriptedStep(first, stepMs)
+          if (rest.length > 0) {
+            queue.unshift({ type: 'movePlayer', path: rest, stepMs })
+          }
+          set({ active: true, mode: 'busy' })
+          pendingTimer = setTimeout(() => {
+            pendingTimer = null
+            processNextStep()
+          }, stepMs + 15)
+          return
+        }
+        case 'warp': {
+          finishInteraction()
+          void useWorldStore.getState().warpTo({
+            mapId: step.mapId,
+            warpId: step.warpId,
+            x: step.x,
+            y: step.y,
+            facing: step.facing,
+            sfx: step.sfx,
+          })
+          return
+        }
+        case 'showResults': {
+          set({
+            active: true,
+            mode: 'results',
+            resultsCard: step.card,
+            pages: [],
+            choices: [],
+          })
+          return
+        }
         case 'animate': {
           npcStore.setNpcAnimation(step.npcId, {
             kind: step.anim.kind,
@@ -191,6 +272,7 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
             pageComplete: pageLength(pages, 0) === 0,
             choices: [],
             selectedChoice: 0,
+            resultsCard: null,
           })
           return
         }
@@ -206,9 +288,9 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
 
   const pickOption = (option: ScriptChoiceOption, currentChoice: ChoiceStep) => {
     const nextSteps: ScriptStep[] = [...option.steps]
-    if (option.reopenParentChoice && parentChoiceStack.length > 0) {
-      const parentChoice = parentChoiceStack.pop()!
-      nextSteps.push(parentChoice)
+    if (option.reopenParentChoice) {
+      const targetChoice = parentChoiceStack.pop() ?? currentChoice
+      nextSteps.push(targetChoice)
     } else if (option.steps.some((s) => s.type === 'choice')) {
       parentChoiceStack.push(currentChoice)
     }
@@ -227,6 +309,7 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
     pageComplete: false,
     choices: [],
     selectedChoice: 0,
+    resultsCard: null,
     lockedNpcIds: [],
     soundEnabled: true,
 
@@ -244,14 +327,32 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       activeChoiceStep = null
       parentChoiceStack = []
       playGbaSfx('blip')
-      set({ active: true, mode: 'busy', lockedNpcIds: [] })
+      set({ active: true, mode: 'busy', lockedNpcIds: [], resultsCard: null })
       processNextStep()
       return true
+    },
+
+    runSteps(steps, playerFacing = 'up') {
+      if (steps.length === 0) return
+      clearPendingTimer()
+      activePlayerFacing = playerFacing
+      queue = [...steps]
+      activeChoiceStep = null
+      parentChoiceStack = []
+      set({ active: true, mode: 'busy', lockedNpcIds: [], resultsCard: null })
+      processNextStep()
     },
 
     confirm() {
       const state = get()
       if (!state.active || state.mode === 'busy') return
+
+      if (state.mode === 'results') {
+        playGbaSfx('blip')
+        set({ resultsCard: null })
+        processNextStep()
+        return
+      }
 
       if (state.mode === 'message') {
         const total = pageLength(state.pages, state.pageIndex)
@@ -285,8 +386,14 @@ export const useInteractionStore = create<InteractionStoreState>((set, get) => {
       const state = get()
       if (!state.active) return
 
+      if (state.mode === 'results') {
+        playGbaSfx('cancel')
+        set({ resultsCard: null })
+        processNextStep()
+        return
+      }
+
       if (state.mode === 'message') {
-        // B button also speeds up or advances dialogue like in Pokémon Emerald
         get().confirm()
         return
       }

@@ -37,6 +37,7 @@ export function Player({ map }: PlayerProps) {
   const spriteGroupRef = useRef<THREE.Group | null>(null)
   const jumpShadowRef = useRef<THREE.Mesh | null>(null)
   const stepStartRef = useRef(0)
+  const wasMovingRef = useRef(false)
   const lastWallHitRef = useRef(0)
   const lastDirRef = useRef<Direction | null>(null)
   const textureRef = useRef<THREE.Texture | null>(null)
@@ -230,9 +231,17 @@ export function Player({ map }: PlayerProps) {
     let jumpY = 0
     let isJumping = false
 
+    if (current.moving && !wasMovingRef.current) {
+      // Scripted cutscene step started externally via playerStore.scriptedStep()
+      stepStartRef.current = nowMs
+    }
+    wasMovingRef.current = current.moving
+
     if (current.moving) {
       isJumping = current.moveKind === 'jump'
-      const duration = isJumping ? JUMP_DURATION_MS : STEP_DURATION_MS
+      const duration = isJumping
+        ? JUMP_DURATION_MS
+        : (current.scriptedStepDurationMs ?? STEP_DURATION_MS)
       const elapsed = nowMs - stepStartRef.current
       const t = Math.min(1, elapsed / duration)
       const [fx, , fz] = tileToWorld(current.from)
@@ -281,7 +290,10 @@ export function Player({ map }: PlayerProps) {
       playerVisual.set(wx, wy, wz)
     }
 
-    groupRef.current?.position.copy(playerVisual)
+    if (groupRef.current) {
+      groupRef.current.visible = !current.hidden
+      groupRef.current.position.copy(playerVisual)
+    }
     if (spriteGroupRef.current) {
       spriteGroupRef.current.position.y = jumpY
     }

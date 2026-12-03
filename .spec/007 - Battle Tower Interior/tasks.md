@@ -149,7 +149,7 @@ Spec: [context.md](./context.md)
       - **`RulesBoard`:** abre menu multi-tópico (`Battle Tower Basics`, `Pokémon & Items`, `Single / Double / Multi`, `Exit`) com textos oficiais do `pokeemerald-expansion` e opção de voltar ao menu até escolher `Exit`;
       - **`FeelingsMan`, `Woman`, `Boy`, `Reporter` e `Apprentice`:** todos resolvem textos reais e interações completas (incluindo escolha de resposta no `FeelingsMan` e `Reporter` e diálogo do `Apprentice`).
 
-- [ ] **4.2 Implementar `MB_COUNTER`, executor de cutscenes (`interactionStore` + `Player` + `Npcs`) e `ResultsBoard.tsx`**
+- [x] **4.2 Implementar `MB_COUNTER`, executor de cutscenes (`interactionStore` + `Player` + `Npcs`) e `ResultsBoard.tsx`**
   - **Alterar** `src/logic/npcScripts.ts`:
     - atualizar `findInteractionTarget` para estender a busca 1 tile adiante (`pos + 2 * dir`) quando o tile imediatamente à frente tiver behavior igual a `map.behaviorConstants?.MB_COUNTER ?? MB_COUNTER`;
     - adicionar os novos `ScriptStep` declarativos:

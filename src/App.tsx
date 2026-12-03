@@ -5,6 +5,7 @@ import { useAudioStore } from './state/audioStore'
 import { useWorldStore } from './state/worldStore'
 import { AudioControl } from './ui/AudioControl'
 import { DialogueBox } from './ui/DialogueBox'
+import { ResultsBoard } from './ui/ResultsBoard'
 import { TransitionOverlay } from './ui/TransitionOverlay'
 
 const DEFAULT_MAP_URL = '/maps/battle-frontier/frontier.json'
@@ -57,6 +58,7 @@ export default function App() {
       <GameCanvas map={map} />
       <AudioControl />
       <DialogueBox />
+      <ResultsBoard />
       <TransitionOverlay />
     </div>
   )
