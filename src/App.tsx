@@ -2,6 +2,7 @@ import { Leva } from 'leva'
 import { useEffect } from 'react'
 import { buildBattleDomeOnEnterSteps } from './logic/battleDomeScripts'
 import { buildBattleFactoryOnEnterSteps } from './logic/battleFactoryScripts'
+import { buildBattlePalaceOnEnterSteps } from './logic/battlePalaceScripts'
 import { buildBattlePikeOnEnterSteps } from './logic/battlePikeScripts'
 import { buildBattleTowerOnEnterSteps } from './logic/battleTowerScripts'
 import { GameCanvas } from './scene/GameCanvas'
@@ -39,7 +40,14 @@ export default function App() {
                 world.factorySession,
                 playerName,
               )
-            : buildBattleTowerOnEnterSteps(mapId, enteredMap.dialogues, world.towerSession, playerName)
+            : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE')
+              ? buildBattlePalaceOnEnterSteps(mapId, enteredMap.dialogues, playerName)
+              : buildBattleTowerOnEnterSteps(
+                  mapId,
+                  enteredMap.dialogues,
+                  world.towerSession,
+                  playerName,
+                )
       if (steps.length > 0) {
         useInteractionStore.getState().runSteps(steps)
       }

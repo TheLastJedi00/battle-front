@@ -21,11 +21,11 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Scripts TDD & Cutscenes Zen (`feat/palace-scripts`)
 
-- [ ] **2.1 Testes TDD em `src/logic/battlePalaceScripts.test.ts` (falhando)**
+- [x] **2.1 Testes TDD em `src/logic/battlePalaceScripts.test.ts` (falhando)**
   - Testar Singles/Doubles attendants no Lobby (`CHALLENGE` → `LV. 50`/`OPEN LEVEL` → warp `BattlePalaceCorridor`), `ShowSinglesResults`, `ShowDoublesResults`, `RulesBoard` multi-tópico (incluindo explicação de Naturezas) e os 4 visitantes (`BlackBelt`, `Maniac`, `Man`, `Beauty`);
   - Testar `buildBattlePalaceOnEnterSteps` para `Corridor` (escolta pelo jardim até `BattleRoom`) e `BattleRoom` (entrada com `Dusclops`/`Azurill` + retorno ao Lobby).
 
-- [ ] **2.2 Implementar `src/logic/battlePalaceScripts.ts` e conectar em `npcScripts.ts`/`App.tsx`**
+- [x] **2.2 Implementar `src/logic/battlePalaceScripts.ts` e conectar em `npcScripts.ts`/`App.tsx`**
   - Adicionar `palaceSession` em `worldStore.ts`, roteamento de scripts `BattleFrontier_BattlePalace*` e overrides de `LOCALID_PALACE_BATTLE_PLAYER` / `OPPONENT` em `Npcs.tsx`.
   - **Como verificar:** `npx vitest run src/logic/battlePalaceScripts.test.ts`, `npm run lint` e `npm run build` passam.
 
