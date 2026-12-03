@@ -12,6 +12,7 @@ import { BattlePyramidProps3D } from './BattlePyramidProps3D'
 import { BattleTowerProps3D } from './BattleTowerProps3D'
 import { ExchangeProps3D } from './ExchangeProps3D'
 import { PokemonCenterProps3D } from './PokemonCenterProps3D'
+import { PokeMartProps3D } from './PokeMartProps3D'
 import { RankingHallProps3D } from './RankingHallProps3D'
 import { ReceptionGateProps3D } from './ReceptionGateProps3D'
 import { ScottsHouseProps3D } from './ScottsHouseProps3D'
@@ -74,6 +75,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const isScottsHouse = map.id === 'MAP_BATTLE_FRONTIER_SCOTTS_HOUSE'
   const isArtisanCave = Boolean(map.id?.startsWith('MAP_ARTISAN_CAVE'))
   const isPokemonCenter = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_POKEMON_CENTER'))
+  const isPokeMart = map.id === 'MAP_BATTLE_FRONTIER_MART'
   const isPyramidDarkFloor = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR'
   const isPyramidTop = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP'
 
@@ -196,6 +198,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {isScottsHouse && <ScottsHouseProps3D map={map} />}
       {isArtisanCave && <ArtisanCaveProps3D map={map} />}
       {isPokemonCenter && <PokemonCenterProps3D map={map} />}
+      {isPokeMart && <PokeMartProps3D />}
     </group>
   )
 }
