@@ -425,5 +425,15 @@ describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () 
     expect(palaceLobby.signs).toHaveLength(3)
     expect(existsSync(resolve('public/sprites/pokeemerald/spenser.png'))).toBe(true)
     expect(existsSync(resolve('public/sprites/pokeemerald/azurill.png'))).toBe(true)
+
+    // BattleArena 3 rooms + greta.png
+    const arenaLobbyPath = resolve(
+      'public',
+      INTERIOR_MAP_URLS.MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY.replace(/^\//, ''),
+    )
+    const arenaLobby = JSON.parse(readFileSync(arenaLobbyPath, 'utf8')) as InteriorMapJson
+    expect(arenaLobby.npcs).toHaveLength(5)
+    expect(arenaLobby.signs).toHaveLength(2)
+    expect(existsSync(resolve('public/sprites/pokeemerald/greta.png'))).toBe(true)
   })
 })
