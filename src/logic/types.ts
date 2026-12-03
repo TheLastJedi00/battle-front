@@ -125,6 +125,35 @@ export type BuildingPlacement = {
   glbUrl?: string
 }
 
+export type PropKind =
+  | 'palm-tree'
+  | 'round-tree'
+  | 'hedge'
+  | 'round-bush'
+  | 'potted-shrub'
+  | 'small-rock'
+  | 'rock-mound'
+  | 'flower-patch'
+  | 'flower-planter'
+  | 'flag'
+  | 'signpost'
+  | 'bench'
+  | 'entrance-arch'
+  | 'arena-arch'
+
+export type PropPlacement = {
+  id: string
+  kind: PropKind
+  variant?: string
+  x: number
+  y: number
+  w: number
+  h: number
+  baseY: number
+  rotation?: number
+  textureUrl?: string
+}
+
 export type MapData = {
   width: number
   height: number
@@ -144,6 +173,7 @@ export type MapData = {
   atlas?: MapAtlasInfo
   elevatedObjects?: ElevatedObject[]
   buildings?: BuildingPlacement[]
+  props?: PropPlacement[]
   spawn: TilePos
   spawnElevation?: number
 }

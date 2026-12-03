@@ -46,7 +46,7 @@ Spec: [context.md](./context.md)
     - ignora células que estejam dentro de `buildingRects` (footprints da Spec 003);
     - retorna `clearTiles` contendo exatamente os tiles de base + copa/overhead que devem ser limpos no chão.
 
-- [ ] **1.2 Implementar `src/logic/propCatalog.ts` e estender `MapData` / `frontierMap.ts`**
+- [x] **1.2 Implementar `src/logic/propCatalog.ts` e estender `MapData` / `frontierMap.ts`**
   - **Alterar** `src/logic/types.ts`:
     - adicionar `PropKind` (`'palm-tree' | 'round-tree' | 'hedge' | 'round-bush' | 'potted-shrub' | 'small-rock' | 'rock-mound' | 'flower-patch' | 'flower-planter' | 'flag' | 'signpost' | 'bench' | 'entrance-arch' | 'arena-arch'`), `PropPlacement` (`id`, `kind`, `variant?`, `x`, `y`, `w`, `h`, `baseY`, `rotation?`, `textureUrl?`);
     - adicionar `props?: PropPlacement[]` em `MapData`.
