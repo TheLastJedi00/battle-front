@@ -6,10 +6,30 @@ import {
   FOG_COLOR,
   FOG_DENSITY,
   LIGHT_DEFAULTS,
+  RELIEF_DEFAULTS,
 } from '../scene/constants'
+import type { TextureMode } from '../world/terrainTextures'
 
 export function useVisualControls() {
   return useControls({
+    'Relevo 3D': folder({
+      terrainRelief: { value: RELIEF_DEFAULTS.terrainRelief, min: 0, max: 2, step: 0.05 },
+      buildingRelief: { value: RELIEF_DEFAULTS.buildingRelief, min: 0, max: 1.5, step: 0.05 },
+      normalStrength: { value: RELIEF_DEFAULTS.normalStrength, min: 0, max: 3, step: 0.1 },
+      textureMode: {
+        value: RELIEF_DEFAULTS.textureMode as TextureMode,
+        options: {
+          'Mesclado (GBA + Recriado)': 'blended' as TextureMode,
+          'Recriado (Pixel Art 3D)': 'recreated' as TextureMode,
+          'Original GBA': 'original' as TextureMode,
+        },
+      },
+      grassTufts: { value: RELIEF_DEFAULTS.grassTufts },
+      buildings3D: { value: RELIEF_DEFAULTS.buildings3D },
+      buildingScaleY: { value: RELIEF_DEFAULTS.buildingScaleY, min: 0.5, max: 1.5, step: 0.05 },
+      props3D: { value: RELIEF_DEFAULTS.props3D },
+      windStrength: { value: RELIEF_DEFAULTS.windStrength, min: 0, max: 2, step: 0.1 },
+    }),
     Luz: folder({
       sunIntensity: { value: LIGHT_DEFAULTS.sunIntensity, min: 0, max: 5, step: 0.05 },
       ambient: { value: LIGHT_DEFAULTS.ambient, min: 0, max: 2, step: 0.05 },

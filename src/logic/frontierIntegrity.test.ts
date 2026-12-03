@@ -1,0 +1,189 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { DIRECTION_VECTORS } from './grid'
+
+const FRONTIER_JSON_PATH = resolve('public/maps/battle-frontier/frontier.json')
+const HAS_IMPORTED_MAP = existsSync(FRONTIER_JSON_PATH)
+
+type RawFrontierJson = {
+  version: number
+  width: number
+  height: number
+  spawn: { x: number; y: number }
+  spawnElevation: number
+  overhead: number[]
+  blocked: boolean[]
+  elevation: number[]
+  behaviors: number[]
+  behaviorConstants: {
+    MB_JUMP_EAST: number
+    MB_JUMP_WEST: number
+    MB_JUMP_NORTH: number
+    MB_JUMP_SOUTH: number
+  }
+  warps: { x: number; y: number; destMap: string; destWarpId: number }[]
+  npcs: { id: string; x: number; y: number; spriteKey: string }[]
+  buildings?: {
+    id: string
+    kind: string
+    baseY: number
+    palette: { roof: string; wall: string; dark: string }
+    textures: { facadeUrl?: string; doorUrl?: string; signUrl?: string }
+  }[]
+  props?: {
+    id: string
+    kind: string
+    x: number
+    y: number
+    w: number
+    h: number
+    baseY: number
+  }[]
+  atlas: {
+    animations: { atlasIndex: number; frames: { x: number; y: number }[] }[]
+  }
+}
+
+describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () => {
+  const data = HAS_IMPORTED_MAP
+    ? (JSON.parse(readFileSync(FRONTIER_JSON_PATH, 'utf8')) as RawFrontierJson)
+    : (null as unknown as RawFrontierJson)
+
+  it('possui dimensões completas West+East, animações, NPCs e warps das 7 instalações', () => {
+    expect(data.version).toBe(2)
+    expect(data.width).toBeGreaterThan(80)
+    expect(data.height).toBeGreaterThan(50)
+    expect(data.npcs.length).toBeGreaterThan(20)
+    expect(data.atlas.animations.length).toBeGreaterThan(0)
+
+    const destMaps = new Set(data.warps.map((w) => w.destMap))
+    const facilities = [
+      'MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY',
+    ]
+    for (const facility of facilities) {
+      expect(destMaps.has(facility), `missing warp for ${facility}`).toBe(true)
+    }
+  })
+
+  it('spawn está livre e BFS com elevação alcança todas as 7 instalações em West e East', () => {
+    const idx = (x: number, y: number) => y * data.width + x
+    expect(data.blocked[idx(data.spawn.x, data.spawn.y)]).toBe(false)
+
+    const canElev = (fromE: number, toE: number) =>
+      fromE === toE || fromE === 0 || toE === 0 || fromE === 15 || toE === 15
+
+    const visited = new Set<string>()
+    const queue: { x: number; y: number; elev: number }[] = [
+      { x: data.spawn.x, y: data.spawn.y, elev: data.spawnElevation },
+    ]
+    visited.add(`${data.spawn.x},${data.spawn.y},${data.spawnElevation}`)
+    const reachedCoords = new Set<string>([`${data.spawn.x},${data.spawn.y}`])
+
+    while (queue.length > 0) {
+      const curr = queue.shift()!
+      for (const delta of Object.values(DIRECTION_VECTORS)) {
+        const nx = curr.x + delta.x
+        const ny = curr.y + delta.y
+        if (nx < 0 || nx >= data.width || ny < 0 || ny >= data.height) continue
+        const ni = idx(nx, ny)
+        if (data.blocked[ni]) continue
+        const toElev = data.elevation[ni]
+        if (!canElev(curr.elev, toElev)) continue
+        const nextElev = toElev === 0 || toElev === 15 ? curr.elev : toElev
+        const stateKey = `${nx},${ny},${nextElev}`
+        if (!visited.has(stateKey)) {
+          visited.add(stateKey)
+          reachedCoords.add(`${nx},${ny}`)
+          queue.push({ x: nx, y: ny, elev: nextElev })
+        }
+      }
+    }
+
+    const facilities = [
+      'MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_PALACE_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY',
+      'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY',
+    ]
+
+    for (const facility of facilities) {
+      const warp = data.warps.find((w) => w.destMap === facility)!
+      const adjacentReached =
+        reachedCoords.has(`${warp.x},${warp.y}`) ||
+        reachedCoords.has(`${warp.x},${warp.y + 1}`) ||
+        reachedCoords.has(`${warp.x},${warp.y - 1}`) ||
+        reachedCoords.has(`${warp.x + 1},${warp.y}`) ||
+        reachedCoords.has(`${warp.x - 1},${warp.y}`)
+      expect(adjacentReached, `facility ${facility} at (${warp.x},${warp.y}) should be reachable`).toBe(
+        true,
+      )
+    }
+  })
+
+  it('exporta todas as 24 construções 3D com texturas extraídas, paletas válidas e sem buracos -1.10', () => {
+    expect(data.warps.length).toBe(25)
+    expect(data.buildings?.length).toBe(24)
+
+    for (const b of data.buildings ?? []) {
+      expect(b.baseY, `building ${b.id} should not sit in a -1.10 pit`).toBeGreaterThan(-1.0)
+      expect(b.palette.roof).toMatch(/^#[0-9a-f]{6}$/i)
+      expect(b.palette.wall).toMatch(/^#[0-9a-f]{6}$/i)
+      expect(b.textures.facadeUrl).toBeTruthy()
+      expect(b.textures.doorUrl).toBeTruthy()
+      const facadeDisk = resolve('public', b.textures.facadeUrl!.replace(/^\//, ''))
+      const doorDisk = resolve('public', b.textures.doorUrl!.replace(/^\//, ''))
+      expect(existsSync(facadeDisk), `missing ${facadeDisk}`).toBe(true)
+      expect(existsSync(doorDisk), `missing ${doorDisk}`).toBe(true)
+    }
+  })
+
+  it('exporta props 3D completos, texturas de bandeira/placa e corredores livres sob os arcos', () => {
+    const props = data.props ?? []
+    expect(props.length).toBeGreaterThan(400)
+
+    const byKind = props.reduce<Record<string, number>>((acc, p) => {
+      acc[p.kind] = (acc[p.kind] ?? 0) + 1
+      return acc
+    }, {})
+
+    expect(byKind['entrance-arch']).toBe(3)
+    expect(byKind['arena-arch']).toBe(1)
+    expect(byKind['palm-tree']).toBeGreaterThan(50)
+    expect(byKind['round-tree']).toBeGreaterThan(5)
+    expect(byKind['hedge']).toBeGreaterThan(50)
+    expect(byKind['round-bush']).toBeGreaterThan(20)
+    expect(byKind['potted-shrub']).toBeGreaterThan(4)
+    expect(byKind['small-rock']).toBeGreaterThan(5)
+    expect(byKind['rock-mound']).toBeGreaterThanOrEqual(4)
+    expect(byKind['flower-patch']).toBeGreaterThan(100)
+    expect(byKind['flower-planter']).toBeGreaterThanOrEqual(4)
+    expect(byKind['flag']).toBeGreaterThan(15)
+    expect(byKind['signpost']).toBeGreaterThan(4)
+    expect(byKind['bench']).toBeGreaterThan(4)
+
+    // Pass-under corridors under the 3 entrance arches (x=26, y=48..60) & Battle Arena arch (x=95, y=36..38)
+    for (let y = 48; y <= 60; y++) {
+      const i = y * data.width + 26
+      expect(data.blocked[i], `entrance arch corridor (26,${y}) must stay walkable`).toBe(false)
+      expect(data.overhead[i], `entrance arch corridor (26,${y}) must clear old 2D overhead`).toBe(0)
+    }
+    for (let y = 36; y <= 38; y++) {
+      const i = y * data.width + 95
+      expect(data.blocked[i], `Battle Arena arch corridor (95,${y}) must stay walkable`).toBe(false)
+      expect(data.overhead[i], `Battle Arena arch corridor (95,${y}) must clear old 2D overhead`).toBe(0)
+    }
+
+    expect(existsSync(resolve('public/sprites/pokeemerald/props/frontier-flag.png'))).toBe(true)
+    expect(existsSync(resolve('public/sprites/pokeemerald/props/frontier-sign.png'))).toBe(true)
+  })
+})
