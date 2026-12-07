@@ -115,7 +115,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 4 — Balcões 3D unificados (`feat/interior-counters-3d`)
 
-- [ ] **4.1 Builder de blocos de balcão (TDD)**
+- [x] **4.1 Builder de blocos de balcão (TDD)**
   - **Alterar** `src/world/interiors/interiorStructureGeometry.test.ts` (antes): `buildBlockGeometry(cellsBySegment, map, height)`:
     - um segmento de 3 células gera a face superior em `y = height` com os UVs dos slots originais, a face frontal (sul) com os UVs da linha mais ao sul esticados na altura, e laterais/fundo com um grupo de material separado (`groups[1]`);
     - células com vizinho do mesmo segmento não geram face lateral interna.
