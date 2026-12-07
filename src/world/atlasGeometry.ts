@@ -1,6 +1,23 @@
 import * as THREE from 'three'
 import type { MapAtlasInfo } from '../logic/types'
 
+export type SlotUv = { u0: number; u1: number; vTop: number; vBot: number }
+
+/** UV rectangle of an atlas slot (inside its padding), V flipped for three.js. */
+export function slotUv(slot: number, atlas: MapAtlasInfo): SlotUv {
+  const stride = atlas.tilePx + atlas.paddingPx * 2
+  const atlasW = atlas.cols * stride
+  const atlasH = atlas.rows * stride
+  const cx = slot % atlas.cols
+  const cy = Math.floor(slot / atlas.cols)
+  return {
+    u0: (cx * stride + atlas.paddingPx) / atlasW,
+    u1: (cx * stride + atlas.paddingPx + atlas.tilePx) / atlasW,
+    vTop: 1 - (cy * stride + atlas.paddingPx) / atlasH,
+    vBot: 1 - (cy * stride + atlas.paddingPx + atlas.tilePx) / atlasH,
+  }
+}
+
 export function buildAtlasLayerGeometry(
   layer: number[],
   width: number,
@@ -19,23 +36,13 @@ export function buildAtlasLayerGeometry(
   const uvs = new Float32Array(tileCount * 4 * 2)
   const indices = new Uint32Array(tileCount * 6)
 
-  const stride = atlas.tilePx + atlas.paddingPx * 2
-  const atlasW = atlas.cols * stride
-  const atlasH = atlas.rows * stride
-
   let quad = 0
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const slot = layer[y * width + x]
       if (!slot || slot <= 0) continue
 
-      const cx = slot % atlas.cols
-      const cy = Math.floor(slot / atlas.cols)
-
-      const u0 = (cx * stride + atlas.paddingPx) / atlasW
-      const u1 = (cx * stride + atlas.paddingPx + atlas.tilePx) / atlasW
-      const vTop = 1 - (cy * stride + atlas.paddingPx) / atlasH
-      const vBot = 1 - (cy * stride + atlas.paddingPx + atlas.tilePx) / atlasH
+      const { u0, u1, vTop, vBot } = slotUv(slot, atlas)
 
       const vBase = quad * 4
       const pBase = vBase * 3

@@ -91,7 +91,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Paredes de fundo 3D e piso corrigido (`feat/interior-walls-3d`)
 
-- [ ] **3.1 Builders de geometria (TDD)**
+- [x] **3.1 Builders de geometria (TDD)**
   - **Criar** `src/world/interiors/interiorStructureGeometry.test.ts` (antes):
     - `buildInteriorFloorLayer(ground, structure)`: troca `wall`/`counter`/`furniture` por `floorFillSlot` e `void` por `0`.
     - `buildWallFacadeGeometry(layer, map, structure, offset)`: uma coluna com `wallHeights = 3` gera 3 quads verticais em `z = 3` (borda com o piso), de `y = 0..3`; a linha 2 fica na base e a linha 0 no topo; a normal aponta para `+z`; os UVs são os mesmos que `buildAtlasLayerGeometry` daria para o slot; colunas com altura 0 não geram vértices; paredes internas geram o quad na sua própria borda sul.
