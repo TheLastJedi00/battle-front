@@ -529,6 +529,38 @@ function main() {
     resolve('public/maps/interiors'),
     outSpritesDir,
   )
+  const allInteriors = [
+    ...towerInteriors,
+    ...domeInteriors,
+    ...pyramidInteriors,
+    ...pikeInteriors,
+    ...factoryInteriors,
+    ...palaceInteriors,
+    ...arenaInteriors,
+    ...exchangeInteriors,
+    ...gateInteriors,
+    ...rankingInteriors,
+    ...scottInteriors,
+    ...caveInteriors,
+    ...pokeCenterInteriors,
+    ...martInteriors,
+    ...lounge7Interiors,
+    ...lounge3Interiors,
+    ...lounge2Interiors,
+    ...lounge1Interiors,
+    ...lounge5Interiors,
+    ...lounge6Interiors,
+    ...lounges489Interiors,
+  ]
+  console.table(
+    allInteriors.map((i) => ({
+      slug: i.slug,
+      size: `${i.width}x${i.height}`,
+      wallCells: i.structure.walls,
+      counters: i.structure.counters,
+      furniture: i.structure.furniture,
+    })),
+  )
   const totalInteriors =
     towerInteriors.length +
     domeInteriors.length +

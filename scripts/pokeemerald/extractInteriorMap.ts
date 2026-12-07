@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { classifyInteriorStructure } from '../../src/logic/interiorStructure'
 import { parseBehaviorsHeader, parseMapBin } from '../../src/logic/pokeemerald/metatiles'
+import { INTERIOR_STRUCTURE_MANIFEST } from './interiorStructureManifest'
 import type {
   CoordEvent,
   InteriorMapJson,
@@ -306,6 +308,7 @@ export type InteriorExtractSummary = {
   npcCount: number
   warpCount: number
   signCount: number
+  structure: { walls: number; counters: number; furniture: number }
   outJsonPath: string
 }
 
@@ -471,6 +474,23 @@ export function extractInteriors(
     const spawnElev =
       cells[spec.defaultSpawn.y * layout.width + spec.defaultSpawn.x]?.elevation ?? 3
 
+    // Spec 028: classify walls/counters/furniture for 3D rendering (collision untouched)
+    const structure = classifyInteriorStructure({
+      width: layout.width,
+      height: layout.height,
+      ground: atlas.groundGrid,
+      blocked: cells.map((c) => c.collision !== 0),
+      behaviors: atlas.behaviors,
+      mbCounter: behaviorDefs.MB_COUNTER ?? 0x80,
+      seeds: [
+        ...warps.map((w) => ({ x: w.x, y: w.y })),
+        { ...spec.defaultSpawn },
+        ...npcs.map((n) => ({ x: n.x, y: n.y })),
+      ],
+      voidSlots: atlas.voidSlots,
+      overrides: INTERIOR_STRUCTURE_MANIFEST[spec.slug],
+    })
+
     const interiorJson: InteriorMapJson = {
       version: 1,
       id: spec.mapId,
@@ -508,6 +528,7 @@ export function extractInteriors(
         paddingPx: atlas.paddingPx,
         animations: [],
       },
+      structure,
     }
 
     const outJsonPath = resolve(outMapsDir, `${spec.slug}.json`)
@@ -521,6 +542,11 @@ export function extractInteriors(
       npcCount: npcs.length,
       warpCount: warps.length,
       signCount: signs.length,
+      structure: {
+        walls: structure.cellKinds.filter((k) => k === 'wall').length,
+        counters: structure.counters.length,
+        furniture: structure.furniture.length,
+      },
       outJsonPath,
     })
   }

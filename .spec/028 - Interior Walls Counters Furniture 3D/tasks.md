@@ -74,7 +74,7 @@ Spec: [context.md](./context.md)
     - `furniture` com `kind`/`height` para estantes, PCs, máquinas, plantas, estátuas e pilares de cada mapa. Componentes sem entrada ficam `generic`.
   - **Como preencher:** gerar um relatório temporário em `scratchpad` com a grade de classificação automática de cada mapa (`#`/`.`/`C`/`F`/`W`) e conferir com o PNG do atlas. Esse relatório não é commitado.
 
-- [ ] **2.3 Extrator grava `structure` nos 47 JSONs**
+- [x] **2.3 Extrator grava `structure` nos 47 JSONs**
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`: depois de `buildSingleMapAtlas`, montar as `seeds` (warps + `spec.defaultSpawn` + NPCs), chamar `classifyInteriorStructure` com `atlas.voidSlots` e `INTERIOR_STRUCTURE_MANIFEST[spec.slug]`, e gravar o resultado em `interiorJson.structure`. Registrar no `InteriorExtractSummary` as contagens `walls`, `counters` e `furniture`.
   - **Alterar** `scripts/import-battle-frontier.ts`: logar a tabela de contagens por mapa.
   - **Como verificar:** `npm run map:import` e os 47 arquivos de `public/maps/interiors/*.json` contêm `structure`.
