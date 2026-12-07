@@ -38,7 +38,7 @@ Spec: [context.md](./context.md)
     - `floorFillSlot` é o slot mais frequente entre as células `floor` alcançáveis.
     - A função é pura: não muta `blocked`, `behaviors` nem `ground`.
 
-- [ ] **1.3 Implementar `classifyInteriorStructure`**
+- [x] **1.3 Implementar `classifyInteriorStructure`**
   - **Criar** `src/logic/interiorStructure.ts`:
     - `export function computeReachable(width, height, blocked, seeds: TilePos[]): boolean[]`: BFS em 4-vizinhança a partir de warps, spawn e posições de NPC (os tiles dos NPCs entram como semente, mas não como passáveis para atravessar).
     - `export function classifyInteriorStructure(input: { width; height; ground: number[]; blocked: boolean[]; behaviors: number[]; mbCounter: number; seeds: TilePos[]; voidSlots: number[]; overrides?: InteriorStructureOverrides }): InteriorStructure`, aplicando em ordem:
