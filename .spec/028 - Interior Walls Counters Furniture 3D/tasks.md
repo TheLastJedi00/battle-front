@@ -25,7 +25,7 @@ Spec: [context.md](./context.md)
     - Adicionar `export type InteriorStructureOverrides = { noBackWall?: boolean; wallRows?: number[]; wallCells?: TilePos[]; floorCells?: TilePos[]; receptionDesks?: TilePos[]; furniture?: { at: TilePos; kind: FurnitureKind; height?: number }[] }`.
     - Adicionar o campo opcional `structure?: InteriorStructure` em `MapData` e em `InteriorMapJson`, mantendo `version: 1`.
 
-- [ ] **1.2 Testes do classificador (TDD, antes da implementação)**
+- [x] **1.2 Testes do classificador (TDD, antes da implementação)**
   - **Criar** `src/logic/interiorStructure.test.ts` com mapas sintéticos pequenos (helper `makeGrid(rows: string[])`, em que `#` é bloqueado, `.` é piso, `C` é `MB_COUNTER`, `0` é slot vazio e `W` é warp):
     - Linhas superiores 100% bloqueadas viram `wall` e `wallHeights[x]` é igual ao número de linhas.
     - Linha 0 livre mas inalcançável (layout do `battle-palace-lobby`) vira `wall`.
