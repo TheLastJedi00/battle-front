@@ -104,7 +104,12 @@ describe('buildWallFacadeGeometry', () => {
     const uvOf = (q: number) => {
       const us = [0, 1, 2, 3].map((k) => uv.getX(q * 4 + k))
       const vs = [0, 1, 2, 3].map((k) => uv.getY(q * 4 + k))
-      return { u0: Math.min(...us), u1: Math.max(...us), vBot: Math.min(...vs), vTop: Math.max(...vs) }
+      return {
+        u0: Math.min(...us),
+        u1: Math.max(...us),
+        vBot: Math.min(...vs),
+        vTop: Math.max(...vs),
+      }
     }
     const base = slotUv(3, ATLAS)
     const top = slotUv(1, ATLAS)
@@ -157,7 +162,14 @@ describe('buildWallCapGeometry', () => {
 describe('buildBlockGeometry', () => {
   // 3x2 map, one counter segment of 3 cells on row 0, slots 1..3
   const layer = [1, 2, 3, 9, 9, 9]
-  const segment = { cells: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }], height: 0.9 }
+  const segment = {
+    cells: [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 2, y: 0 },
+    ],
+    height: 0.9,
+  }
 
   it('builds top faces at the block height and front faces with the original slot UVs', () => {
     const geom = buildBlockGeometry(layer, 3, [segment], ATLAS)

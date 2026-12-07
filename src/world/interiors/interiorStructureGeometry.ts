@@ -183,7 +183,8 @@ export function buildBlockGeometry(
       const slot = layer[c.y * width + c.x]
       const hasArt = Boolean(slot && slot > 0)
       if (hasArt || !isOverlay) tops.push({ ...c, slot: hasArt ? slot : 0 })
-      if (!has(c.x, c.y + 1) && (hasArt || !isOverlay)) fronts.push({ ...c, slot: hasArt ? slot : 0 })
+      if (!has(c.x, c.y + 1) && (hasArt || !isOverlay))
+        fronts.push({ ...c, slot: hasArt ? slot : 0 })
     }
     for (const t of tops) {
       pushQuad(

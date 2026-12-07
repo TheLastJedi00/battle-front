@@ -1,7 +1,11 @@
 import { useEffect, useMemo } from 'react'
 import type { MapAtlasInfo, MapData } from '../../logic/types'
 import { useAnimatedAtlasTexture } from '../useAnimatedAtlasTexture'
-import { buildWallCapGeometry, buildWallFacadeGeometry, findWallFacades } from './interiorStructureGeometry'
+import {
+  buildWallCapGeometry,
+  buildWallFacadeGeometry,
+  findWallFacades,
+} from './interiorStructureGeometry'
 
 type Props = {
   map: MapData

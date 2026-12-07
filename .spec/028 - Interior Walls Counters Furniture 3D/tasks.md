@@ -121,7 +121,7 @@ Spec: [context.md](./context.md)
     - células com vizinho do mesmo segmento não geram face lateral interna.
   - **Alterar** `src/world/interiors/interiorStructureGeometry.ts`: implementar `buildBlockGeometry`, reutilizado pelos balcões e pelos móveis.
 
-- [ ] **4.2 `InteriorCounters3D` com paleta por facility**
+- [x] **4.2 `InteriorCounters3D` com paleta por facility**
   - **Criar** `src/world/interiors/InteriorCounters3D.tsx`: recebe `map` e `palette: { trim: string; side: string }`. O material 0 usa o atlas `ground` e o material 1 usa a cor `side`. Adiciona um friso de acabamento (`trim`) de 0.04 de altura no topo de cada segmento.
   - **Alterar** `src/world/interiors/InteriorScene.tsx`: adicionar `COUNTER_PALETTES` por facility (Tower mármore/dourado, Dome, Factory, Exchange, Reception Gate, Mart azul, Pokémon Center vermelho/branco e padrão) e montar `<InteriorCounters3D />` quando `structure.counters.length > 0`.
 
@@ -186,3 +186,4 @@ Spec: [context.md](./context.md)
 - **Task 2.2 (teste do manifesto):** os limites das coordenadas são validados contra os JSONs gerados em `public/maps/interiors/` (mesma fonte de `INTERIOR_MAP_URLS`), e não contra `layouts.json` do vendor.
 - **Task 2.4:** o teste compara `blocked` e `elevation` com o `map.bin` original. `behaviors` não é comparado com o vendor, porque exigiria decodificar os tilesets dentro do teste; ele continua coberto pelo teste existente de `MB_COUNTER` e pelo fato de a Spec 028 não alterar `buildSingleMapAtlas.behaviors`.
 - **Task 3.4 (adicionado):** NPCs posicionados em células `wall` ficavam escondidos atrás da fachada vertical (ex.: plateia da `battle-dome-battle-room` nas linhas 1–2). Foram criados `projectOntoFacade` + `FACADE_SPRITE_OFFSET` em `src/logic/interiorStructure.ts` (com teste), e `src/world/Npcs.tsx` passou a desenhar esses NPCs no plano da fachada, elevados conforme a linha. O jogador nunca fica em célula `wall` (células alcançáveis são `floor`), então `Player.tsx` não mudou.
+- **Task 4.2:** a renderização dos blocos ficou num componente compartilhado `src/world/interiors/InteriorBlocks3D.tsx`, usado por `InteriorCounters3D` e `InteriorFurniture3D` (geometria texturizada + overlay overhead), para evitar duplicação.

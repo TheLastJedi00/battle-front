@@ -11,6 +11,11 @@ import { BattlePikeProps3D } from './BattlePikeProps3D'
 import { BattlePyramidProps3D } from './BattlePyramidProps3D'
 import { BattleTowerProps3D } from './BattleTowerProps3D'
 import { ExchangeProps3D } from './ExchangeProps3D'
+import {
+  InteriorCounters3D,
+  type CounterPalette,
+  DEFAULT_COUNTER_PALETTE,
+} from './InteriorCounters3D'
 import { InteriorWalls3D } from './InteriorWalls3D'
 import { LoungeProps3D } from './LoungeProps3D'
 import { PokemonCenterProps3D } from './PokemonCenterProps3D'
@@ -28,6 +33,59 @@ const INTERIOR_WALL_PALETTE: BuildingPalette = {
   trim: '#e4be5c',
   accent: '#3e7ec4',
   dark: '#25374c',
+}
+
+/** Per-facility finishing of the unified 3D counters (Spec 028). */
+const COUNTER_PALETTES: { match: (id: string) => boolean; palette: CounterPalette }[] = [
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_BATTLE_TOWER'),
+    palette: { trim: '#e4be5c', side: '#cfd8e3' },
+  },
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_BATTLE_DOME'),
+    palette: { trim: '#d94b3b', side: '#9aa7b8' },
+  },
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_BATTLE_FACTORY'),
+    palette: { trim: '#f2c230', side: '#7d8590' },
+  },
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PYRAMID'),
+    palette: { trim: '#e0b040', side: '#5a4a3a' },
+  },
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PIKE'),
+    palette: { trim: '#f0c040', side: '#8a2a3a' },
+  },
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE'),
+    palette: { trim: '#e8c060', side: '#7a2f2a' },
+  },
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_BATTLE_ARENA'),
+    palette: { trim: '#c83530', side: '#6b4a2f' },
+  },
+  {
+    match: (id) => id === 'MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER',
+    palette: { trim: '#e4be5c', side: '#3e6ea4' },
+  },
+  {
+    match: (id) => id === 'MAP_BATTLE_FRONTIER_RECEPTION_GATE',
+    palette: { trim: '#e4be5c', side: '#8c96a3' },
+  },
+  {
+    match: (id) => id === 'MAP_BATTLE_FRONTIER_MART',
+    palette: { trim: '#7fb2e5', side: '#2f5f9e' },
+  },
+  {
+    match: (id) => id.startsWith('MAP_BATTLE_FRONTIER_POKEMON_CENTER'),
+    palette: { trim: '#e04848', side: '#e9e4dc' },
+  },
+]
+
+function counterPaletteFor(mapId: string | undefined): CounterPalette {
+  if (!mapId) return DEFAULT_COUNTER_PALETTE
+  return COUNTER_PALETTES.find((p) => p.match(mapId))?.palette ?? DEFAULT_COUNTER_PALETTE
 }
 
 type InteriorSceneProps = {
@@ -102,13 +160,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       : isPyramidTop
         ? 0.95
         : 0.85
-  const dirIntensity = isPyramidDarkFloor
-    ? 0.08
-    : isArtisanCave
-      ? 0.92
-      : isPyramidTop
-        ? 1.55
-        : 1.35
+  const dirIntensity = isPyramidDarkFloor ? 0.08 : isArtisanCave ? 0.92 : isPyramidTop ? 1.55 : 1.35
 
   return (
     <group>
@@ -155,11 +207,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       </mesh>
 
       {/* West perimeter wall */}
-      <mesh
-        position={[-wallThickness / 2, wallHeight / 2, centerZ]}
-        receiveShadow
-        castShadow
-      >
+      <mesh position={[-wallThickness / 2, wallHeight / 2, centerZ]} receiveShadow castShadow>
         <boxGeometry args={[wallThickness, wallHeight, map.height]} />
         <meshStandardMaterial
           map={sideWallTex.map}
@@ -191,6 +239,9 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       </mesh>
 
       {hasStructure && <InteriorWalls3D map={map} />}
+      {hasStructure && (map.structure?.counters.length ?? 0) > 0 && (
+        <InteriorCounters3D map={map} palette={counterPaletteFor(map.id)} />
+      )}
 
       {isBattleTower && <BattleTowerProps3D map={map} />}
       {isBattleDome && <BattleDomeProps3D map={map} />}
