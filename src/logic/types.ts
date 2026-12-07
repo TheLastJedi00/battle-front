@@ -206,6 +206,62 @@ export type CoordEvent = {
   scriptId: string
 }
 
+export type InteriorCellKind = 'floor' | 'wall' | 'counter' | 'furniture' | 'void'
+
+export type FurnitureKind =
+  | 'table'
+  | 'shelf'
+  | 'machine'
+  | 'pc'
+  | 'plant'
+  | 'statue'
+  | 'pillar'
+  | 'generic'
+
+export const FURNITURE_DEFAULT_HEIGHT: Record<FurnitureKind, number> = {
+  table: 0.6,
+  shelf: 1.6,
+  machine: 1.2,
+  pc: 1.0,
+  plant: 0.9,
+  statue: 1.4,
+  pillar: 2.4,
+  generic: 0.75,
+}
+
+export type InteriorFurniture = {
+  id: string
+  kind: FurnitureKind
+  height: number
+  cells: TilePos[]
+  minX: number
+  minY: number
+  maxX: number
+  maxY: number
+}
+
+export type InteriorCounterSegment = {
+  cells: TilePos[]
+  height: number
+}
+
+export type InteriorStructure = {
+  cellKinds: InteriorCellKind[]
+  wallHeights: number[]
+  counters: InteriorCounterSegment[]
+  furniture: InteriorFurniture[]
+  floorFillSlot: number
+}
+
+export type InteriorStructureOverrides = {
+  noBackWall?: boolean
+  wallRows?: number[]
+  wallCells?: TilePos[]
+  floorCells?: TilePos[]
+  receptionDesks?: TilePos[]
+  furniture?: { at: TilePos; kind: FurnitureKind; height?: number }[]
+}
+
 export type InteriorMapJson = {
   version: 1
   id: string
@@ -229,6 +285,7 @@ export type InteriorMapJson = {
   coordEvents: CoordEvent[]
   dialogues: DialogueDatabase
   atlas: MapAtlasInfo
+  structure?: InteriorStructure
 }
 
 export type MapData = {
@@ -260,6 +317,7 @@ export type MapData = {
   props?: PropPlacement[]
   spawn: TilePos
   spawnElevation?: number
+  structure?: InteriorStructure
 }
 
 export type PlayerGridState = {

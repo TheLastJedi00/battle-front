@@ -97,6 +97,12 @@ export function parseInteriorMap(json: InteriorMapJson): MapData {
     )
   }
 
+  if (json.structure && json.structure.cellKinds.length !== total) {
+    throw new Error(
+      `Invalid interior structure for ${json.id}: cellKinds has ${json.structure.cellKinds.length} cells, expected ${total}`,
+    )
+  }
+
   return {
     id: json.id,
     name: json.name,
@@ -140,6 +146,21 @@ export function parseInteriorMap(json: InteriorMapJson): MapData {
     spawn: { ...json.spawn },
     spawnElevation:
       json.spawnElevation ?? json.elevation[json.spawn.y * json.width + json.spawn.x] ?? 3,
+    structure: json.structure
+      ? {
+          cellKinds: [...json.structure.cellKinds],
+          wallHeights: [...json.structure.wallHeights],
+          counters: json.structure.counters.map((c) => ({
+            height: c.height,
+            cells: c.cells.map((p) => ({ ...p })),
+          })),
+          furniture: json.structure.furniture.map((f) => ({
+            ...f,
+            cells: f.cells.map((p) => ({ ...p })),
+          })),
+          floorFillSlot: json.structure.floorFillSlot,
+        }
+      : undefined,
   }
 }
 
