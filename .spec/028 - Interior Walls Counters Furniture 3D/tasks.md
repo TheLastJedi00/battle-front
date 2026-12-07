@@ -137,7 +137,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 5 — Móveis 3D (`feat/interior-furniture-3d`)
 
-- [ ] **5.1 `InteriorFurniture3D`**
+- [x] **5.1 `InteriorFurniture3D`**
   - **Criar** `src/world/interiors/InteriorFurniture3D.tsx`: agrupa `structure.furniture` por `height` e gera um `buildBlockGeometry` mesclado por grupo, com o material 0 no atlas `ground` e o material 1 na cor média do atlas. A arte `overhead` das células do móvel é aplicada numa segunda face frontal a `+0.01`. Usa `castShadow` e `receiveShadow`.
   - **Alterar** `src/world/interiors/InteriorScene.tsx`: montar `<InteriorFurniture3D map={map} />` quando `structure.furniture.length > 0`.
 
@@ -189,3 +189,4 @@ Spec: [context.md](./context.md)
 - **Task 4.2:** a renderização dos blocos ficou num componente compartilhado `src/world/interiors/InteriorBlocks3D.tsx`, usado por `InteriorCounters3D` e `InteriorFurniture3D` (geometria texturizada + overlay overhead), para evitar duplicação.
 - **Task 4.3:** `ExchangeProps3D.tsx` e `ReceptionGateProps3D.tsx` só continham os balcões duplicados. Foram **removidos**, junto com as montagens em `InteriorScene.tsx`, em vez de ficarem como componentes vazios. Com isso, a auditoria da Task 5.3 cobre 13 arquivos `*Props3D.tsx`, e não 15.
 - **Task 5.2:** o limite de altura considera piso imediatamente ao **norte** do móvel, e não ao sul como estava no plano. Com a câmera 3/4 olhando do sul, o bloco esconde o que está atrás dele (norte); o que está ao sul fica sempre à frente. O limite **não** é aplicado às fachadas de parede, porque atrás delas só há células `wall` (nunca andáveis) e reduzi-las cortaria a arte original.
+- **Task 5.1:** a cor das laterais dos móveis usa a mesma `side` da paleta da facility (`COUNTER_PALETTES`), e não a cor média do atlas. Isso evita decodificar a imagem no runtime e mantém balcões e móveis da mesma sala coerentes.

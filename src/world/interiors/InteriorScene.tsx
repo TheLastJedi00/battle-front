@@ -15,6 +15,7 @@ import {
   type CounterPalette,
   DEFAULT_COUNTER_PALETTE,
 } from './InteriorCounters3D'
+import { InteriorFurniture3D } from './InteriorFurniture3D'
 import { InteriorWalls3D } from './InteriorWalls3D'
 import { LoungeProps3D } from './LoungeProps3D'
 import { PokemonCenterProps3D } from './PokemonCenterProps3D'
@@ -237,6 +238,9 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {hasStructure && <InteriorWalls3D map={map} />}
       {hasStructure && (map.structure?.counters.length ?? 0) > 0 && (
         <InteriorCounters3D map={map} palette={counterPaletteFor(map.id)} />
+      )}
+      {hasStructure && (map.structure?.furniture.length ?? 0) > 0 && (
+        <InteriorFurniture3D map={map} sideColor={counterPaletteFor(map.id).side} />
       )}
 
       {isBattleTower && <BattleTowerProps3D map={map} />}
