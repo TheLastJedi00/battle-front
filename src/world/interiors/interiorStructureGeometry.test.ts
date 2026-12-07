@@ -3,6 +3,7 @@ import type { InteriorCellKind, InteriorStructure, MapAtlasInfo } from '../../lo
 import { slotUv } from '../atlasGeometry'
 import {
   buildInteriorFloorLayer,
+  buildBlockGeometry,
   buildInteriorOverheadLayer,
   buildWallCapGeometry,
   buildWallFacadeGeometry,
@@ -103,7 +104,12 @@ describe('buildWallFacadeGeometry', () => {
     const uvOf = (q: number) => {
       const us = [0, 1, 2, 3].map((k) => uv.getX(q * 4 + k))
       const vs = [0, 1, 2, 3].map((k) => uv.getY(q * 4 + k))
-      return { u0: Math.min(...us), u1: Math.max(...us), vBot: Math.min(...vs), vTop: Math.max(...vs) }
+      return {
+        u0: Math.min(...us),
+        u1: Math.max(...us),
+        vBot: Math.min(...vs),
+        vTop: Math.max(...vs),
+      }
     }
     const base = slotUv(3, ATLAS)
     const top = slotUv(1, ATLAS)
@@ -150,5 +156,59 @@ describe('buildWallCapGeometry', () => {
     expect(ys.every((y) => Math.abs(y - 2) < 1e-6)).toBe(true)
     expect(Math.min(...zs)).toBeCloseTo(1.7)
     expect(Math.max(...zs)).toBeCloseTo(2)
+  })
+})
+
+describe('buildBlockGeometry', () => {
+  // 3x2 map, one counter segment of 3 cells on row 0, slots 1..3
+  const layer = [1, 2, 3, 9, 9, 9]
+  const segment = {
+    cells: [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 2, y: 0 },
+    ],
+    height: 0.9,
+  }
+
+  it('builds top faces at the block height and front faces with the original slot UVs', () => {
+    const geom = buildBlockGeometry(layer, 3, [segment], ATLAS)
+    const pos = geom.getAttribute('position')
+    const uv = geom.getAttribute('uv')
+    expect(geom.groups).toHaveLength(2)
+    const textured = geom.groups[0]
+    // 3 tops + 3 fronts = 6 textured quads
+    expect(textured.count).toBe(6 * 6)
+
+    const tops = [0, 1, 2].map((q) => [0, 1, 2, 3].map((k) => pos.getY(q * 4 + k)))
+    for (const ys of tops) for (const y of ys) expect(y).toBeCloseTo(0.9)
+
+    // first top quad uses slot 1 UVs
+    const top0u = [0, 1, 2, 3].map((k) => uv.getX(k))
+    expect(Math.min(...top0u)).toBeCloseTo(slotUv(1, ATLAS).u0)
+
+    // fronts stand at z = 1 (south edge of row 0), from y 0 to 0.9
+    const front = 3
+    const zs = [0, 1, 2, 3].map((k) => pos.getZ(front * 4 + k))
+    const ys = [0, 1, 2, 3].map((k) => pos.getY(front * 4 + k))
+    for (const z of zs) expect(z).toBeCloseTo(1)
+    expect(Math.min(...ys)).toBeCloseTo(0)
+    expect(Math.max(...ys)).toBeCloseTo(0.9)
+  })
+
+  it('puts side/back faces in a second material group and skips internal faces', () => {
+    const geom = buildBlockGeometry(layer, 3, [segment], ATLAS)
+    // sides: west of x=0, east of x=2, and 3 north faces = 5 quads
+    expect(geom.groups[1].count).toBe(5 * 6)
+    expect(geom.groups[1].materialIndex).toBe(1)
+  })
+
+  it('offsets every face outwards by `offset` (overhead art layer)', () => {
+    const geom = buildBlockGeometry([0, 2, 0, 9, 9, 9], 3, [segment], ATLAS, 0.01)
+    const pos = geom.getAttribute('position')
+    // only cell (1,0) has art: 1 top + 1 front textured quads, sides are not emitted for overlays
+    expect(geom.groups[0].count).toBe(2 * 6)
+    expect(geom.groups[1].count).toBe(0)
+    expect(pos.getY(0)).toBeCloseTo(0.91)
   })
 })

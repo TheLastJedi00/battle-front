@@ -1,28 +1,6 @@
 export function PokeMartProps3D() {
   return (
     <group>
-      {/* Blue Poké Mart L-shaped counter around Clerk at (1, 3) */}
-      <group position={[2.5, 0, 3.25]}>
-        <mesh position={[0, 0.42, 0]} castShadow receiveShadow>
-          <boxGeometry args={[0.8, 0.84, 2.5]} />
-          <meshStandardMaterial color="#f1f5f9" roughness={0.55} />
-        </mesh>
-        <mesh position={[0, 0.88, 0]}>
-          <boxGeometry args={[0.88, 0.14, 2.6]} />
-          <meshStandardMaterial color="#2563eb" roughness={0.42} />
-        </mesh>
-      </group>
-      <group position={[1.35, 0, 4.5]}>
-        <mesh position={[0, 0.42, 0]} castShadow receiveShadow>
-          <boxGeometry args={[2.3, 0.84, 0.8]} />
-          <meshStandardMaterial color="#f1f5f9" roughness={0.55} />
-        </mesh>
-        <mesh position={[0, 0.88, 0]}>
-          <boxGeometry args={[2.4, 0.14, 0.88]} />
-          <meshStandardMaterial color="#2563eb" roughness={0.42} />
-        </mesh>
-      </group>
-
       {/* Center aisle merchandise gondola at (6..7, 4..6) */}
       <group position={[7.0, 0, 5.5]}>
         <mesh position={[0, 0.65, 0]} castShadow receiveShadow>
