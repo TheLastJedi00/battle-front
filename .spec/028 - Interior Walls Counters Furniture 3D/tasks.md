@@ -105,7 +105,7 @@ Spec: [context.md](./context.md)
 - [x] **3.3 `InteriorWalls3D`**
   - **Criar** `src/world/interiors/InteriorWalls3D.tsx`: usa `useAnimatedAtlasTexture` (mesmo atlas e modo `'original'` do `Ground`) para os atlas `ground` e `overhead`. Monta 2 meshes de fachada (ground e overhead a `+0.01` em `z`, `transparent`, `alphaTest 0.5`) e 1 mesh da tampa (`#1b2433`). Usa `useMemo` sobre `map.structure`, faz `dispose` no unmount, e as fachadas usam `receiveShadow`.
 
-- [ ] **3.4 `InteriorScene` com fachadas e parede procedural recuada**
+- [x] **3.4 `InteriorScene` com fachadas e parede procedural recuada**
   - **Alterar** `src/world/interiors/InteriorScene.tsx`:
     - Com `map.structure`: montar `<InteriorWalls3D map={map} />`. Mover a parede norte procedural para `z = -wallThickness / 2 - 0.02`, com altura `max(wallHeights) + 0.4`, e alinhar a moldura ao novo topo. As paredes oeste e leste continuam como hoje.
     - Sem `structure`: manter o comportamento atual.
@@ -185,3 +185,4 @@ Spec: [context.md](./context.md)
 - **Task 2.2 (detecção de void):** `buildSingleMapAtlas` passou a usar `computeInteriorVoidSlots`: o slot só é void se o ground estiver vazio ou preto **e** o overhead também estiver vazio. A arte da `battle-pyramid-top` fica toda no overhead.
 - **Task 2.2 (teste do manifesto):** os limites das coordenadas são validados contra os JSONs gerados em `public/maps/interiors/` (mesma fonte de `INTERIOR_MAP_URLS`), e não contra `layouts.json` do vendor.
 - **Task 2.4:** o teste compara `blocked` e `elevation` com o `map.bin` original. `behaviors` não é comparado com o vendor, porque exigiria decodificar os tilesets dentro do teste; ele continua coberto pelo teste existente de `MB_COUNTER` e pelo fato de a Spec 028 não alterar `buildSingleMapAtlas.behaviors`.
+- **Task 3.4 (adicionado):** NPCs posicionados em células `wall` ficavam escondidos atrás da fachada vertical (ex.: plateia da `battle-dome-battle-room` nas linhas 1–2). Foram criados `projectOntoFacade` + `FACADE_SPRITE_OFFSET` em `src/logic/interiorStructure.ts` (com teste), e `src/world/Npcs.tsx` passou a desenhar esses NPCs no plano da fachada, elevados conforme a linha. O jogador nunca fica em célula `wall` (células alcançáveis são `floor`), então `Player.tsx` não mudou.

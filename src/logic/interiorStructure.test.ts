@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { classifyInteriorStructure, computeReachable } from './interiorStructure'
+import {
+  classifyInteriorStructure,
+  computeReachable,
+  FACADE_SPRITE_OFFSET,
+  projectOntoFacade,
+} from './interiorStructure'
 import type { InteriorStructureOverrides, TilePos } from './types'
 
 const MB_COUNTER = 0x80
@@ -200,5 +205,16 @@ describe('classifyInteriorStructure', () => {
     const snapshot = JSON.stringify([input.blocked, input.behaviors, input.ground])
     classifyInteriorStructure(input)
     expect(JSON.stringify([input.blocked, input.behaviors, input.ground])).toBe(snapshot)
+  })
+})
+
+describe('projectOntoFacade', () => {
+  it('lifts a sprite on a wall cell onto the facade plane in front of the run', () => {
+    const { result } = makeGrid(['###', '###', '###', '.W.'])
+    const s = result()
+    expect(projectOntoFacade(s, 3, 4, 1, 0)).toEqual({ lift: 2, z: 3 + FACADE_SPRITE_OFFSET })
+    expect(projectOntoFacade(s, 3, 4, 1, 2)).toEqual({ lift: 0, z: 3 + FACADE_SPRITE_OFFSET })
+    expect(projectOntoFacade(s, 3, 4, 1, 3)).toBeNull()
+    expect(projectOntoFacade(s, 3, 4, 9, 9)).toBeNull()
   })
 })
