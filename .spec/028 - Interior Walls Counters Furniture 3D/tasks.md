@@ -79,7 +79,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `scripts/import-battle-frontier.ts`: logar a tabela de contagens por mapa.
   - **Como verificar:** `npm run map:import` e os 47 arquivos de `public/maps/interiors/*.json` contêm `structure`.
 
-- [ ] **2.4 Integridade estrutural dos 47 interiores**
+- [x] **2.4 Integridade estrutural dos 47 interiores**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`: novo `it('classifica a estrutura 3D dos 47 interiores sem alterar a lógica')` que, para cada JSON:
     - verifica que `structure` existe e que `cellKinds.length === width*height`;
     - exige `max(wallHeights) > 0`, exceto em mapas com `noBackWall`;
@@ -184,3 +184,4 @@ Spec: [context.md](./context.md)
   - `receptionDesks` só se aplica a células bloqueadas, para nunca cobrir piso andável.
 - **Task 2.2 (detecção de void):** `buildSingleMapAtlas` passou a usar `computeInteriorVoidSlots`: o slot só é void se o ground estiver vazio ou preto **e** o overhead também estiver vazio. A arte da `battle-pyramid-top` fica toda no overhead.
 - **Task 2.2 (teste do manifesto):** os limites das coordenadas são validados contra os JSONs gerados em `public/maps/interiors/` (mesma fonte de `INTERIOR_MAP_URLS`), e não contra `layouts.json` do vendor.
+- **Task 2.4:** o teste compara `blocked` e `elevation` com o `map.bin` original. `behaviors` não é comparado com o vendor, porque exigiria decodificar os tilesets dentro do teste; ele continua coberto pelo teste existente de `MB_COUNTER` e pelo fato de a Spec 028 não alterar `buildSingleMapAtlas.behaviors`.
