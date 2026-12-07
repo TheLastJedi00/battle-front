@@ -91,21 +91,21 @@ Spec: [context.md](./context.md)
 
 ## Fase 3 — Paredes de fundo 3D e piso corrigido (`feat/interior-walls-3d`)
 
-- [ ] **3.1 Builders de geometria (TDD)**
+- [x] **3.1 Builders de geometria (TDD)**
   - **Criar** `src/world/interiors/interiorStructureGeometry.test.ts` (antes):
     - `buildInteriorFloorLayer(ground, structure)`: troca `wall`/`counter`/`furniture` por `floorFillSlot` e `void` por `0`.
     - `buildWallFacadeGeometry(layer, map, structure, offset)`: uma coluna com `wallHeights = 3` gera 3 quads verticais em `z = 3` (borda com o piso), de `y = 0..3`; a linha 2 fica na base e a linha 0 no topo; a normal aponta para `+z`; os UVs são os mesmos que `buildAtlasLayerGeometry` daria para o slot; colunas com altura 0 não geram vértices; paredes internas geram o quad na sua própria borda sul.
     - `buildWallCapGeometry(structure, width)`: tampa horizontal no topo de cada fachada.
   - **Criar** `src/world/interiors/interiorStructureGeometry.ts` com as três funções. Reutilizar o cálculo de UV extraindo de `src/world/atlasGeometry.ts` um helper exportado `slotUv(slot, atlas)` (**alterar** `atlasGeometry.ts` sem mudar o comportamento atual).
 
-- [ ] **3.2 Piso interior sem arte duplicada**
+- [x] **3.2 Piso interior sem arte duplicada**
   - **Alterar** `src/world/Ground.tsx`: quando `map.kind === 'interior' && map.structure`, gerar `flatFallback` a partir de `buildInteriorFloorLayer(map.ground, map.structure)` em vez de `map.ground`. Sem `structure`, o comportamento atual não muda.
   - **Alterar** `src/world/OverheadLayer.tsx`: em interiores com `structure`, omitir os quads `overhead` das células `wall`/`counter`/`furniture`, que passam a ser desenhados nas faces 3D.
 
-- [ ] **3.3 `InteriorWalls3D`**
+- [x] **3.3 `InteriorWalls3D`**
   - **Criar** `src/world/interiors/InteriorWalls3D.tsx`: usa `useAnimatedAtlasTexture` (mesmo atlas e modo `'original'` do `Ground`) para os atlas `ground` e `overhead`. Monta 2 meshes de fachada (ground e overhead a `+0.01` em `z`, `transparent`, `alphaTest 0.5`) e 1 mesh da tampa (`#1b2433`). Usa `useMemo` sobre `map.structure`, faz `dispose` no unmount, e as fachadas usam `receiveShadow`.
 
-- [ ] **3.4 `InteriorScene` com fachadas e parede procedural recuada**
+- [x] **3.4 `InteriorScene` com fachadas e parede procedural recuada**
   - **Alterar** `src/world/interiors/InteriorScene.tsx`:
     - Com `map.structure`: montar `<InteriorWalls3D map={map} />`. Mover a parede norte procedural para `z = -wallThickness / 2 - 0.02`, com altura `max(wallHeights) + 0.4`, e alinhar a moldura ao novo topo. As paredes oeste e leste continuam como hoje.
     - Sem `structure`: manter o comportamento atual.
@@ -185,3 +185,4 @@ Spec: [context.md](./context.md)
 - **Task 2.2 (detecção de void):** `buildSingleMapAtlas` passou a usar `computeInteriorVoidSlots`: o slot só é void se o ground estiver vazio ou preto **e** o overhead também estiver vazio. A arte da `battle-pyramid-top` fica toda no overhead.
 - **Task 2.2 (teste do manifesto):** os limites das coordenadas são validados contra os JSONs gerados em `public/maps/interiors/` (mesma fonte de `INTERIOR_MAP_URLS`), e não contra `layouts.json` do vendor.
 - **Task 2.4:** o teste compara `blocked` e `elevation` com o `map.bin` original. `behaviors` não é comparado com o vendor, porque exigiria decodificar os tilesets dentro do teste; ele continua coberto pelo teste existente de `MB_COUNTER` e pelo fato de a Spec 028 não alterar `buildSingleMapAtlas.behaviors`.
+- **Task 3.4 (adicionado):** NPCs posicionados em células `wall` ficavam escondidos atrás da fachada vertical (ex.: plateia da `battle-dome-battle-room` nas linhas 1–2). Foram criados `projectOntoFacade` + `FACADE_SPRITE_OFFSET` em `src/logic/interiorStructure.ts` (com teste), e `src/world/Npcs.tsx` passou a desenhar esses NPCs no plano da fachada, elevados conforme a linha. O jogador nunca fica em célula `wall` (células alcançáveis são `floor`), então `Player.tsx` não mudou.

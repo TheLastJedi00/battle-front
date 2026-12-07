@@ -11,6 +11,7 @@ import { BattlePikeProps3D } from './BattlePikeProps3D'
 import { BattlePyramidProps3D } from './BattlePyramidProps3D'
 import { BattleTowerProps3D } from './BattleTowerProps3D'
 import { ExchangeProps3D } from './ExchangeProps3D'
+import { InteriorWalls3D } from './InteriorWalls3D'
 import { LoungeProps3D } from './LoungeProps3D'
 import { PokemonCenterProps3D } from './PokemonCenterProps3D'
 import { PokeMartProps3D } from './PokeMartProps3D'
@@ -63,6 +64,12 @@ export function InteriorScene({ map }: InteriorSceneProps) {
 
   const centerX = map.width / 2
   const centerZ = map.height / 2
+  // Spec 028: with a classified structure the GBA wall art stands up as facades, so the
+  // procedural north wall moves behind them and grows to their tallest column.
+  const hasStructure = Boolean(map.structure)
+  const maxFacade = map.structure ? Math.max(0, ...map.structure.wallHeights) : 0
+  const northWallHeight = hasStructure ? Math.max(wallHeight, maxFacade + 0.4) : wallHeight
+  const northWallZ = hasStructure ? -wallThickness / 2 - 0.02 : -wallThickness / 2
   const isBattleTower = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_TOWER'))
   const isBattleDome = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_DOME'))
   const isBattlePyramid = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PYRAMID'))
@@ -131,12 +138,8 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       )}
 
       {/* Perimeter 3D walls (North, West, East; South open for unobstructed 3/4 camera) */}
-      <mesh
-        position={[centerX, wallHeight / 2, -wallThickness / 2]}
-        receiveShadow
-        castShadow
-      >
-        <boxGeometry args={[map.width + wallThickness * 2, wallHeight, wallThickness]} />
+      <mesh position={[centerX, northWallHeight / 2, northWallZ]} receiveShadow castShadow>
+        <boxGeometry args={[map.width + wallThickness * 2, northWallHeight, wallThickness]} />
         <meshStandardMaterial
           map={northWallTex.map}
           normalMap={northWallTex.normalMap}
@@ -146,7 +149,7 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       </mesh>
 
       {/* Gold/royal-blue crown molding along top of north wall */}
-      <mesh position={[centerX, wallHeight + 0.08, -wallThickness / 2 + 0.04]}>
+      <mesh position={[centerX, northWallHeight + 0.08, northWallZ + 0.04]}>
         <boxGeometry args={[map.width + wallThickness * 2, 0.16, wallThickness + 0.08]} />
         <meshStandardMaterial color="#385b82" roughness={0.6} />
       </mesh>
@@ -186,6 +189,8 @@ export function InteriorScene({ map }: InteriorSceneProps) {
         <planeGeometry args={[map.width + 2.5, map.height + 2.5]} />
         <meshStandardMaterial color="#121c2b" roughness={0.95} />
       </mesh>
+
+      {hasStructure && <InteriorWalls3D map={map} />}
 
       {isBattleTower && <BattleTowerProps3D map={map} />}
       {isBattleDome && <BattleDomeProps3D map={map} />}

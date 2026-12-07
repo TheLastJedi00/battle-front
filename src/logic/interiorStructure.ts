@@ -270,3 +270,27 @@ export function classifyInteriorStructure(input: ClassifyInteriorInput): Interio
 
   return { cellKinds, wallHeights, counters, furniture, floorFillSlot }
 }
+
+/** Gap between a facade and a sprite projected onto it. */
+export const FACADE_SPRITE_OFFSET = 0.08
+
+/**
+ * Sprites standing on a wall cell (e.g. Battle Dome audience on the stands) would be
+ * hidden behind the vertical facade. Returns where to draw them instead: on the facade
+ * plane, lifted by how many rows above the facade base the cell is. `null` = no change.
+ */
+export function projectOntoFacade(
+  structure: InteriorStructure,
+  width: number,
+  height: number,
+  x: number,
+  y: number,
+): { lift: number; z: number } | null {
+  if (x < 0 || y < 0 || x >= width || y >= height) return null
+  const kindAt = (yy: number) => structure.cellKinds[yy * width + x]
+  if (kindAt(y) !== 'wall') return null
+  let bottom = y
+  while (bottom + 1 < height && kindAt(bottom + 1) === 'wall') bottom++
+  if (bottom + 1 < height && kindAt(bottom + 1) === 'void') return null
+  return { lift: bottom - y, z: bottom + 1 + FACADE_SPRITE_OFFSET }
+}

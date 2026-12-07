@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, type MutableRefObject } from 'react'
 import * as THREE from 'three'
 import { useVisualControls } from '../debug/visualControls'
 import { tileToWorld } from '../logic/coords'
+import { projectOntoFacade } from '../logic/interiorStructure'
 import { stepNpcSimulation } from '../logic/npcMovement'
 import { frameFor } from '../logic/spriteFrames'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
@@ -127,6 +128,14 @@ export function Npcs({ map }: NpcsProps) {
 
     const heightAt = (x: number, y: number) =>
       getEffectiveTileHeight(map.terrainHeights, map.terrainKinds, map.width, x, y, tr, br)
+    // Spec 028: NPCs standing on interior wall cells are drawn on the 3D facade.
+    const placeAt = (x: number, y: number): [number, number, number] => {
+      const [px, , pz] = tileToWorld({ x, y })
+      const onFacade = map.structure
+        ? projectOntoFacade(map.structure, map.width, map.height, x, y)
+        : null
+      return onFacade ? [px, heightAt(x, y) + onFacade.lift, onFacade.z] : [px, heightAt(x, y), pz]
+    }
 
     for (const npc of runtime.values()) {
       const handle = handlesRef.current.get(npc.id)
@@ -152,18 +161,13 @@ export function Npcs({ map }: NpcsProps) {
 
       if (npc.moving) {
         const t = Math.min(1, npc.moveProgress)
-        const [fx, , fz] = tileToWorld({ x: npc.fromX, y: npc.fromY })
-        const [tx, , tz] = tileToWorld({ x: npc.x, y: npc.y })
-        const fy = heightAt(npc.fromX, npc.fromY)
-        const ty = heightAt(npc.x, npc.y)
+        const [fx, fy, fz] = placeAt(npc.fromX, npc.fromY)
+        const [tx, ty, tz] = placeAt(npc.x, npc.y)
         wx = THREE.MathUtils.lerp(fx, tx, t)
         wy = THREE.MathUtils.lerp(fy, ty, t)
         wz = THREE.MathUtils.lerp(fz, tz, t)
       } else {
-        const [tx, , tz] = tileToWorld({ x: npc.x, y: npc.y })
-        wx = tx
-        wy = heightAt(npc.x, npc.y)
-        wz = tz
+        ;[wx, wy, wz] = placeAt(npc.x, npc.y)
       }
 
       // Handle special script animations (shudder, sudowoodo-shake, water-splash)
