@@ -59,11 +59,11 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Manifesto e extrator (`feat/interior-structure-extract`)
 
-- [ ] **2.1 Detecção de slots void no atlas (TDD)**
+- [x] **2.1 Detecção de slots void no atlas (TDD)**
   - **Alterar** `scripts/pokeemerald/buildAtlas.ts`: exportar `detectVoidSlots(groundAtlasRgba: Uint8Array, atlas: { cols; rows; tilePx; paddingPx }): number[]`, que retorna os slots cujos pixels são todos transparentes ou todos pretos (`r,g,b ≤ 8`). Incluir também em `SingleMapAtlasResult` um campo `voidSlots`, preenchido por `buildSingleMapAtlas`.
   - **Criar/Alterar** o teste correspondente em `scripts/pokeemerald/buildAtlas.test.ts` (antes da implementação), com um atlas sintético de 3 slots (preto, transparente e colorido).
 
-- [ ] **2.2 Manifesto com os 47 interiores (TDD)**
+- [x] **2.2 Manifesto com os 47 interiores (TDD)**
   - **Criar** `scripts/pokeemerald/interiorStructureManifest.test.ts` (antes):
     - As chaves do manifesto são exatamente os 47 slugs de `INTERIOR_MAP_URLS` (derivados do nome do arquivo `.json`).
     - Toda coordenada de `wallCells`/`floorCells`/`receptionDesks`/`furniture.at` está dentro de `width×height` do layout correspondente. Ler `vendor/pokeemerald-expansion/data/layouts/layouts.json` com `skipIf` quando o vendor estiver ausente.
@@ -74,12 +74,12 @@ Spec: [context.md](./context.md)
     - `furniture` com `kind`/`height` para estantes, PCs, máquinas, plantas, estátuas e pilares de cada mapa. Componentes sem entrada ficam `generic`.
   - **Como preencher:** gerar um relatório temporário em `scratchpad` com a grade de classificação automática de cada mapa (`#`/`.`/`C`/`F`/`W`) e conferir com o PNG do atlas. Esse relatório não é commitado.
 
-- [ ] **2.3 Extrator grava `structure` nos 47 JSONs**
+- [x] **2.3 Extrator grava `structure` nos 47 JSONs**
   - **Alterar** `scripts/pokeemerald/extractInteriorMap.ts`: depois de `buildSingleMapAtlas`, montar as `seeds` (warps + `spec.defaultSpawn` + NPCs), chamar `classifyInteriorStructure` com `atlas.voidSlots` e `INTERIOR_STRUCTURE_MANIFEST[spec.slug]`, e gravar o resultado em `interiorJson.structure`. Registrar no `InteriorExtractSummary` as contagens `walls`, `counters` e `furniture`.
   - **Alterar** `scripts/import-battle-frontier.ts`: logar a tabela de contagens por mapa.
   - **Como verificar:** `npm run map:import` e os 47 arquivos de `public/maps/interiors/*.json` contêm `structure`.
 
-- [ ] **2.4 Integridade estrutural dos 47 interiores**
+- [x] **2.4 Integridade estrutural dos 47 interiores**
   - **Alterar** `src/logic/frontierIntegrity.test.ts`: novo `it('classifica a estrutura 3D dos 47 interiores sem alterar a lógica')` que, para cada JSON:
     - verifica que `structure` existe e que `cellKinds.length === width*height`;
     - exige `max(wallHeights) > 0`, exceto em mapas com `noBackWall`;
@@ -176,3 +176,12 @@ Spec: [context.md](./context.md)
 
 - **Antes da Fase 1 (Task):** no `context.md`, `floorFillMetatile` foi renomeado para `floorFillSlot` e `voidMetatiles` para `voidSlots`. Motivo: `MapData.ground` guarda índices de slot do atlas por mapa, não IDs de metatile do GBA. A detecção de void passou a considerar o slot `0` (vazio) além dos pixels pretos ou transparentes.
 - **Antes da Fase 1 (Task):** adicionado o campo `noBackWall` em `InteriorStructureOverrides` para mapas abertos sem parede de fundo (`artisan-cave-b1f`), coerente com a exceção já prevista no teste de integridade do `context.md`.
+- **Execução (base das branches):** `main` ainda não contém as Specs 005–027 (último merge na `main` é a Spec 004). As branches `feat/*` da Spec 028 partem de `release/027-lounges-4-8-9`, e o PR contra `main` inclui as specs anteriores ainda não mescladas.
+- **Task 2.2 (classificador):** a análise visual dos 47 atlas mostrou que a varredura "bloqueado ou inalcançável" passa do limite em mapas com piso elevado bloqueado (ex.: palco de madeira do Arena Lobby, linhas 3–7). Foram adicionados a `InteriorStructureOverrides` (`types.ts`) e a `classifyInteriorStructure`, com testes:
+  - `backWallHeight`: limita a parede de fundo por coluna. Com limite, paredes internas não descem a partir da parede de fundo; as células restantes viram `furniture`.
+  - `flatFurniture`: as células bloqueadas restantes ficam como piso plano (`battle-pyramid-top`, céu e pirâmide em degraus).
+  - `wallRows`/`wallCells` passam a ser aplicados **antes** da varredura, que continua abaixo deles (Palace Lobby).
+  - `receptionDesks` só se aplica a células bloqueadas, para nunca cobrir piso andável.
+- **Task 2.2 (detecção de void):** `buildSingleMapAtlas` passou a usar `computeInteriorVoidSlots`: o slot só é void se o ground estiver vazio ou preto **e** o overhead também estiver vazio. A arte da `battle-pyramid-top` fica toda no overhead.
+- **Task 2.2 (teste do manifesto):** os limites das coordenadas são validados contra os JSONs gerados em `public/maps/interiors/` (mesma fonte de `INTERIOR_MAP_URLS`), e não contra `layouts.json` do vendor.
+- **Task 2.4:** o teste compara `blocked` e `elevation` com o `map.bin` original. `behaviors` não é comparado com o vendor, porque exigiria decodificar os tilesets dentro do teste; ele continua coberto pelo teste existente de `MB_COUNTER` e pelo fato de a Spec 028 não alterar `buildSingleMapAtlas.behaviors`.

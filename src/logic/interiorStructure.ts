@@ -127,19 +127,39 @@ export function classifyInteriorStructure(input: ClassifyInteriorInput): Interio
   }
 
   // 3. counters
-  const desks = new Set((overrides.receptionDesks ?? []).filter(inBounds).map(idx))
+  const desks = new Set(
+    (overrides.receptionDesks ?? [])
+      .filter(inBounds)
+      .map(idx)
+      .filter((i) => blocked[i]),
+  )
   for (let i = 0; i < total; i++) {
     if (kinds[i] !== null) continue
     if (behaviors[i] === mbCounter || desks.has(i)) kinds[i] = 'counter'
   }
 
-  // 4a. back wall: per column, top-down until the first reachable walkable cell
+  // 4a. forced walls (never over void, forced floor or counters)
+  const forceWall = (i: number) => {
+    if (kinds[i] === null) kinds[i] = 'wall'
+  }
+  for (const row of overrides.wallRows ?? []) {
+    if (row < 0 || row >= height) continue
+    for (let x = 0; x < width; x++) forceWall(row * width + x)
+  }
+  for (const p of overrides.wallCells ?? []) {
+    if (inBounds(p)) forceWall(idx(p))
+  }
+
+  // 4b. back wall: per column, top-down until the first reachable walkable cell
   if (!overrides.noBackWall) {
+    const cap = overrides.backWallHeight ?? Number.POSITIVE_INFINITY
     for (let x = 0; x < width; x++) {
       let y = 0
       while (y < height && kinds[y * width + x] === 'void') y++
-      for (; y < height; y++) {
+      let count = 0
+      for (; y < height && count < cap; y++, count++) {
         const i = y * width + x
+        if (kinds[i] === 'wall') continue
         if (kinds[i] !== null) break
         if (!blocked[i] && reachable[i]) break
         kinds[i] = 'wall'
@@ -147,7 +167,7 @@ export function classifyInteriorStructure(input: ClassifyInteriorInput): Interio
     }
   }
 
-  // 4b. interior wall runs hanging from a wall/void above reachable floor
+  // 4c. interior wall runs hanging from a wall/void above reachable floor
   for (let x = 0; x < width; x++) {
     let y = 0
     while (y < height) {
@@ -164,7 +184,8 @@ export function classifyInteriorStructure(input: ClassifyInteriorInput): Interio
       }
       const above = y > 0 ? kinds[(y - 1) * width + x] : null
       const below = end + 1 < height ? (end + 1) * width + x : -1
-      const hangs = above === 'wall' || above === 'void'
+      // With a back wall cap, runs below the capped wall stay furniture (raised platforms, desks).
+      const hangs = above === 'void' || (above === 'wall' && overrides.backWallHeight === undefined)
       const facesFloor = below >= 0 && !blocked[below] && reachable[below]
       if (hangs && facesFloor) {
         for (let yy = y; yy <= end; yy++) kinds[yy * width + x] = 'wall'
@@ -173,21 +194,9 @@ export function classifyInteriorStructure(input: ClassifyInteriorInput): Interio
     }
   }
 
-  // 4c. forced walls (never over void, forced floor or counters)
-  const forceWall = (i: number) => {
-    if (kinds[i] === null) kinds[i] = 'wall'
-  }
-  for (const row of overrides.wallRows ?? []) {
-    if (row < 0 || row >= height) continue
-    for (let x = 0; x < width; x++) forceWall(row * width + x)
-  }
-  for (const p of overrides.wallCells ?? []) {
-    if (inBounds(p)) forceWall(idx(p))
-  }
-
   // 5. furniture: remaining blocked cells
   for (let i = 0; i < total; i++) {
-    if (kinds[i] === null && blocked[i]) kinds[i] = 'furniture'
+    if (kinds[i] === null && blocked[i] && !overrides.flatFurniture) kinds[i] = 'furniture'
   }
   // 6. floor
   for (let i = 0; i < total; i++) {

@@ -3,7 +3,10 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { AudioManifest } from '../audio/types'
 import { DIRECTION_VECTORS } from './grid'
+import { INTERIOR_STRUCTURE_MANIFEST } from '../../scripts/pokeemerald/interiorStructureManifest'
 import { INTERIOR_MAP_URLS, isInteriorMapJson, parseInteriorMap } from './interiorMap'
+import { computeReachable } from './interiorStructure'
+import { parseMapBin } from './pokeemerald/metatiles'
 import { createNpcRuntimeState } from './npcMovement'
 import { buildInteractionSteps } from './npcScripts'
 import type { DialogueDatabase, InteriorMapJson, NpcPlacement, SignPlacement } from './types'
@@ -53,6 +56,81 @@ type RawFrontierJson = {
 }
 
 describe.skipIf(!HAS_IMPORTED_MAP)('Battle Frontier imported map integrity', () => {
+  it('classifica a estrutura 3D dos 47 interiores sem alterar a lógica', () => {
+    const vendorDir = resolve('vendor/pokeemerald-expansion')
+    const hasVendor = existsSync(resolve(vendorDir, 'data/layouts/layouts.json'))
+    const layouts = hasVendor
+      ? (
+          JSON.parse(readFileSync(resolve(vendorDir, 'data/layouts/layouts.json'), 'utf8')) as {
+            layouts: { id: string; blockdata_filepath: string }[]
+          }
+        ).layouts
+      : []
+
+    const entries = Object.entries(INTERIOR_MAP_URLS)
+    expect(entries).toHaveLength(47)
+    for (const [mapId, publicUrl] of entries) {
+      const slug = publicUrl.split('/').pop()!.replace(/\.json$/, '')
+      const raw = JSON.parse(
+        readFileSync(resolve('public', publicUrl.replace(/^\//, '')), 'utf8'),
+      ) as InteriorMapJson
+      const total = raw.width * raw.height
+      const s = raw.structure
+      expect(s, `${mapId} sem structure`).toBeDefined()
+      if (!s) continue
+      expect(s.cellKinds).toHaveLength(total)
+      expect(s.wallHeights).toHaveLength(raw.width)
+      expect(s.floorFillSlot, `${mapId} floorFillSlot`).toBeGreaterThan(0)
+
+      const overrides = INTERIOR_STRUCTURE_MANIFEST[slug]
+      if (!overrides.noBackWall) {
+        expect(Math.max(...s.wallHeights), `${mapId} sem parede de fundo`).toBeGreaterThan(0)
+      }
+
+      // Nenhuma célula andável alcançável vira estrutura 3D (salvo paredes forçadas)
+      const forced = new Set<number>([
+        ...(overrides.wallRows ?? []).flatMap((y) =>
+          Array.from({ length: raw.width }, (_, x) => y * raw.width + x),
+        ),
+        ...(overrides.wallCells ?? []).map((p) => p.y * raw.width + p.x),
+      ])
+      const reachable = computeReachable(raw.width, raw.height, raw.blocked, [
+        ...raw.warps.map((w) => ({ x: w.x, y: w.y })),
+        raw.spawn,
+        ...raw.npcs.map((n) => ({ x: n.x, y: n.y })),
+      ])
+      for (let i = 0; i < total; i++) {
+        if (!reachable[i] || raw.blocked[i] || forced.has(i)) continue
+        expect(
+          s.cellKinds[i],
+          `${mapId} (${i % raw.width},${Math.floor(i / raw.width)}) andável virou ${s.cellKinds[i]}`,
+        ).toBe('floor')
+      }
+
+      const mbCounter = raw.behaviorConstants?.MB_COUNTER ?? 0x80
+      raw.behaviors.forEach((b, i) => {
+        if (b === mbCounter) expect(s.cellKinds[i], `${mapId} MB_COUNTER ${i}`).toBe('counter')
+      })
+
+      // Lógica intacta: colisão e elevação idênticas ao map.bin original
+      if (hasVendor) {
+        const mapJson = JSON.parse(
+          readFileSync(resolve(vendorDir, 'data/maps', raw.name, 'map.json'), 'utf8'),
+        ) as { layout: string }
+        const layout = layouts.find((l) => l.id === mapJson.layout)
+        expect(layout, `${mapId} layout`).toBeDefined()
+        const cells = parseMapBin(
+          readFileSync(resolve(vendorDir, layout!.blockdata_filepath)),
+          raw.width,
+          raw.height,
+        )
+        expect(raw.blocked).toEqual(cells.map((c) => c.collision !== 0))
+        expect(raw.elevation).toEqual(cells.map((c) => c.elevation))
+      }
+    }
+  })
+
+
   const data = HAS_IMPORTED_MAP
     ? (JSON.parse(readFileSync(FRONTIER_JSON_PATH, 'utf8')) as RawFrontierJson)
     : (null as unknown as RawFrontierJson)
