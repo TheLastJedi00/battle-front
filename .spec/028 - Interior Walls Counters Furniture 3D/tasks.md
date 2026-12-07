@@ -102,7 +102,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `src/world/Ground.tsx`: quando `map.kind === 'interior' && map.structure`, gerar `flatFallback` a partir de `buildInteriorFloorLayer(map.ground, map.structure)` em vez de `map.ground`. Sem `structure`, o comportamento atual não muda.
   - **Alterar** `src/world/OverheadLayer.tsx`: em interiores com `structure`, omitir os quads `overhead` das células `wall`/`counter`/`furniture`, que passam a ser desenhados nas faces 3D.
 
-- [ ] **3.3 `InteriorWalls3D`**
+- [x] **3.3 `InteriorWalls3D`**
   - **Criar** `src/world/interiors/InteriorWalls3D.tsx`: usa `useAnimatedAtlasTexture` (mesmo atlas e modo `'original'` do `Ground`) para os atlas `ground` e `overhead`. Monta 2 meshes de fachada (ground e overhead a `+0.01` em `z`, `transparent`, `alphaTest 0.5`) e 1 mesh da tampa (`#1b2433`). Usa `useMemo` sobre `map.structure`, faz `dispose` no unmount, e as fachadas usam `receiveShadow`.
 
 - [ ] **3.4 `InteriorScene` com fachadas e parede procedural recuada**
