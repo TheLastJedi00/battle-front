@@ -512,5 +512,166 @@ export function buildFrontierAtlases(
     overheadAtlasPath,
     animAtlasPath,
     usedMetatileIds,
+    voidSlots: computeInteriorVoidSlots(groundRgba, overheadRgba, hasOverheadBySlot, {
+      cols,
+      rows,
+      tilePx,
+      paddingPx,
+    }).filter((slot) => slot > 0 && slot <= usedMetatileIds.length),
+  }
+}
+
+export type SingleMapAtlasResult = {
+  groundGrid: number[]
+  overheadGrid: number[]
+  behaviors: number[]
+  cols: number
+  rows: number
+  tilePx: number
+  paddingPx: number
+  groundUrl: string
+  overheadUrl: string
+  usedMetatileIds: number[]
+  /** Atlas slots whose ground pixels are fully black/transparent (outside the room). */
+  voidSlots: number[]
+}
+
+/**
+ * Returns atlas slots whose inner tile pixels are all transparent (alpha 0) or all
+ * near-black (r,g,b <= 8). Used to mark cells outside interior rooms as `void`.
+ */
+export function detectVoidSlots(
+  rgba: Uint8Array | Uint8ClampedArray,
+  atlas: { cols: number; rows: number; tilePx: number; paddingPx: number },
+): number[] {
+  const stride = atlas.tilePx + atlas.paddingPx * 2
+  const width = atlas.cols * stride
+  const result: number[] = []
+  for (let slot = 0; slot < atlas.cols * atlas.rows; slot++) {
+    const cx = slot % atlas.cols
+    const cy = Math.floor(slot / atlas.cols)
+    let isVoid = true
+    for (let y = 0; y < atlas.tilePx && isVoid; y++) {
+      for (let x = 0; x < atlas.tilePx; x++) {
+        const px = cx * stride + atlas.paddingPx + x
+        const py = cy * stride + atlas.paddingPx + y
+        const o = (py * width + px) * 4
+        const transparent = rgba[o + 3] === 0
+        const black = rgba[o] <= 8 && rgba[o + 1] <= 8 && rgba[o + 2] <= 8
+        if (!transparent && !black) {
+          isVoid = false
+          break
+        }
+      }
+    }
+    if (isVoid) result.push(slot)
+  }
+  return result
+}
+
+/**
+ * A slot is void only when its ground art is empty/black AND it has no visible
+ * overhead art (some interiors draw their walls/bricks entirely on the overhead layer).
+ */
+export function computeInteriorVoidSlots(
+  groundRgba: Uint8Array | Uint8ClampedArray,
+  overheadRgba: Uint8Array | Uint8ClampedArray,
+  hasOverheadBySlot: boolean[],
+  atlas: { cols: number; rows: number; tilePx: number; paddingPx: number },
+): number[] {
+  const overheadVoid = new Set(detectVoidSlots(overheadRgba, atlas))
+  return detectVoidSlots(groundRgba, atlas).filter(
+    (slot) => !hasOverheadBySlot[slot] || overheadVoid.has(slot),
+  )
+}
+
+/**
+ * Builds padded ground + overhead PNG atlases for a single GBA map (typically an interior)
+ * using its primary + secondary tilesets.
+ */
+export function buildSingleMapAtlas(
+  cells: { metatileId: number; collision: number; elevation: number }[],
+  primary: LoadedTileset,
+  secondary: LoadedTileset,
+  outDir: string,
+  filePrefix: string,
+  publicBaseUrl: string,
+): SingleMapAtlasResult {
+  mkdirSync(outDir, { recursive: true })
+
+  const usedSet = new Set<number>()
+  for (const c of cells) {
+    usedSet.add(c.metatileId)
+  }
+  const usedMetatileIds = Array.from(usedSet).sort((a, b) => a - b)
+
+  const tilePx = 16
+  const paddingPx = 1
+  const cellStride = tilePx + paddingPx * 2
+  const totalSlots = usedMetatileIds.length + 1
+  const cols = Math.min(32, Math.max(1, totalSlots))
+  const rows = Math.max(1, Math.ceil(totalSlots / cols))
+
+  const atlasWidth = cols * cellStride
+  const atlasHeight = rows * cellStride
+  const groundRgba = new Uint8ClampedArray(atlasWidth * atlasHeight * 4)
+  const overheadRgba = new Uint8ClampedArray(atlasWidth * atlasHeight * 4)
+
+  const metatileToAtlas = new Map<number, number>()
+  const hasOverheadBySlot: boolean[] = new Array(totalSlots).fill(false)
+
+  for (let i = 0; i < usedMetatileIds.length; i++) {
+    const mtId = usedMetatileIds[i]
+    const atlasIndex = i + 1
+    metatileToAtlas.set(mtId, atlasIndex)
+
+    const cellX = atlasIndex % cols
+    const cellY = Math.floor(atlasIndex / cols)
+    const ctx = resolveMetatileContext(mtId, primary, secondary, secondary)
+    if (!ctx.def) continue
+
+    const rendered = renderMetatileToRgba(ctx.def, ctx.attr, primary, secondary, 'west')
+    blitPaddedTile(rendered.ground, groundRgba, atlasWidth, cellX, cellY, paddingPx)
+    if (rendered.hasOverhead) {
+      hasOverheadBySlot[atlasIndex] = true
+      blitPaddedTile(rendered.overhead, overheadRgba, atlasWidth, cellX, cellY, paddingPx)
+    }
+  }
+
+  const groundGrid = new Array<number>(cells.length)
+  const overheadGrid = new Array<number>(cells.length)
+  const behaviors = new Array<number>(cells.length)
+
+  for (let i = 0; i < cells.length; i++) {
+    const cell = cells[i]
+    const atlasIndex = metatileToAtlas.get(cell.metatileId) ?? 0
+    groundGrid[i] = atlasIndex
+    overheadGrid[i] = hasOverheadBySlot[atlasIndex] ? atlasIndex : 0
+    const ctx = resolveMetatileContext(cell.metatileId, primary, secondary, secondary)
+    behaviors[i] = ctx.attr.behavior
+  }
+
+  const groundFile = `${filePrefix}-ground-atlas.png`
+  const overheadFile = `${filePrefix}-overhead-atlas.png`
+  writeFileSync(
+    resolve(outDir, groundFile),
+    encode({ width: atlasWidth, height: atlasHeight, data: groundRgba, depth: 8, channels: 4 }),
+  )
+  writeFileSync(
+    resolve(outDir, overheadFile),
+    encode({ width: atlasWidth, height: atlasHeight, data: overheadRgba, depth: 8, channels: 4 }),
+  )
+
+  return {
+    groundGrid,
+    overheadGrid,
+    behaviors,
+    cols,
+    rows,
+    tilePx,
+    paddingPx,
+    groundUrl: `${publicBaseUrl}/${groundFile}`,
+    overheadUrl: `${publicBaseUrl}/${overheadFile}`,
+    usedMetatileIds,
   }
 }

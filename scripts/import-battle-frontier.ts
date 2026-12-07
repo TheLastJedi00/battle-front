@@ -10,6 +10,7 @@ import {
   stitchHorizontalMaps,
   type RawNpcEvent,
   type RawPokeMapInput,
+  type RawSignEvent,
   type RawWarpEvent,
 } from '../src/logic/pokeemerald/stitch'
 import {
@@ -24,8 +25,33 @@ import {
   loadTileset,
 } from './pokeemerald/buildAtlas'
 import { ensurePokeemeraldRepo } from './pokeemerald/ensureRepo'
+import { extractBattleFrontierAudio } from './pokeemerald/extractAudio'
 import { extractAllBuildingAssets } from './pokeemerald/extractBuildingTextures'
+import {
+  extractAllArtisanCaveInteriors,
+  extractAllBattleArenaInteriors,
+  extractAllBattleDomeInteriors,
+  extractAllBattleFactoryInteriors,
+  extractAllBattlePalaceInteriors,
+  extractAllBattlePikeInteriors,
+  extractAllBattlePyramidInteriors,
+  extractAllBattleTowerInteriors,
+  extractAllExchangeCornerInteriors,
+  extractAllLounge1Interiors,
+  extractAllLounge2Interiors,
+  extractAllLounge3Interiors,
+  extractAllLounge5Interiors,
+  extractAllLounge6Interiors,
+  extractAllLounge7Interiors,
+  extractAllLounges489Interiors,
+  extractAllPokemonCenterInteriors,
+  extractAllPokeMartInteriors,
+  extractAllRankingHallInteriors,
+  extractAllReceptionGateInteriors,
+  extractAllScottsHouseInteriors,
+} from './pokeemerald/extractInteriorMap'
 import { extractAllFrontierProps } from './pokeemerald/extractProps'
+import { extractBattleFrontierScripts } from './pokeemerald/extractScripts'
 import {
   extractFrontierSprites,
   movementTypeToFacing,
@@ -56,7 +82,17 @@ type PokeMapJson = {
     y: number
     elevation: number
     movement_type: string
+    movement_range_x?: number
+    movement_range_y?: number
+    script?: string
     flag?: string
+  }[]
+  bg_events?: {
+    type: string
+    x: number
+    y: number
+    elevation?: number
+    script?: string
   }[]
   warp_events?: {
     x: number
@@ -112,7 +148,20 @@ function loadRawMap(
     elevation: o.elevation ?? 3,
     graphicsId: o.graphics_id,
     movementType: o.movement_type ?? 'MOVEMENT_TYPE_FACE_DOWN',
+    movementRangeX: o.movement_range_x ?? 0,
+    movementRangeY: o.movement_range_y ?? 0,
+    scriptId: o.script ?? '0x0',
+    flag: o.flag && o.flag !== '0' ? o.flag : undefined,
   }))
+
+  const signs: RawSignEvent[] = (json.bg_events ?? [])
+    .filter((b) => b.type === 'sign' && b.script)
+    .map((b, idx) => ({
+      id: `${prefix}-sign-${idx}`,
+      x: b.x,
+      y: b.y,
+      scriptId: b.script!,
+    }))
 
   return {
     json,
@@ -125,6 +174,7 @@ function loadRawMap(
       borderHeight: borderSide,
       warps,
       npcs,
+      signs,
     },
   }
 }
@@ -299,6 +349,8 @@ function main() {
     outSpritesDir,
   )
 
+  const dialogues = extractBattleFrontierScripts(repoDir)
+
   const npcs = stitched.npcs
     .map((n) => {
       const meta = spriteMetas.get(n.graphicsId)
@@ -312,6 +364,11 @@ function main() {
         facing: movementTypeToFacing(n.movementType),
         widthTiles: meta.widthTiles,
         heightTiles: meta.heightTiles,
+        movementType: n.movementType,
+        movementRangeX: n.movementRangeX ?? 0,
+        movementRangeY: n.movementRangeY ?? 0,
+        scriptId: n.scriptId ?? '0x0',
+        ...(n.flag ? { flag: n.flag } : {}),
       }
     })
     .filter((n): n is NonNullable<typeof n> => n !== null)
@@ -337,9 +394,12 @@ function main() {
       MB_JUMP_WEST: behaviorDefs.MB_JUMP_WEST ?? 0x39,
       MB_JUMP_NORTH: behaviorDefs.MB_JUMP_NORTH ?? 0x3a,
       MB_JUMP_SOUTH: behaviorDefs.MB_JUMP_SOUTH ?? 0x3b,
+      MB_COUNTER: behaviorDefs.MB_COUNTER ?? 0x80,
     },
     warps: stitched.warps,
     npcs,
+    signs: stitched.signs,
+    dialogues,
     atlas: {
       groundUrl: '/maps/battle-frontier/ground-atlas.png',
       overheadUrl: '/maps/battle-frontier/overhead-atlas.png',
@@ -358,6 +418,172 @@ function main() {
   const outJsonPath = resolve(outMapDir, 'frontier.json')
   writeFileSync(outJsonPath, `${JSON.stringify(frontierJson)}\n`, 'utf8')
 
+  const audioSummary = extractBattleFrontierAudio(
+    repoDir,
+    resolve('public/audio/pokeemerald'),
+    '/audio/pokeemerald',
+  )
+
+  const towerInteriors = extractAllBattleTowerInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const domeInteriors = extractAllBattleDomeInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const pyramidInteriors = extractAllBattlePyramidInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const pikeInteriors = extractAllBattlePikeInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const factoryInteriors = extractAllBattleFactoryInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const palaceInteriors = extractAllBattlePalaceInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const arenaInteriors = extractAllBattleArenaInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const exchangeInteriors = extractAllExchangeCornerInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const gateInteriors = extractAllReceptionGateInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const rankingInteriors = extractAllRankingHallInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const scottInteriors = extractAllScottsHouseInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const caveInteriors = extractAllArtisanCaveInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const pokeCenterInteriors = extractAllPokemonCenterInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const martInteriors = extractAllPokeMartInteriors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const lounge7Interiors = extractAllLounge7Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const lounge3Interiors = extractAllLounge3Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const lounge2Interiors = extractAllLounge2Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const lounge1Interiors = extractAllLounge1Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const lounge5Interiors = extractAllLounge5Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const lounge6Interiors = extractAllLounge6Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const lounges489Interiors = extractAllLounges489Interiors(
+    repoDir,
+    resolve('public/maps/interiors'),
+    outSpritesDir,
+  )
+  const allInteriors = [
+    ...towerInteriors,
+    ...domeInteriors,
+    ...pyramidInteriors,
+    ...pikeInteriors,
+    ...factoryInteriors,
+    ...palaceInteriors,
+    ...arenaInteriors,
+    ...exchangeInteriors,
+    ...gateInteriors,
+    ...rankingInteriors,
+    ...scottInteriors,
+    ...caveInteriors,
+    ...pokeCenterInteriors,
+    ...martInteriors,
+    ...lounge7Interiors,
+    ...lounge3Interiors,
+    ...lounge2Interiors,
+    ...lounge1Interiors,
+    ...lounge5Interiors,
+    ...lounge6Interiors,
+    ...lounges489Interiors,
+  ]
+  console.table(
+    allInteriors.map((i) => ({
+      slug: i.slug,
+      size: `${i.width}x${i.height}`,
+      wallCells: i.structure.walls,
+      counters: i.structure.counters,
+      furniture: i.structure.furniture,
+    })),
+  )
+  const totalInteriors =
+    towerInteriors.length +
+    domeInteriors.length +
+    pyramidInteriors.length +
+    pikeInteriors.length +
+    factoryInteriors.length +
+    palaceInteriors.length +
+    arenaInteriors.length +
+    exchangeInteriors.length +
+    gateInteriors.length +
+    rankingInteriors.length +
+    scottInteriors.length +
+    caveInteriors.length +
+    pokeCenterInteriors.length +
+    martInteriors.length +
+    lounge7Interiors.length +
+    lounge3Interiors.length +
+    lounge2Interiors.length +
+    lounge1Interiors.length +
+    lounge5Interiors.length +
+    lounge6Interiors.length +
+    lounges489Interiors.length
+
   const kindCounts = terrainKinds.reduce<Record<number, number>>((acc, k) => {
     acc[k] = (acc[k] ?? 0) + 1
     return acc
@@ -371,8 +597,11 @@ function main() {
     `Imported Battle Frontier (${stitched.width}x${stitched.height}): ` +
       `${atlas.usedMetatileIds.length} unique metatiles, ` +
       `${atlas.animations.length} animated slots, ` +
-      `${stitched.warps.length} warps, ${npcs.length} NPCs, ` +
+      `${stitched.warps.length} warps, ${npcs.length} NPCs, ${stitched.signs.length} signs, ` +
+      `${Object.keys(dialogues.texts).length} texts / ${Object.keys(dialogues.scripts).length} scripts, ` +
       `${buildings.length} 3D buildings, ${props.length} 3D props (${JSON.stringify(propCounts)}), ` +
+      `audio=${audioSummary.trackCount} BGMs/${audioSummary.sfxCount} SFX/${audioSummary.cryCount} cries/${audioSummary.sampleCount} samples, ` +
+      `interiors=${totalInteriors} rooms, ` +
       `terrainKinds=${JSON.stringify(kindCounts)} -> ${outJsonPath}`,
   )
 }

@@ -18,6 +18,17 @@ export type RawNpcEvent = {
   elevation: number
   graphicsId: string
   movementType: string
+  movementRangeX?: number
+  movementRangeY?: number
+  scriptId?: string
+  flag?: string
+}
+
+export type RawSignEvent = {
+  id: string
+  x: number
+  y: number
+  scriptId: string
 }
 
 export type RawPokeMapInput = {
@@ -29,6 +40,7 @@ export type RawPokeMapInput = {
   borderHeight: number
   warps: RawWarpEvent[]
   npcs: RawNpcEvent[]
+  signs?: RawSignEvent[]
 }
 
 export type StitchedPokeMap = {
@@ -39,6 +51,7 @@ export type StitchedPokeMap = {
   cells: MapBinCell[]
   warps: RawWarpEvent[]
   npcs: RawNpcEvent[]
+  signs: RawSignEvent[]
 }
 
 function remapMetatileId(rawId: number, isEast: boolean): number {
@@ -146,6 +159,19 @@ export function stitchHorizontalMaps(
     })),
   ]
 
+  const signs: RawSignEvent[] = [
+    ...(west.signs ?? []).map((s) => ({
+      ...s,
+      x: s.x + westOrigin.x,
+      y: s.y + westOrigin.y,
+    })),
+    ...(east.signs ?? []).map((s) => ({
+      ...s,
+      x: s.x + eastOrigin.x,
+      y: s.y + eastOrigin.y,
+    })),
+  ]
+
   return {
     width,
     height,
@@ -154,5 +180,6 @@ export function stitchHorizontalMaps(
     cells,
     warps,
     npcs,
+    signs,
   }
 }

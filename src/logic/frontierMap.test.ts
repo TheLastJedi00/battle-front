@@ -27,8 +27,23 @@ function makeFixture(): FrontierMapJson {
         facing: 'down',
         widthTiles: 1,
         heightTiles: 2,
+        movementType: 'MOVEMENT_TYPE_WANDER_AROUND',
+        movementRangeX: 2,
+        movementRangeY: 2,
+        scriptId: 'Test_Script',
       },
     ],
+    signs: [{ id: 'west-sign-0', x: 2, y: 1, scriptId: 'Test_Sign' }],
+    dialogues: {
+      texts: {
+        Test_Text: [['Hello Frontier!']],
+        Test_Sign_Text: [['BATTLE DOME']],
+      },
+      scripts: {
+        Test_Script: { facePlayer: true, textLabels: ['Test_Text'] },
+        Test_Sign: { facePlayer: false, textLabels: ['Test_Sign_Text'] },
+      },
+    },
     atlas: {
       groundUrl: '/maps/battle-frontier/ground-atlas.png',
       overheadUrl: '/maps/battle-frontier/overhead-atlas.png',
@@ -44,7 +59,7 @@ function makeFixture(): FrontierMapJson {
 }
 
 describe('parseFrontierMap', () => {
-  it('detecta e parseia FrontierMapJson versão 2 e bloqueia tiles ocupados por NPCs', () => {
+  it('detecta e parseia FrontierMapJson versão 2 mantendo blocked estático (sem travar NPCs) e preservando signs/dialogues', () => {
     const fixture = makeFixture()
     expect(isFrontierMapJson(fixture)).toBe(true)
 
@@ -57,8 +72,11 @@ describe('parseFrontierMap', () => {
     expect(map.overhead).toEqual([0, 0, 7, 0, 0, 0])
     expect(map.warps).toHaveLength(1)
     expect(map.npcs).toHaveLength(1)
-    // NPC at (1, 0) blocks index 1
-    expect(map.blocked[1]).toBe(true)
+    expect(map.signs).toEqual([{ id: 'west-sign-0', x: 2, y: 1, scriptId: 'Test_Sign' }])
+    expect(map.dialogues?.texts['Test_Text']).toEqual([['Hello Frontier!']])
+    // NPC at (1, 0) must NOT be baked into static map.blocked[] (occupation is dynamic)
+    expect(map.blocked[1]).toBe(false)
+    expect(map.blocked[4]).toBe(true)
     expect(map.blocked[0]).toBe(false)
   })
 

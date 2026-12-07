@@ -6,6 +6,7 @@ import { TERRAIN_ID_TO_KIND, type TerrainKind } from '../logic/terrainRelief'
 import type { MapAtlasInfo, MapData } from '../logic/types'
 import { loadSpriteTexture, type SpriteKey } from './assets'
 import { buildAtlasLayerGeometry } from './atlasGeometry'
+import { buildInteriorFloorLayer } from './interiors/interiorStructureGeometry'
 import { GrassTufts } from './GrassTufts'
 import { buildTerrainReliefGeometries } from './terrainGeometry'
 import { createSideWallMaterialTextures, type TextureMode } from './terrainTextures'
@@ -75,12 +76,13 @@ function ReliefAtlasGround({ map, atlas }: { map: MapData; atlas: MapAtlasInfo }
     return result
   }, [map.ground, map.terrainKinds])
 
+  const isInterior = map.kind === 'interior'
   const { map: groundTexture, normalMap: groundNormal } = useAnimatedAtlasTexture(
     atlas.groundUrl,
     atlas,
     'ground',
     {
-      textureMode: textureMode as TextureMode,
+      textureMode: isInterior ? 'original' : (textureMode as TextureMode),
       slotKinds,
       generateNormal: true,
     },
@@ -111,8 +113,14 @@ function ReliefAtlasGround({ map, atlas }: { map: MapData; atlas: MapAtlasInfo }
 
   const flatFallback = useMemo(() => {
     if (reliefMeshes) return null
-    return buildAtlasLayerGeometry(map.ground, map.width, map.height, atlas, 0)
-  }, [reliefMeshes, map.ground, map.width, map.height, atlas])
+    // Spec 028: interiors with a classified structure draw wall/counter/furniture art in 3D,
+    // so the flat layer only keeps real floor (dominant floor slot underneath the rest).
+    const layer =
+      map.kind === 'interior' && map.structure
+        ? buildInteriorFloorLayer(map.ground, map.structure)
+        : map.ground
+    return buildAtlasLayerGeometry(layer, map.width, map.height, atlas, 0)
+  }, [reliefMeshes, map.kind, map.structure, map.ground, map.width, map.height, atlas])
 
   useEffect(() => {
     return () => {
@@ -180,7 +188,7 @@ function ReliefAtlasGround({ map, atlas }: { map: MapData; atlas: MapAtlasInfo }
         map={map}
         terrainRelief={terrainRelief}
         buildingRelief={buildingRelief}
-        enabled={grassTufts}
+        enabled={!isInterior && grassTufts}
       />
     </group>
   )

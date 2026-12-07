@@ -1,11 +1,13 @@
 import type { BehaviorConstants } from './behaviors'
 import type {
   BuildingPlacement,
+  DialogueDatabase,
   ElevatedObject,
   MapAtlasInfo,
   MapData,
   NpcPlacement,
   PropPlacement,
+  SignPlacement,
   TilePos,
   WarpPoint,
 } from './types'
@@ -29,6 +31,8 @@ export type FrontierMapJson = {
   behaviorConstants?: BehaviorConstants
   warps: WarpPoint[]
   npcs: NpcPlacement[]
+  signs?: SignPlacement[]
+  dialogues?: DialogueDatabase
   atlas: MapAtlasInfo
   elevatedObjects?: ElevatedObject[]
   buildings?: BuildingPlacement[]
@@ -65,13 +69,29 @@ export function parseFrontierMap(json: FrontierMapJson): MapData {
 
   const blocked = [...json.blocked]
   const npcs = json.npcs.map((n) => ({ ...n }))
-  for (const npc of npcs) {
-    if (npc.x >= 0 && npc.x < json.width && npc.y >= 0 && npc.y < json.height) {
-      blocked[npc.y * json.width + npc.x] = true
-    }
-  }
+  const signs = (json.signs ?? []).map((s) => ({ ...s }))
+  const dialogues: DialogueDatabase | undefined = json.dialogues
+    ? {
+        texts: Object.fromEntries(
+          Object.entries(json.dialogues.texts).map(([k, pages]) => [
+            k,
+            pages.map((lines) => [...lines]),
+          ]),
+        ),
+        scripts: Object.fromEntries(
+          Object.entries(json.dialogues.scripts).map(([k, meta]) => [
+            k,
+            { facePlayer: meta.facePlayer, textLabels: [...meta.textLabels] },
+          ]),
+        ),
+      }
+    : undefined
 
   return {
+    id: 'MAP_BATTLE_FRONTIER_OUTSIDE',
+    name: json.name ?? 'BattleFrontier_Outside',
+    kind: 'exterior',
+    musicTrack: 'mus_b_frontier',
     width: json.width,
     height: json.height,
     tileSize: json.tileSize,
@@ -87,6 +107,8 @@ export function parseFrontierMap(json: FrontierMapJson): MapData {
     objects: [],
     warps: json.warps.map((w) => ({ ...w })),
     npcs,
+    signs,
+    dialogues,
     atlas: {
       ...json.atlas,
       animations: json.atlas.animations.map((a) => ({

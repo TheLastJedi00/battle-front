@@ -1,18 +1,76 @@
 import { Leva } from 'leva'
 import { useEffect } from 'react'
+import { buildBattleArenaOnEnterSteps } from './logic/battleArenaScripts'
+import { buildBattleDomeOnEnterSteps } from './logic/battleDomeScripts'
+import { buildBattleFactoryOnEnterSteps } from './logic/battleFactoryScripts'
+import { buildBattlePalaceOnEnterSteps } from './logic/battlePalaceScripts'
+import { buildBattlePikeOnEnterSteps } from './logic/battlePikeScripts'
+import { buildBattleTowerOnEnterSteps } from './logic/battleTowerScripts'
 import { GameCanvas } from './scene/GameCanvas'
-import { useMapStore } from './state/mapStore'
+import { useAudioStore } from './state/audioStore'
+import { useInteractionStore } from './state/interactionStore'
+import { useWorldStore } from './state/worldStore'
+import { AudioControl } from './ui/AudioControl'
+import { DialogueBox } from './ui/DialogueBox'
+import { RentalTerminalOverlay } from './ui/RentalTerminalOverlay'
+import { ResultsBoard } from './ui/ResultsBoard'
+import { ShopCatalogOverlay } from './ui/ShopCatalogOverlay'
+import { TourneyTreeOverlay } from './ui/TourneyTreeOverlay'
+import { TransitionOverlay } from './ui/TransitionOverlay'
 
 const DEFAULT_MAP_URL = '/maps/battle-frontier/frontier.json'
 
 export default function App() {
-  const status = useMapStore((s) => s.status)
-  const map = useMapStore((s) => s.map)
-  const error = useMapStore((s) => s.error)
+  const status = useWorldStore((s) => s.status)
+  const map = useWorldStore((s) => s.map)
+  const error = useWorldStore((s) => s.error)
 
   useEffect(() => {
+    const spriteName = import.meta.env.VITE_PLAYER_SPRITE || 'brendan'
+    const playerName = spriteName.toLowerCase() === 'may' ? 'MAY' : 'BRENDAN'
+
+    useWorldStore.getState().registerOnEnterHandler((mapId, enteredMap) => {
+      const world = useWorldStore.getState()
+      const steps = mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_DOME')
+        ? buildBattleDomeOnEnterSteps(mapId, enteredMap.dialogues, world.domeSession, playerName)
+        : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PIKE')
+          ? buildBattlePikeOnEnterSteps(mapId, enteredMap.dialogues, world.pikeSession, playerName)
+          : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_FACTORY')
+            ? buildBattleFactoryOnEnterSteps(
+                mapId,
+                enteredMap.dialogues,
+                world.factorySession,
+                playerName,
+              )
+            : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE')
+              ? buildBattlePalaceOnEnterSteps(mapId, enteredMap.dialogues, playerName)
+              : mapId.startsWith('MAP_BATTLE_FRONTIER_BATTLE_ARENA')
+                ? buildBattleArenaOnEnterSteps(mapId, enteredMap.dialogues, playerName)
+                : buildBattleTowerOnEnterSteps(
+                    mapId,
+                    enteredMap.dialogues,
+                    world.towerSession,
+                    playerName,
+                  )
+      if (steps.length > 0) {
+        useInteractionStore.getState().runSteps(steps)
+      }
+    })
+
     const mapUrl = import.meta.env.VITE_MAP_URL || DEFAULT_MAP_URL
-    void useMapStore.getState().load(mapUrl)
+    void useWorldStore.getState().loadInitial(mapUrl)
+    void useAudioStore.getState().bootstrap()
+
+    const handleFirstGesture = () => {
+      useAudioStore.getState().unlock()
+    }
+    window.addEventListener('keydown', handleFirstGesture, { once: true })
+    window.addEventListener('pointerdown', handleFirstGesture, { once: true })
+    return () => {
+      useWorldStore.getState().registerOnEnterHandler(null)
+      window.removeEventListener('keydown', handleFirstGesture)
+      window.removeEventListener('pointerdown', handleFirstGesture)
+    }
   }, [])
 
   if (status === 'error') {
@@ -40,6 +98,13 @@ export default function App() {
     <div style={{ width: '100%', height: '100%' }}>
       <Leva hidden={!import.meta.env.DEV} />
       <GameCanvas map={map} />
+      <AudioControl />
+      <DialogueBox />
+      <ResultsBoard />
+      <TourneyTreeOverlay />
+      <RentalTerminalOverlay />
+      <ShopCatalogOverlay />
+      <TransitionOverlay />
     </div>
   )
 }

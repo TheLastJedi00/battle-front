@@ -28,6 +28,26 @@ export type WarpPoint = {
   destWarpId: number
 }
 
+export type NpcMovementType =
+  | 'MOVEMENT_TYPE_FACE_UP'
+  | 'MOVEMENT_TYPE_FACE_DOWN'
+  | 'MOVEMENT_TYPE_FACE_LEFT'
+  | 'MOVEMENT_TYPE_FACE_RIGHT'
+  | 'MOVEMENT_TYPE_LOOK_AROUND'
+  | 'MOVEMENT_TYPE_FACE_UP_AND_LEFT'
+  | 'MOVEMENT_TYPE_FACE_DOWN_AND_LEFT'
+  | 'MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT'
+  | 'MOVEMENT_TYPE_ROTATE_CLOCKWISE'
+  | 'MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE'
+  | 'MOVEMENT_TYPE_WANDER_AROUND'
+  | 'MOVEMENT_TYPE_WANDER_UP_AND_DOWN'
+  | 'MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT'
+  | 'MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT'
+  | 'MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT'
+  | 'MOVEMENT_TYPE_WALK_DOWN_AND_UP'
+  | 'MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT'
+  | (string & {})
+
 export type NpcPlacement = {
   id: string
   x: number
@@ -37,6 +57,28 @@ export type NpcPlacement = {
   facing: Direction
   widthTiles?: number
   heightTiles?: number
+  movementType?: NpcMovementType
+  movementRangeX?: number
+  movementRangeY?: number
+  scriptId?: string
+  flag?: string
+}
+
+export type SignPlacement = {
+  id: string
+  x: number
+  y: number
+  scriptId: string
+}
+
+export type DialogueScriptMeta = {
+  facePlayer: boolean
+  textLabels: string[]
+}
+
+export type DialogueDatabase = {
+  texts: Record<string, string[][]>
+  scripts: Record<string, DialogueScriptMeta>
 }
 
 export type AtlasAnimation = {
@@ -155,7 +197,106 @@ export type PropPlacement = {
   textureUrl?: string
 }
 
+export type MapKind = 'exterior' | 'interior'
+
+export type CoordEvent = {
+  x: number
+  y: number
+  elevation: number
+  scriptId: string
+}
+
+export type InteriorCellKind = 'floor' | 'wall' | 'counter' | 'furniture' | 'void'
+
+export type FurnitureKind =
+  | 'table'
+  | 'shelf'
+  | 'machine'
+  | 'pc'
+  | 'plant'
+  | 'statue'
+  | 'pillar'
+  | 'generic'
+
+export const FURNITURE_DEFAULT_HEIGHT: Record<FurnitureKind, number> = {
+  table: 0.6,
+  shelf: 1.6,
+  machine: 1.2,
+  pc: 1.0,
+  plant: 0.9,
+  statue: 1.4,
+  pillar: 2.4,
+  generic: 0.75,
+}
+
+export type InteriorFurniture = {
+  id: string
+  kind: FurnitureKind
+  height: number
+  cells: TilePos[]
+  minX: number
+  minY: number
+  maxX: number
+  maxY: number
+}
+
+export type InteriorCounterSegment = {
+  cells: TilePos[]
+  height: number
+}
+
+export type InteriorStructure = {
+  cellKinds: InteriorCellKind[]
+  wallHeights: number[]
+  counters: InteriorCounterSegment[]
+  furniture: InteriorFurniture[]
+  floorFillSlot: number
+}
+
+export type InteriorStructureOverrides = {
+  noBackWall?: boolean
+  /** Max back wall rows per column (counted from the first non-void row). */
+  backWallHeight?: number
+  /** Leftover blocked cells stay flat floor art instead of extruded furniture. */
+  flatFurniture?: boolean
+  wallRows?: number[]
+  wallCells?: TilePos[]
+  floorCells?: TilePos[]
+  receptionDesks?: TilePos[]
+  furniture?: { at: TilePos; kind: FurnitureKind; height?: number }[]
+}
+
+export type InteriorMapJson = {
+  version: 1
+  id: string
+  name: string
+  kind: 'interior'
+  musicTrack: string
+  tileSize: number
+  width: number
+  height: number
+  spawn: TilePos
+  spawnElevation?: number
+  ground: number[]
+  overhead: number[]
+  blocked: boolean[]
+  elevation: number[]
+  behaviors: number[]
+  behaviorConstants?: BehaviorConstants
+  warps: WarpPoint[]
+  npcs: NpcPlacement[]
+  signs: SignPlacement[]
+  coordEvents: CoordEvent[]
+  dialogues: DialogueDatabase
+  atlas: MapAtlasInfo
+  structure?: InteriorStructure
+}
+
 export type MapData = {
+  id?: string
+  name?: string
+  kind?: MapKind
+  musicTrack?: string
   width: number
   height: number
   tileSize?: number
@@ -171,12 +312,16 @@ export type MapData = {
   objects: MapObject[]
   warps?: WarpPoint[]
   npcs?: NpcPlacement[]
+  signs?: SignPlacement[]
+  coordEvents?: CoordEvent[]
+  dialogues?: DialogueDatabase
   atlas?: MapAtlasInfo
   elevatedObjects?: ElevatedObject[]
   buildings?: BuildingPlacement[]
   props?: PropPlacement[]
   spawn: TilePos
   spawnElevation?: number
+  structure?: InteriorStructure
 }
 
 export type PlayerGridState = {

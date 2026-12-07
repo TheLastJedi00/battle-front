@@ -4,6 +4,7 @@ import { useVisualControls } from '../debug/visualControls'
 import { getEffectiveTileHeight } from '../logic/terrainRelief'
 import type { MapAtlasInfo, MapData } from '../logic/types'
 import { buildAtlasLayerGeometry } from './atlasGeometry'
+import { buildInteriorOverheadLayer } from './interiors/interiorStructureGeometry'
 import { useAnimatedAtlasTexture } from './useAnimatedAtlasTexture'
 
 function AtlasOverhead({
@@ -79,6 +80,13 @@ type OverheadLayerProps = {
 }
 
 export function OverheadLayer({ map }: OverheadLayerProps) {
-  if (!map.atlas || !map.overhead) return null
-  return <AtlasOverhead map={map} overhead={map.overhead} atlas={map.atlas} />
+  const overhead = useMemo(() => {
+    if (!map.overhead) return null
+    // Spec 028: overhead art of walls/counters/furniture is drawn on their 3D faces.
+    return map.kind === 'interior' && map.structure
+      ? buildInteriorOverheadLayer(map.overhead, map.structure)
+      : map.overhead
+  }, [map.kind, map.overhead, map.structure])
+  if (!map.atlas || !overhead) return null
+  return <AtlasOverhead map={map} overhead={overhead} atlas={map.atlas} />
 }
