@@ -512,6 +512,9 @@ export function buildFrontierAtlases(
     overheadAtlasPath,
     animAtlasPath,
     usedMetatileIds,
+    voidSlots: detectVoidSlots(groundRgba, { cols, rows, tilePx, paddingPx }).filter(
+      (slot) => slot > 0 && slot <= usedMetatileIds.length,
+    ),
   }
 }
 
@@ -526,6 +529,41 @@ export type SingleMapAtlasResult = {
   groundUrl: string
   overheadUrl: string
   usedMetatileIds: number[]
+  /** Atlas slots whose ground pixels are fully black/transparent (outside the room). */
+  voidSlots: number[]
+}
+
+/**
+ * Returns atlas slots whose inner tile pixels are all transparent (alpha 0) or all
+ * near-black (r,g,b <= 8). Used to mark cells outside interior rooms as `void`.
+ */
+export function detectVoidSlots(
+  rgba: Uint8Array | Uint8ClampedArray,
+  atlas: { cols: number; rows: number; tilePx: number; paddingPx: number },
+): number[] {
+  const stride = atlas.tilePx + atlas.paddingPx * 2
+  const width = atlas.cols * stride
+  const result: number[] = []
+  for (let slot = 0; slot < atlas.cols * atlas.rows; slot++) {
+    const cx = slot % atlas.cols
+    const cy = Math.floor(slot / atlas.cols)
+    let isVoid = true
+    for (let y = 0; y < atlas.tilePx && isVoid; y++) {
+      for (let x = 0; x < atlas.tilePx; x++) {
+        const px = cx * stride + atlas.paddingPx + x
+        const py = cy * stride + atlas.paddingPx + y
+        const o = (py * width + px) * 4
+        const transparent = rgba[o + 3] === 0
+        const black = rgba[o] <= 8 && rgba[o + 1] <= 8 && rgba[o + 2] <= 8
+        if (!transparent && !black) {
+          isVoid = false
+          break
+        }
+      }
+    }
+    if (isVoid) result.push(slot)
+  }
+  return result
 }
 
 /**

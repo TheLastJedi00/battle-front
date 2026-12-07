@@ -59,7 +59,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 2 — Manifesto e extrator (`feat/interior-structure-extract`)
 
-- [ ] **2.1 Detecção de slots void no atlas (TDD)**
+- [x] **2.1 Detecção de slots void no atlas (TDD)**
   - **Alterar** `scripts/pokeemerald/buildAtlas.ts`: exportar `detectVoidSlots(groundAtlasRgba: Uint8Array, atlas: { cols; rows; tilePx; paddingPx }): number[]`, que retorna os slots cujos pixels são todos transparentes ou todos pretos (`r,g,b ≤ 8`). Incluir também em `SingleMapAtlasResult` um campo `voidSlots`, preenchido por `buildSingleMapAtlas`.
   - **Criar/Alterar** o teste correspondente em `scripts/pokeemerald/buildAtlas.test.ts` (antes da implementação), com um atlas sintético de 3 slots (preto, transparente e colorido).
 
