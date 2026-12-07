@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import type { BuildingPalette, MapData } from '../../logic/types'
 import { getBuildingSurfaceTextures } from '../buildings/buildingMaterials'
@@ -15,6 +15,7 @@ import {
   DEFAULT_COUNTER_PALETTE,
 } from './InteriorCounters3D'
 import { InteriorFurniture3D } from './InteriorFurniture3D'
+import { findWallFacades } from './interiorStructureGeometry'
 import { InteriorWalls3D } from './InteriorWalls3D'
 import { LoungeProps3D } from './LoungeProps3D'
 import { PokemonCenterProps3D } from './PokemonCenterProps3D'
@@ -115,6 +116,28 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       ),
     [map.height],
   )
+
+  // Spec 028: expose what the structure renders so E2E can assert it in Chrome
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const st = map.structure
+    window.__interiorStructure = st
+      ? {
+          mapId: map.id ?? '',
+          wallColumns: st.wallHeights.filter((h) => h > 0).length,
+          facadeQuads: findWallFacades(st, map.width, map.height).reduce(
+            (sum, f) =>
+              sum + f.rows.filter((r) => (map.ground[r * map.width + f.x] ?? 0) > 0).length,
+            0,
+          ),
+          counterSegments: st.counters.length,
+          furnitureCount: st.furniture.length,
+        }
+      : null
+    return () => {
+      window.__interiorStructure = null
+    }
+  }, [map])
 
   const centerX = map.width / 2
   const centerZ = map.height / 2

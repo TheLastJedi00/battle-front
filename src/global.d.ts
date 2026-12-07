@@ -21,9 +21,19 @@ export interface GameDebugHandle {
   teleport: (x: number, y: number, elevation?: number) => void
 }
 
+/** Spec 028: counts of the 3D interior structure currently rendered (DEV only). */
+export interface InteriorStructureDebug {
+  mapId: string
+  wallColumns: number
+  facadeQuads: number
+  counterSegments: number
+  furnitureCount: number
+}
+
 declare global {
   interface Window {
     __game?: GameDebugHandle
+    __interiorStructure?: InteriorStructureDebug | null
   }
 }
 
