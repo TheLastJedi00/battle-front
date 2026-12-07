@@ -141,7 +141,7 @@ Spec: [context.md](./context.md)
   - **Criar** `src/world/interiors/InteriorFurniture3D.tsx`: agrupa `structure.furniture` por `height` e gera um `buildBlockGeometry` mesclado por grupo, com o material 0 no atlas `ground` e o material 1 na cor média do atlas. A arte `overhead` das células do móvel é aplicada numa segunda face frontal a `+0.01`. Usa `castShadow` e `receiveShadow`.
   - **Alterar** `src/world/interiors/InteriorScene.tsx`: montar `<InteriorFurniture3D map={map} />` quando `structure.furniture.length > 0`.
 
-- [ ] **5.2 Altura segura para a câmera 3/4**
+- [x] **5.2 Altura segura para a câmera 3/4**
   - **Alterar** `src/world/interiors/interiorStructureGeometry.test.ts` (antes): móveis e paredes internas cuja célula imediatamente ao sul é alcançável têm a altura limitada a `1.2` por `clampOccludingHeight(structure, reachable)`.
   - **Alterar** `src/world/interiors/interiorStructureGeometry.ts`: implementar `clampOccludingHeight` e aplicá-la em `InteriorWalls3D` (só paredes internas) e em `InteriorFurniture3D`.
 
@@ -188,3 +188,4 @@ Spec: [context.md](./context.md)
 - **Task 3.4 (adicionado):** NPCs posicionados em células `wall` ficavam escondidos atrás da fachada vertical (ex.: plateia da `battle-dome-battle-room` nas linhas 1–2). Foram criados `projectOntoFacade` + `FACADE_SPRITE_OFFSET` em `src/logic/interiorStructure.ts` (com teste), e `src/world/Npcs.tsx` passou a desenhar esses NPCs no plano da fachada, elevados conforme a linha. O jogador nunca fica em célula `wall` (células alcançáveis são `floor`), então `Player.tsx` não mudou.
 - **Task 4.2:** a renderização dos blocos ficou num componente compartilhado `src/world/interiors/InteriorBlocks3D.tsx`, usado por `InteriorCounters3D` e `InteriorFurniture3D` (geometria texturizada + overlay overhead), para evitar duplicação.
 - **Task 4.3:** `ExchangeProps3D.tsx` e `ReceptionGateProps3D.tsx` só continham os balcões duplicados. Foram **removidos**, junto com as montagens em `InteriorScene.tsx`, em vez de ficarem como componentes vazios. Com isso, a auditoria da Task 5.3 cobre 13 arquivos `*Props3D.tsx`, e não 15.
+- **Task 5.2:** o limite de altura considera piso imediatamente ao **norte** do móvel, e não ao sul como estava no plano. Com a câmera 3/4 olhando do sul, o bloco esconde o que está atrás dele (norte); o que está ao sul fica sempre à frente. O limite **não** é aplicado às fachadas de parede, porque atrás delas só há células `wall` (nunca andáveis) e reduzi-las cortaria a arte original.

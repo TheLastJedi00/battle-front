@@ -270,3 +270,27 @@ export function buildBlockGeometry(
   geom.addGroup(textured.indices.length, sides.indices.length, 1)
   return geom
 }
+
+/**
+ * Tallest a block may be when a floor cell lies right north of it: the 3/4 camera looks
+ * from the south, so a tall block would hide a sprite standing behind it.
+ */
+export const MAX_OCCLUDING_HEIGHT = 1.2
+
+/** Furniture segments with heights clamped so they never hide a sprite standing north of them. */
+export function clampOccludingHeight(
+  structure: InteriorStructure,
+  width: number,
+  height: number,
+): BlockSegment[] {
+  return structure.furniture.map((f) => {
+    const occludes = f.cells.some(
+      (c) =>
+        c.y > 0 && c.y - 1 < height && structure.cellKinds[(c.y - 1) * width + c.x] === 'floor',
+    )
+    return {
+      cells: f.cells,
+      height: occludes ? Math.min(f.height, MAX_OCCLUDING_HEIGHT) : f.height,
+    }
+  })
+}
