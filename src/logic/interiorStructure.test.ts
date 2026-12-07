@@ -170,6 +170,31 @@ describe('classifyInteriorStructure', () => {
     expect(result().floorFillSlot).toBe(4)
   })
 
+  it('caps the back wall scan with backWallHeight; deeper blocked cells become furniture', () => {
+    const { result } = makeGrid(['#####', '#####', '#####', '#...#', '..W..'], { backWallHeight: 2 })
+    const s = result()
+    expect(kindsAsRows(s.cellKinds, 5)).toEqual(['wwwww', 'wwwww', 'fffff', 'f...f', '.....'])
+    expect(s.wallHeights).toEqual([2, 2, 2, 2, 2])
+  })
+
+  it('continues the scan below forced wall rows', () => {
+    const { result } = makeGrid(['.....', '.....', '##.##', '..W..'], { wallRows: [0, 1] })
+    const s = result()
+    expect(kindsAsRows(s.cellKinds, 5)).toEqual(['wwwww', 'wwwww', 'ww.ww', '.....'])
+  })
+
+  it('flatFurniture keeps leftover blocked cells flat as floor', () => {
+    const { result } = makeGrid(['###', '...', '.#.', '.W.'], { flatFurniture: true })
+    const s = result()
+    expect(kindsAsRows(s.cellKinds, 3)).toEqual(['www', '...', '...', '...'])
+    expect(s.furniture).toHaveLength(0)
+  })
+
+  it('ignores reception desks on walkable cells', () => {
+    const { result } = makeGrid(['###', '...', '.W.'], { receptionDesks: [{ x: 0, y: 1 }] })
+    expect(result().counters).toHaveLength(0)
+  })
+
   it('is pure: never mutates collision, behaviors or ground', () => {
     const { input } = makeGrid(['###', '.C.', '.W.'])
     const snapshot = JSON.stringify([input.blocked, input.behaviors, input.ground])

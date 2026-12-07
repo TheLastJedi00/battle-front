@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { detectVoidSlots } from './buildAtlas'
+import { computeInteriorVoidSlots, detectVoidSlots } from './buildAtlas'
 
 function makeAtlas(fill: (slot: number) => [number, number, number, number]) {
   const tilePx = 2
@@ -35,5 +35,15 @@ describe('detectVoidSlots', () => {
   it('treats a dark but not black tile as non-void', () => {
     const { rgba, atlas } = makeAtlas((slot) => (slot === 2 ? [8, 8, 8, 255] : [40, 30, 20, 255]))
     expect(detectVoidSlots(rgba, atlas)).toEqual([2])
+  })
+})
+
+describe('computeInteriorVoidSlots', () => {
+  it('keeps a transparent ground slot out of void when its overhead layer has art', () => {
+    const ground = makeAtlas(() => [0, 0, 0, 0])
+    const overhead = makeAtlas((slot) => (slot === 1 ? [150, 120, 90, 255] : [0, 0, 0, 0]))
+    expect(
+      computeInteriorVoidSlots(ground.rgba, overhead.rgba, [false, true, true], ground.atlas),
+    ).toEqual([0, 2])
   })
 })

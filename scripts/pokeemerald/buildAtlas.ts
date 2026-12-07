@@ -512,9 +512,12 @@ export function buildFrontierAtlases(
     overheadAtlasPath,
     animAtlasPath,
     usedMetatileIds,
-    voidSlots: detectVoidSlots(groundRgba, { cols, rows, tilePx, paddingPx }).filter(
-      (slot) => slot > 0 && slot <= usedMetatileIds.length,
-    ),
+    voidSlots: computeInteriorVoidSlots(groundRgba, overheadRgba, hasOverheadBySlot, {
+      cols,
+      rows,
+      tilePx,
+      paddingPx,
+    }).filter((slot) => slot > 0 && slot <= usedMetatileIds.length),
   }
 }
 
@@ -564,6 +567,22 @@ export function detectVoidSlots(
     if (isVoid) result.push(slot)
   }
   return result
+}
+
+/**
+ * A slot is void only when its ground art is empty/black AND it has no visible
+ * overhead art (some interiors draw their walls/bricks entirely on the overhead layer).
+ */
+export function computeInteriorVoidSlots(
+  groundRgba: Uint8Array | Uint8ClampedArray,
+  overheadRgba: Uint8Array | Uint8ClampedArray,
+  hasOverheadBySlot: boolean[],
+  atlas: { cols: number; rows: number; tilePx: number; paddingPx: number },
+): number[] {
+  const overheadVoid = new Set(detectVoidSlots(overheadRgba, atlas))
+  return detectVoidSlots(groundRgba, atlas).filter(
+    (slot) => !hasOverheadBySlot[slot] || overheadVoid.has(slot),
+  )
 }
 
 /**

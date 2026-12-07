@@ -255,6 +255,10 @@ export type InteriorStructure = {
 
 export type InteriorStructureOverrides = {
   noBackWall?: boolean
+  /** Max back wall rows per column (counted from the first non-void row). */
+  backWallHeight?: number
+  /** Leftover blocked cells stay flat floor art instead of extruded furniture. */
+  flatFurniture?: boolean
   wallRows?: number[]
   wallCells?: TilePos[]
   floorCells?: TilePos[]
