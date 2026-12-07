@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import type { MapData } from '../../logic/types'
 
 type BattleDomeProps3DProps = {
@@ -38,60 +37,24 @@ function StadiumPillar({
 export function BattleDomeProps3D({ map }: BattleDomeProps3DProps) {
   const id = map.id ?? ''
 
-  const corridorLights = useMemo(() => {
-    if (id !== 'MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR') return []
-    const xs: number[] = []
-    for (let x = 4; x < map.width - 3; x += 6) xs.push(x)
-    return xs
-  }, [id, map.width])
-
   return (
     <group>
       {id === 'MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY' && (
         <>
-          <StadiumPillar x={1} z={3} />
-          <StadiumPillar x={21} z={3} />
           <StadiumPillar x={1} z={12} />
           <StadiumPillar x={21} z={12} />
-          {/* Overhead stadium scoreboard banner */}
-          <mesh position={[map.width / 2, 2.25, 0.12]} castShadow>
-            <boxGeometry args={[7.4, 0.85, 0.22]} />
-            <meshStandardMaterial color="#182c4c" roughness={0.45} metalness={0.35} />
-          </mesh>
-          <mesh position={[map.width / 2, 2.25, 0.25]}>
-            <boxGeometry args={[6.8, 0.45, 0.04]} />
-            <meshStandardMaterial color="#67c2ff" emissive="#42a5f5" emissiveIntensity={1.15} />
-          </mesh>
-        </>
-      )}
-
-      {id === 'MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR' && (
-        <>
-          {corridorLights.map((x) => (
-            <group key={`cl-${x}`} position={[x + 0.5, 0, 0.35]}>
-              <StadiumPillar x={0} z={0} height={2.45} accent="#5eb8ff" />
-            </group>
-          ))}
         </>
       )}
 
       {id === 'MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM' && (
         <>
-          <StadiumPillar x={0.6} z={0.6} height={2.4} accent="#e8be4a" />
           <StadiumPillar x={map.width - 1.6} z={0.6} height={2.4} accent="#e8be4a" />
         </>
       )}
 
       {id === 'MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM' && (
         <>
-          {/* Stepped northern spectator grandstands behind audience rows */}
-          <mesh position={[map.width / 2, 0.45, 0.5]} receiveShadow castShadow>
-            <boxGeometry args={[map.width - 1.2, 0.9, 0.85]} />
-            <meshStandardMaterial color="#253b5e" roughness={0.78} />
-          </mesh>
           {/* Stadium corner floodlight pylons with selective bloom */}
-          <StadiumPillar x={1} z={3.2} height={2.6} accent="#67d1ff" />
-          <StadiumPillar x={map.width - 2} z={3.2} height={2.6} accent="#67d1ff" />
           <StadiumPillar x={1} z={8.2} height={2.5} accent="#ffd45c" />
           <StadiumPillar x={map.width - 2} z={8.2} height={2.5} accent="#ffd45c" />
           <pointLight

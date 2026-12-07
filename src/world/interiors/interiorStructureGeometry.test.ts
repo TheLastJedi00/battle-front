@@ -6,6 +6,8 @@ import {
   buildBlockGeometry,
   buildInteriorOverheadLayer,
   buildWallCapGeometry,
+  clampOccludingHeight,
+  MAX_OCCLUDING_HEIGHT,
   buildWallFacadeGeometry,
   findWallFacades,
 } from './interiorStructureGeometry'
@@ -210,5 +212,51 @@ describe('buildBlockGeometry', () => {
     expect(geom.groups[0].count).toBe(2 * 6)
     expect(geom.groups[1].count).toBe(0)
     expect(pos.getY(0)).toBeCloseTo(0.91)
+  })
+})
+
+describe('clampOccludingHeight', () => {
+  it('limits furniture with floor right north of it so it never hides a sprite behind it', () => {
+    const s = makeStructure(['..', 'ff', '..'])
+    s.furniture = [
+      {
+        id: 'furn-0-1',
+        kind: 'shelf',
+        height: 1.6,
+        cells: [
+          { x: 0, y: 1 },
+          { x: 1, y: 1 },
+        ],
+        minX: 0,
+        minY: 1,
+        maxX: 1,
+        maxY: 1,
+      },
+    ]
+    expect(clampOccludingHeight(s, 2, 3)).toEqual([
+      { cells: s.furniture[0].cells, height: MAX_OCCLUDING_HEIGHT },
+    ])
+  })
+
+  it('keeps the manifest height when the piece stands against a wall', () => {
+    const s = makeStructure(['ww', 'ff', 'ff'])
+    s.furniture = [
+      {
+        id: 'furn-0-1',
+        kind: 'pillar',
+        height: 2.4,
+        cells: [
+          { x: 0, y: 1 },
+          { x: 1, y: 1 },
+          { x: 0, y: 2 },
+          { x: 1, y: 2 },
+        ],
+        minX: 0,
+        minY: 1,
+        maxX: 1,
+        maxY: 2,
+      },
+    ]
+    expect(clampOccludingHeight(s, 2, 3)[0].height).toBe(2.4)
   })
 })

@@ -88,12 +88,8 @@ export function BattlePyramidProps3D({ map }: { map: MapData }) {
   if (id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY') {
     return (
       <group>
-        <SandstonePillar x={1} z={3} />
-        <SandstonePillar x={13} z={3} />
+        {/* Pieces on wall/furniture cells now come from the original art (Spec 028) */}
         <SandstonePillar x={1} z={10} />
-        <SandstonePillar x={13} z={10} />
-        <TorchBrazier x={4} z={9} />
-        <TorchBrazier x={10} z={9} />
       </group>
     )
   }
