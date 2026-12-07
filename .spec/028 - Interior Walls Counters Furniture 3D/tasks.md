@@ -14,7 +14,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 1 — Classificador estrutural puro (`feat/interior-structure-classifier`)
 
-- [ ] **1.1 Tipos da estrutura de interiores**
+- [x] **1.1 Tipos da estrutura de interiores**
   - **Alterar** `src/logic/types.ts`:
     - Adicionar `export type InteriorCellKind = 'floor' | 'wall' | 'counter' | 'furniture' | 'void'`.
     - Adicionar `export type FurnitureKind = 'table' | 'shelf' | 'machine' | 'pc' | 'plant' | 'statue' | 'pillar' | 'generic'`.
