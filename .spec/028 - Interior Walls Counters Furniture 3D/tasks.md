@@ -98,7 +98,7 @@ Spec: [context.md](./context.md)
     - `buildWallCapGeometry(structure, width)`: tampa horizontal no topo de cada fachada.
   - **Criar** `src/world/interiors/interiorStructureGeometry.ts` com as três funções. Reutilizar o cálculo de UV extraindo de `src/world/atlasGeometry.ts` um helper exportado `slotUv(slot, atlas)` (**alterar** `atlasGeometry.ts` sem mudar o comportamento atual).
 
-- [ ] **3.2 Piso interior sem arte duplicada**
+- [x] **3.2 Piso interior sem arte duplicada**
   - **Alterar** `src/world/Ground.tsx`: quando `map.kind === 'interior' && map.structure`, gerar `flatFallback` a partir de `buildInteriorFloorLayer(map.ground, map.structure)` em vez de `map.ground`. Sem `structure`, o comportamento atual não muda.
   - **Alterar** `src/world/OverheadLayer.tsx`: em interiores com `structure`, omitir os quads `overhead` das células `wall`/`counter`/`furniture`, que passam a ser desenhados nas faces 3D.
 
