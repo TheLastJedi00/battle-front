@@ -3,7 +3,6 @@ import * as THREE from 'three'
 import type { BuildingPalette, MapData } from '../../logic/types'
 import { getBuildingSurfaceTextures } from '../buildings/buildingMaterials'
 import { ArtisanCaveProps3D } from './ArtisanCaveProps3D'
-import { BattleArenaProps3D } from './BattleArenaProps3D'
 import { BattleDomeProps3D } from './BattleDomeProps3D'
 import { BattleFactoryProps3D } from './BattleFactoryProps3D'
 import { BattlePalaceProps3D } from './BattlePalaceProps3D'
@@ -19,8 +18,6 @@ import { InteriorFurniture3D } from './InteriorFurniture3D'
 import { InteriorWalls3D } from './InteriorWalls3D'
 import { LoungeProps3D } from './LoungeProps3D'
 import { PokemonCenterProps3D } from './PokemonCenterProps3D'
-import { PokeMartProps3D } from './PokeMartProps3D'
-import { RankingHallProps3D } from './RankingHallProps3D'
 import { ScottsHouseProps3D } from './ScottsHouseProps3D'
 
 const INTERIOR_WALL_PALETTE: BuildingPalette = {
@@ -133,12 +130,9 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const isBattlePike = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PIKE'))
   const isBattleFactory = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_FACTORY'))
   const isBattlePalace = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE'))
-  const isBattleArena = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_ARENA'))
-  const isRankingHall = map.id === 'MAP_BATTLE_FRONTIER_RANKING_HALL'
   const isScottsHouse = map.id === 'MAP_BATTLE_FRONTIER_SCOTTS_HOUSE'
   const isArtisanCave = Boolean(map.id?.startsWith('MAP_ARTISAN_CAVE'))
   const isPokemonCenter = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_POKEMON_CENTER'))
-  const isPokeMart = map.id === 'MAP_BATTLE_FRONTIER_MART'
   const isLounge = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_LOUNGE'))
   const isPyramidDarkFloor = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR'
   const isPyramidTop = map.id === 'MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP'
@@ -249,12 +243,9 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {isBattlePike && <BattlePikeProps3D map={map} />}
       {isBattleFactory && <BattleFactoryProps3D map={map} />}
       {isBattlePalace && <BattlePalaceProps3D map={map} />}
-      {isBattleArena && <BattleArenaProps3D map={map} />}
-      {isRankingHall && <RankingHallProps3D map={map} />}
       {isScottsHouse && <ScottsHouseProps3D map={map} />}
       {isArtisanCave && <ArtisanCaveProps3D map={map} />}
       {isPokemonCenter && <PokemonCenterProps3D map={map} />}
-      {isPokeMart && <PokeMartProps3D />}
       {isLounge && <LoungeProps3D map={map} />}
     </group>
   )

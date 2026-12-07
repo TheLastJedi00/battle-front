@@ -26,23 +26,12 @@ function LabCapsule({ x, z }: { x: number; z: number }) {
 }
 
 export function BattleFactoryProps3D({ map }: { map: MapData }) {
-  const id = map.id ?? ''
+  // Capsules on wall rows were dropped: InteriorWalls3D draws the original art (Spec 028)
+  if (map.id !== 'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM') return null
   return (
     <group>
-      <LabCapsule x={0.5} z={1} />
-      <LabCapsule x={Math.max(2, map.width - 1.5)} z={1} />
-      {id === 'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM' && (
-        <>
-          <LabCapsule x={4} z={2} />
-          <LabCapsule x={map.width - 5} z={2} />
-        </>
-      )}
-      {id === 'MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM' && (
-        <>
-          <LabCapsule x={1} z={9} />
-          <LabCapsule x={map.width - 2} z={9} />
-        </>
-      )}
+      <LabCapsule x={1} z={9} />
+      <LabCapsule x={map.width - 2} z={9} />
     </group>
   )
 }

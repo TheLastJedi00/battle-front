@@ -31,6 +31,8 @@ function PaperLantern({ x, z }: { x: number; z: number }) {
 }
 
 export function BattlePalaceProps3D({ map }: { map: MapData }) {
+  // Lobby/corridor pillars sat on wall rows now drawn by InteriorWalls3D (Spec 028)
+  if (map.id !== 'MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM') return null
   return (
     <group>
       <LacquerPillar x={1} z={1} />

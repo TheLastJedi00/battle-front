@@ -145,7 +145,7 @@ Spec: [context.md](./context.md)
   - **Alterar** `src/world/interiors/interiorStructureGeometry.test.ts` (antes): móveis e paredes internas cuja célula imediatamente ao sul é alcançável têm a altura limitada a `1.2` por `clampOccludingHeight(structure, reachable)`.
   - **Alterar** `src/world/interiors/interiorStructureGeometry.ts`: implementar `clampOccludingHeight` e aplicá-la em `InteriorWalls3D` (só paredes internas) e em `InteriorFurniture3D`.
 
-- [ ] **5.3 Auditoria dos 15 `*Props3D.tsx`**
+- [x] **5.3 Auditoria dos 15 `*Props3D.tsx`**
   - **Alterar** os arquivos `BattleTowerProps3D`, `BattleDomeProps3D`, `BattlePyramidProps3D`, `BattlePikeProps3D`, `BattleFactoryProps3D`, `BattlePalaceProps3D`, `BattleArenaProps3D`, `ExchangeProps3D`, `ReceptionGateProps3D`, `RankingHallProps3D`, `ScottsHouseProps3D`, `ArtisanCaveProps3D`, `PokemonCenterProps3D`, `PokeMartProps3D` e `LoungeProps3D` em `src/world/interiors/`:
     - Remover toda peça posicionada sobre células `wall` ou `furniture` que duplique a arte original. Exemplos: as estantes e o quadro norte de `LoungeProps3D` em `z = 1.2`/`0.35`, e as `DojoBeam` em `(1,1)` de `BattleArenaProps3D`.
     - Manter iluminação, banners presos na fachada (reposicionados para `z = max(wallHeights)` + 0.02), partículas e peças sem equivalente no mapa.
@@ -190,3 +190,14 @@ Spec: [context.md](./context.md)
 - **Task 4.3:** `ExchangeProps3D.tsx` e `ReceptionGateProps3D.tsx` só continham os balcões duplicados. Foram **removidos**, junto com as montagens em `InteriorScene.tsx`, em vez de ficarem como componentes vazios. Com isso, a auditoria da Task 5.3 cobre 13 arquivos `*Props3D.tsx`, e não 15.
 - **Task 5.2:** o limite de altura considera piso imediatamente ao **norte** do móvel, e não ao sul como estava no plano. Com a câmera 3/4 olhando do sul, o bloco esconde o que está atrás dele (norte); o que está ao sul fica sempre à frente. O limite **não** é aplicado às fachadas de parede, porque atrás delas só há células `wall` (nunca andáveis) e reduzi-las cortaria a arte original.
 - **Task 5.1:** a cor das laterais dos móveis usa a mesma `side` da paleta da facility (`COUNTER_PALETTES`), e não a cor média do atlas. Isso evita decodificar a imagem no runtime e mantém balcões e móveis da mesma sala coerentes.
+- **Task 5.3 (auditoria dos props, por arquivo):** cada prop manual foi cruzado com `structure.cellKinds` da sua célula. Saiu tudo o que estava sobre `wall`/`furniture`, já desenhado pela arte original; ficou o que está sobre `floor` e a iluminação.
+  - `BattleTowerProps3D`: **removidos** `ElevatorPortalFrame` (todas as salas, linha 0 = parede), a faixa de luz do elevador, os pilares dos corredores (linha 0) e os 2 `ArenaBeaconPillar` da linha 1 das battle rooms. **Mantidos** os pilares do Lobby e do Multi Partner Room e os beacons da linha 7.
+  - `BattleDomeProps3D`: **removidos** os pilares da linha 3 e o placar do Lobby, todos os pilares do Corridor, o pilar `(1,1)` da Pre-Battle Room, a arquibancada e os pilares da linha 3 da Battle Room. **Mantidos** os pilares da linha 12 do Lobby, o pilar `(7,1)`, os holofotes da linha 8 e a luz da Battle Room.
+  - `BattlePyramidProps3D`: **removidos** do Lobby os pilares da linha 3, o pilar `(13,10)` e os 2 braseiros (furniture). **Mantidos** o pilar `(1,10)`, os props do Floor e do Top (todos em `floor`) e a lanterna.
+  - `BattlePikeProps3D`: **removidos** os 3 `PikeCurtainArch` (cortinas originais na parede) e os pilares genéricos das demais salas (parede). **Mantidos** os 2 pilares da Three Path Room.
+  - `BattleFactoryProps3D`: **removidas** as cápsulas das linhas 1–2 (parede). **Mantidas** as 2 cápsulas da linha 9 da Battle Room.
+  - `BattlePalaceProps3D`: **removidos** pilares e lanternas do Lobby e do Corridor (parede). **Mantidos** os da Battle Room (`floor`).
+  - `BattleArenaProps3D`, `PokeMartProps3D` e `RankingHallProps3D`: **arquivos removidos**. Vigas e banner do Arena, gôndola/estantes/balcão do Mart e placas do Ranking Hall estavam todos sobre `wall`/`furniture`.
+  - `ScottsHouseProps3D` e `LoungeProps3D`: **removidos** estante, TV, cômoda, quadro e vasos. **Mantida** só a iluminação.
+  - `PokemonCenterProps3D`: **removidos** a caixa da máquina de cura e o terminal PC (furniture/parede). **Mantidas** as 6 Poké Balls emissivas e a luz de cura, agora apoiadas no topo do móvel extrudado (`MACHINE_TOP = 0.75`), e o corrimão da escada rolante.
+  - `ArtisanCaveProps3D`: **mantido** sem alterações. As estalagmites são decorativas sobre a rocha extrudada e não duplicam arte.
