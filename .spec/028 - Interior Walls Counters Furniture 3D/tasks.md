@@ -155,7 +155,7 @@ Spec: [context.md](./context.md)
 
 ## Fase 6 — Validação no Chrome, documentação e release (`feat/interior-structure-e2e`)
 
-- [ ] **6.1 Hook de debug e E2E**
+- [x] **6.1 Hook de debug e E2E**
   - **Alterar** `src/world/interiors/InteriorScene.tsx`: em `import.meta.env.DEV` ou com `VITE_E2E`, expor `window.__interiorStructure = { mapId, wallColumns, counterSegments, furnitureCount, facadeQuads }`, atualizado a cada troca de mapa.
   - **Criar** `e2e/interior-structure-3d.spec.ts`: para um mapa de cada facility (Tower Lobby, Dome Battle Room, Pyramid Lobby, Pike Lobby, Factory Lobby, Palace Lobby, Arena Lobby, Exchange, Reception Gate, Ranking Hall, Scott's House, Artisan Cave 1F, Pokémon Center 1F, Mart e Lounge 4), entrar pela porta externa e verificar:
     - `wallColumns > 0` (exceto `noBackWall`);
@@ -201,3 +201,4 @@ Spec: [context.md](./context.md)
   - `ScottsHouseProps3D` e `LoungeProps3D`: **removidos** estante, TV, cômoda, quadro e vasos. **Mantida** só a iluminação.
   - `PokemonCenterProps3D`: **removidos** a caixa da máquina de cura e o terminal PC (furniture/parede). **Mantidas** as 6 Poké Balls emissivas e a luz de cura, agora apoiadas no topo do móvel extrudado (`MACHINE_TOP = 0.75`), e o corrimão da escada rolante.
   - `ArtisanCaveProps3D`: **mantido** sem alterações. As estalagmites são decorativas sobre a rocha extrudada e não duplicam arte.
+- **Task 6.1:** o E2E entra em cada sala por `window.__game.warpTo` (hook de debug já usado nos E2E anteriores) em vez de caminhar até cada porta externa; entrar e sair pelas portas já é coberto pelos 23 E2E das Specs 007–027. O hook `window.__interiorStructure` só existe em `import.meta.env.DEV`, que é o modo do servidor do Playwright (`npm run dev`), e a flag `VITE_E2E` não foi necessária.
