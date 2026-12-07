@@ -51,7 +51,7 @@ Spec: [context.md](./context.md)
     - `counters` = segmentos 4-conexos de `counter` com `height: 0.9`.
   - **Como verificar:** `npx vitest run src/logic/interiorStructure.test.ts`.
 
-- [ ] **1.4 `parseInteriorMap` copia a estrutura**
+- [x] **1.4 `parseInteriorMap` copia a estrutura**
   - **Alterar** `src/logic/interiorMap.test.ts` (antes): um JSON com `structure` gera `MapData.structure` como cópia profunda. Sem `structure`, o resultado é `undefined`. Comprimento de `cellKinds` diferente de `width*height` lança erro.
   - **Alterar** `src/logic/interiorMap.ts`: em `parseInteriorMap`, validar o comprimento e copiar `structure` (arrays e objetos clonados), como é feito hoje com `warps` e `npcs`.
 

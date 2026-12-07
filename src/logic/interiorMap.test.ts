@@ -90,6 +90,48 @@ describe('interiorMap', () => {
     expect(parsed.signs).toHaveLength(1)
   })
 
+  it('copia structure em cópia profunda e mantém undefined quando ausente', () => {
+    const raw = makeInteriorFixture()
+    expect(parseInteriorMap(raw).structure).toBeUndefined()
+
+    raw.structure = {
+      cellKinds: [...Array(4).fill('wall'), ...Array(8).fill('floor')],
+      wallHeights: [1, 1, 1, 1],
+      counters: [{ cells: [{ x: 1, y: 1 }], height: 0.9 }],
+      furniture: [
+        {
+          id: 'furn-0-2',
+          kind: 'table',
+          height: 0.6,
+          cells: [{ x: 0, y: 2 }],
+          minX: 0,
+          minY: 2,
+          maxX: 0,
+          maxY: 2,
+        },
+      ],
+      floorFillSlot: 1,
+    }
+    const parsed = parseInteriorMap(raw)
+    expect(parsed.structure).toEqual(raw.structure)
+    expect(parsed.structure).not.toBe(raw.structure)
+    expect(parsed.structure!.cellKinds).not.toBe(raw.structure.cellKinds)
+    expect(parsed.structure!.counters[0].cells[0]).not.toBe(raw.structure.counters[0].cells[0])
+    expect(parsed.structure!.furniture[0].cells).not.toBe(raw.structure.furniture[0].cells)
+  })
+
+  it('rejeita structure com cellKinds de comprimento inválido', () => {
+    const raw = makeInteriorFixture()
+    raw.structure = {
+      cellKinds: ['floor'],
+      wallHeights: [0, 0, 0, 0],
+      counters: [],
+      furniture: [],
+      floorFillSlot: 1,
+    }
+    expect(() => parseInteriorMap(raw)).toThrow(/structure/)
+  })
+
   it('findWarpAt localiza o warp exato no tile ou retorna null', () => {
     const parsed = parseInteriorMap(makeInteriorFixture())
     expect(findWarpAt(parsed, { x: 2, y: 2 })?.destMap).toBe('MAP_BATTLE_FRONTIER_OUTSIDE_EAST')
