@@ -1,31 +1,21 @@
 import { useMemo } from 'react'
-import { MB_COUNTER } from '../../logic/behaviors'
 import type { MapData } from '../../logic/types'
 
 type BattleDomeProps3DProps = {
   map: MapData
 }
 
-function DomeCounterBlock({ x, z }: { x: number; z: number }) {
-  return (
-    <group position={[x + 0.5, 0, z + 0.5]}>
-      <mesh position={[0, 0.34, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.98, 0.68, 0.88]} />
-        <meshStandardMaterial color="#e4ecf7" roughness={0.62} />
-      </mesh>
-      <mesh position={[0, 0.71, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.02, 0.08, 0.94]} />
-        <meshStandardMaterial color="#2f66b0" roughness={0.42} metalness={0.18} />
-      </mesh>
-      <mesh position={[0, 0.54, 0.45]}>
-        <boxGeometry args={[0.98, 0.09, 0.03]} />
-        <meshStandardMaterial color="#e5bf4c" roughness={0.35} metalness={0.3} />
-      </mesh>
-    </group>
-  )
-}
-
-function StadiumPillar({ x, z, height = 2.55, accent = '#3b82d6' }: { x: number; z: number; height?: number; accent?: string }) {
+function StadiumPillar({
+  x,
+  z,
+  height = 2.55,
+  accent = '#3b82d6',
+}: {
+  x: number
+  z: number
+  height?: number
+  accent?: string
+}) {
   return (
     <group position={[x + 0.5, 0, z + 0.5]}>
       <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
@@ -34,7 +24,12 @@ function StadiumPillar({ x, z, height = 2.55, accent = '#3b82d6' }: { x: number;
       </mesh>
       <mesh position={[0, height - 0.14, 0]}>
         <cylinderGeometry args={[0.29, 0.29, 0.14, 8]} />
-        <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.45} roughness={0.3} />
+        <meshStandardMaterial
+          color={accent}
+          emissive={accent}
+          emissiveIntensity={0.45}
+          roughness={0.3}
+        />
       </mesh>
     </group>
   )
@@ -42,20 +37,6 @@ function StadiumPillar({ x, z, height = 2.55, accent = '#3b82d6' }: { x: number;
 
 export function BattleDomeProps3D({ map }: BattleDomeProps3DProps) {
   const id = map.id ?? ''
-
-  const counterTiles = useMemo(() => {
-    const out: { x: number; y: number }[] = []
-    if (!map.behaviors) return out
-    const mbCounter = map.behaviorConstants?.MB_COUNTER ?? MB_COUNTER
-    for (let y = 0; y < map.height; y++) {
-      for (let x = 0; x < map.width; x++) {
-        if (map.behaviors[y * map.width + x] === mbCounter) {
-          out.push({ x, y })
-        }
-      }
-    }
-    return out
-  }, [map])
 
   const corridorLights = useMemo(() => {
     if (id !== 'MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR') return []
@@ -66,10 +47,6 @@ export function BattleDomeProps3D({ map }: BattleDomeProps3DProps) {
 
   return (
     <group>
-      {counterTiles.map((c) => (
-        <DomeCounterBlock key={`dc-${c.x}-${c.y}`} x={c.x} z={c.y} />
-      ))}
-
       {id === 'MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY' && (
         <>
           <StadiumPillar x={1} z={3} />
@@ -117,7 +94,12 @@ export function BattleDomeProps3D({ map }: BattleDomeProps3DProps) {
           <StadiumPillar x={map.width - 2} z={3.2} height={2.6} accent="#67d1ff" />
           <StadiumPillar x={1} z={8.2} height={2.5} accent="#ffd45c" />
           <StadiumPillar x={map.width - 2} z={8.2} height={2.5} accent="#ffd45c" />
-          <pointLight position={[map.width / 2, 5.2, 5.5]} intensity={10} distance={24} color="#fff7e2" />
+          <pointLight
+            position={[map.width / 2, 5.2, 5.5]}
+            intensity={10}
+            distance={24}
+            color="#fff7e2"
+          />
         </>
       )}
     </group>

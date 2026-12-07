@@ -1,36 +1,7 @@
-import { useMemo } from 'react'
-import { MB_COUNTER } from '../../logic/behaviors'
 import type { MapData } from '../../logic/types'
 
 type BattleTowerProps3DProps = {
   map: MapData
-}
-
-function CounterBlock({ x, y }: { x: number; y: number }) {
-  return (
-    <group position={[x + 0.5, 0, y + 0.5]}>
-      {/* Marble counter base */}
-      <mesh position={[0, 0.42, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.98, 0.84, 0.72]} />
-        <meshStandardMaterial color="#d8e3ee" roughness={0.7} />
-      </mesh>
-      {/* Royal-blue front trim band */}
-      <mesh position={[0, 0.44, 0.37]}>
-        <boxGeometry args={[0.98, 0.22, 0.04]} />
-        <meshStandardMaterial color="#2e67a8" roughness={0.55} />
-      </mesh>
-      {/* Polished marble tabletop */}
-      <mesh position={[0, 0.88, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.02, 0.1, 0.84]} />
-        <meshStandardMaterial color="#f5f8fc" roughness={0.45} />
-      </mesh>
-      {/* Gold accent edge */}
-      <mesh position={[0, 0.84, 0.41]}>
-        <boxGeometry args={[1.02, 0.04, 0.03]} />
-        <meshStandardMaterial color="#e0ba54" roughness={0.4} metalness={0.35} />
-      </mesh>
-    </group>
-  )
 }
 
 function MarblePillar({ x, z, height = 2.5 }: { x: number; z: number; height?: number }) {
@@ -101,29 +72,11 @@ function ElevatorPortalFrame({ x, z }: { x: number; z: number }) {
 }
 
 export function BattleTowerProps3D({ map }: BattleTowerProps3DProps) {
-  const counterTiles = useMemo(() => {
-    const tiles: { x: number; y: number }[] = []
-    if (!map.behaviors) return tiles
-    const mbCounter = map.behaviorConstants?.MB_COUNTER ?? MB_COUNTER
-    for (let y = 0; y < map.height; y++) {
-      for (let x = 0; x < map.width; x++) {
-        if (map.behaviors[y * map.width + x] === mbCounter) {
-          tiles.push({ x, y })
-        }
-      }
-    }
-    return tiles
-  }, [map])
-
   const id = map.id ?? ''
 
   return (
     <group>
-      {/* 3D marble reception counters generated automatically from MB_COUNTER tiles */}
-      {counterTiles.map((t) => (
-        <CounterBlock key={`counter-${t.x}-${t.y}`} x={t.x} y={t.y} />
-      ))}
-
+      {/* Reception counters are rendered by InteriorCounters3D (Spec 028) */}
       {id === 'MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY' && (
         <>
           <MarblePillar x={0.6} z={2.5} />

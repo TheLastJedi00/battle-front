@@ -10,7 +10,6 @@ import { BattlePalaceProps3D } from './BattlePalaceProps3D'
 import { BattlePikeProps3D } from './BattlePikeProps3D'
 import { BattlePyramidProps3D } from './BattlePyramidProps3D'
 import { BattleTowerProps3D } from './BattleTowerProps3D'
-import { ExchangeProps3D } from './ExchangeProps3D'
 import {
   InteriorCounters3D,
   type CounterPalette,
@@ -21,7 +20,6 @@ import { LoungeProps3D } from './LoungeProps3D'
 import { PokemonCenterProps3D } from './PokemonCenterProps3D'
 import { PokeMartProps3D } from './PokeMartProps3D'
 import { RankingHallProps3D } from './RankingHallProps3D'
-import { ReceptionGateProps3D } from './ReceptionGateProps3D'
 import { ScottsHouseProps3D } from './ScottsHouseProps3D'
 
 const INTERIOR_WALL_PALETTE: BuildingPalette = {
@@ -135,8 +133,6 @@ export function InteriorScene({ map }: InteriorSceneProps) {
   const isBattleFactory = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_FACTORY'))
   const isBattlePalace = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_PALACE'))
   const isBattleArena = Boolean(map.id?.startsWith('MAP_BATTLE_FRONTIER_BATTLE_ARENA'))
-  const isExchangeCorner = map.id === 'MAP_BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER'
-  const isReceptionGate = map.id === 'MAP_BATTLE_FRONTIER_RECEPTION_GATE'
   const isRankingHall = map.id === 'MAP_BATTLE_FRONTIER_RANKING_HALL'
   const isScottsHouse = map.id === 'MAP_BATTLE_FRONTIER_SCOTTS_HOUSE'
   const isArtisanCave = Boolean(map.id?.startsWith('MAP_ARTISAN_CAVE'))
@@ -250,8 +246,6 @@ export function InteriorScene({ map }: InteriorSceneProps) {
       {isBattleFactory && <BattleFactoryProps3D map={map} />}
       {isBattlePalace && <BattlePalaceProps3D map={map} />}
       {isBattleArena && <BattleArenaProps3D map={map} />}
-      {isExchangeCorner && <ExchangeProps3D map={map} />}
-      {isReceptionGate && <ReceptionGateProps3D map={map} />}
       {isRankingHall && <RankingHallProps3D map={map} />}
       {isScottsHouse && <ScottsHouseProps3D map={map} />}
       {isArtisanCave && <ArtisanCaveProps3D map={map} />}
